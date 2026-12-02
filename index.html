@@ -747,7 +747,10 @@ const Prog = {
   importCode(code) {
     const v = JSON.parse(decodeURIComponent(escape(atob(code.trim())))); if (!v || !v.items) throw new Error('bad');
     const mine = this.load().items;
-    for (const [k, r] of Object.entries(v.items)) if (!mine[k] || (r.t || 0) > (mine[k].t || 0)) mine[k] = r;
+    for (const [k, r] of Object.entries(v.items)) { // le plus récent des deux appareils fait foi, sans perdre le plus grand nombre d'essais
+      const m = mine[k]; if (!m) { mine[k] = r; continue; }
+      const a = (r.t || 0) > (m.t || 0) ? r : m; mine[k] = Object.assign({}, a, { n: Math.max(r.n || 0, m.n || 0), f: Math.max(r.f || 0, m.f || 0) });
+    }
     this.save(); if (v.prof) Prof.merge(v.prof);
   },
   reset() { this.data = { v: 1, items: {} }; this.save(); }
@@ -1326,14 +1329,20 @@ const Account = {
   async enter(j) {
     const st = this.load(); st.token = j.token; st.name = j.user.username; st.show = j.user.show; st.av = j.user.av || ''; this.save();
     if (j.data) { try { Prog.importCode(j.data); Prof.applyTheme(); applyProj(); } catch (e) { } }
-    await this.sync();
+    await this.sync(true);
   },
-  async sync() {
+  async sync(noPull) { // 1) on récupère ce que les autres appareils ont enregistré et on fusionne, 2) on renvoie le résultat
     if (!this.on()) return; const st = this.load();
-    try { const j = await this.api('sync', { xp: Prof.load().xp, data: Prog.exportCode(), show: st.show !== false, rk: Rank.compute() }); st.name = j.user.username; st.show = j.user.show; st.av = j.user.av || ''; st.week = j.week_xp; st.last = Date.now(); this.save(); }
+    try {
+      if (!noPull) {
+        const me = await this.api('me');
+        if (me.data) { const before = JSON.stringify([Prog.load().items, Prof.load()]); try { Prog.importCode(me.data); } catch (e) { } if (before !== JSON.stringify([Prog.load().items, Prof.load()])) { Prof.applyTheme(); applyProj(); this.refreshViews(); } }
+      }
+      const j = await this.api('sync', { xp: Prof.load().xp, data: Prog.exportCode(), show: st.show !== false, rk: Rank.compute() }); st.name = j.user.username; st.show = j.user.show; st.av = j.user.av || ''; st.week = j.week_xp; st.last = Date.now(); this.save(); }
     catch (e) { if (e.status === 401) { st.token = ''; this.save(); } }
     renderStrip();
   },
+  refreshViews() { try { renderStrip(); if ($('#pane-prog')) renderProg(); if (!$('#pane-rank').hidden) renderRank(); } catch (e) { } },
   async logout() { try { await this.api('logout', {}); } catch (e) { } this.load().token = ''; this.save(); }
 };
 /* ---- score de maîtrise : acquis × précision × régularité (0 à 1000), par région et pour le monde ---- */
@@ -1519,7 +1528,9 @@ const Prof = {
   save() { try { localStorage.setItem('etcetera10-prof', JSON.stringify(this.data)); } catch (e) { } },
   reset() { this.data = this.def(); this.save(); this.applyTheme(); },
   merge(o) {
-    const d = this.load();
+    const d = this.load(); this.rollDay();
+    if (o.today && o.today.d === d.today.d) { d.today.n = Math.max(d.today.n, o.today.n || 0); d.today.done = d.today.done || !!o.today.done; }
+    if ((o.setT || 0) > (d.setT || 0)) { for (const k of ['theme', 'proj', 'goal']) if (o[k] !== undefined) d[k] = o[k]; d.setT = o.setT; } // réglages : le plus récent fait foi
     d.xp = Math.max(d.xp, o.xp || 0); for (const k of ['goalDays', 'games', 'perfect', 'survWin', 'marathon', 'best']) d[k] = Math.max(d[k], o[k] || 0);
     d.days = [...new Set([...d.days, ...(o.days || [])])].sort().slice(-400);
     d.hard = [...new Set([...d.hard, ...(o.hard || [])])];
@@ -1699,9 +1710,9 @@ function renderProg() {
     '<div class="card"><h3 class="h3">Sauvegarde</h3><p class="small">Tout est enregistré dans ce navigateur, sur cet appareil. Pour continuer sur un autre appareil, copie ta progression (éléments, XP, badges, préréglages) puis colle-la là-bas.</p>' +
     '<div class="pio"><button class="btn" id="p-exp" type="button">Copier ma progression</button><button class="btn" id="p-imp" type="button">Coller une progression</button><button class="btn" id="p-reset" type="button">Tout effacer</button></div><div id="p-io" hidden style="margin-top:10px"></div></div>';
   $$('[data-go]', p).forEach(b => b.addEventListener('click', () => { S.regions = new Set([b.dataset.go]); S.perso = true; S.step = 2; switchTab('play'); renderWiz(); }));
-  $$('[data-th]', p).forEach(b => b.addEventListener('click', () => { d.theme = b.dataset.th; Prof.save(); Prof.applyTheme(); renderProg(); }));
-  $$('[data-pj]', p).forEach(b => b.addEventListener('click', () => { d.proj = b.dataset.pj; Prof.save(); applyProj(); renderProg(); }));
-  $$('[data-goal]', p).forEach(b => b.addEventListener('click', () => { d.goal = +b.dataset.goal; Prof.save(); renderProg(); }));
+  $$('[data-th]', p).forEach(b => b.addEventListener('click', () => { d.theme = b.dataset.th; d.setT = Date.now(); Prof.save(); Prof.applyTheme(); renderProg(); }));
+  $$('[data-pj]', p).forEach(b => b.addEventListener('click', () => { d.proj = b.dataset.pj; d.setT = Date.now(); Prof.save(); applyProj(); renderProg(); }));
+  $$('[data-goal]', p).forEach(b => b.addEventListener('click', () => { d.goal = +b.dataset.goal; d.setT = Date.now(); Prof.save(); renderProg(); }));
   bindData(p);
 }
 function bindData(w) {
@@ -1718,7 +1729,7 @@ function bindData(w) {
   });
   const rs = $('#p-reset', w);
   rs.addEventListener('click', () => {
-    if (rs.dataset.sure) { Prog.reset(); Prof.reset(); renderProg(); renderStrip(); return; }
+    if (rs.dataset.sure) { Prog.reset(); Prof.reset(); renderProg(); renderStrip(); Account.sync(true); return; }
     rs.dataset.sure = 1; rs.textContent = 'Confirmer : tout effacer ?'; setTimeout(() => { if (rs.isConnected) { delete rs.dataset.sure; rs.textContent = 'Tout effacer'; } }, 4000);
   });
 }
@@ -1854,7 +1865,7 @@ function bindProg(w) {
   });
   const rs = $('#p-reset', w);
   rs.addEventListener('click', () => {
-    if (rs.dataset.sure) { Prog.reset(); renderWiz(false); return; }
+    if (rs.dataset.sure) { Prog.reset(); renderWiz(false); Account.sync(true); return; }
     rs.dataset.sure = 1; rs.textContent = 'Confirmer : tout effacer ?'; setTimeout(() => { if (rs.isConnected) { delete rs.dataset.sure; rs.textContent = 'Tout effacer'; } }, 4000);
   });
 }
@@ -2008,11 +2019,11 @@ function switchTab(t) {
 /* ============================================================
    Partie
    ============================================================ */
-const NEWS = { v: '2026-12-02b', date: '2 décembre 2026', t: 'Early access', items: [
+const NEWS = { v: '2026-12-02c', date: '2 décembre 2026', t: 'Early access', items: [
   ['Icônes', ['Les émojis sont remplacés par des icônes dessinées aux couleurs du site']],
   ['Jeu', ['Nouveau mode : le pays est coloré sur la carte, tu écris son nom', 'Complétion grisée du nom pendant la saisie (orthographe souple), comme Safari ou Google']],
   ['Révision', ['La carte reste en Mercator', 'Bouton ⤢ : gros plan plein écran sur la sélection (régions et catégories)']],
-  ['Compte', ['Photo de profil (visible aussi au classement)', 'Changer de pseudo', 'Changer de mot de passe']],
+  ['Compte', ['Progression synchronisée entre tes appareils (niveau, badges, série de jours, classement)', 'Photo de profil (visible aussi au classement)', 'Changer de pseudo', 'Changer de mot de passe']],
   ['Interface', ['Cloche des nouveautés', 'Les décors de la page d’accueil vont jusqu’au bord de l’écran', 'Textes inutiles retirés']],
   ['Cartes', ['11 projections au choix, aperçu de la carte, contours des océans plus fins']],
   ['Avant', ['Repères géographiques, classement par région, corrections de frontières']]
@@ -2092,6 +2103,8 @@ function initNews() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 }
 initNews();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Account.on() && Date.now() - (Account.load().last || 0) > 15000 && !(G && G.cur && !G.ended)) Account.sync(); });
+setInterval(() => { if (!document.hidden && Account.on() && !(G && G.cur && !G.ended)) Account.sync(); }, 120000);
 startIcons();
 function applyProj() {
   document.documentElement.toggleAttribute('data-np', currentProj() !== 'merc');
