@@ -203,7 +203,7 @@ async function onRequest({ request, env, params }) {
       await clear(db, k);
       return json({ ok: true });
     }
-    if (route === 'me' && method === 'GET') return json({ user: pub(u) });
+    if (route === 'me' && method === 'GET') return json({ user: pub(u), data: u.data || '' });
     return err('Route inconnue.', 404);
   } catch (e) {
     return err('Erreur serveur.', 500);
