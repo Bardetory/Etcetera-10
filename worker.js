@@ -62,6 +62,8 @@ async function ensureTables(db) {
   if (tableReady) return;
   await db.prepare('CREATE TABLE IF NOT EXISTS scores (user_id INTEGER NOT NULL, region TEXT NOT NULL, score INTEGER NOT NULL DEFAULT 0, m REAL NOT NULL DEFAULT 0, p REAL NOT NULL DEFAULT 0, g REAL NOT NULL DEFAULT 0, a INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL DEFAULT 0, upd INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (user_id, region))').run();
   await db.prepare('CREATE INDEX IF NOT EXISTS idx_scores_rank ON scores(region, score DESC)').run();
+  await db.prepare('CREATE TABLE IF NOT EXISTS defi (user_id INTEGER NOT NULL, day TEXT NOT NULL, acc INTEGER NOT NULL, secs INTEGER NOT NULL DEFAULT 0, upd INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (user_id, day))').run();
+  await db.prepare('CREATE INDEX IF NOT EXISTS idx_defi_day ON defi(day, acc DESC)').run();
   try { await db.prepare('ALTER TABLE users ADD COLUMN avatar TEXT').run(); } catch (e) { } // déjà présente : normal
   tableReady = true;
 }
@@ -202,6 +204,37 @@ async function onRequest({ request, env, params }) {
       await db.prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?').bind(u.id, keep).run(); // les autres appareils doivent se reconnecter
       await clear(db, k);
       return json({ ok: true });
+    }
+    if (route === 'defi/submit' && method === 'POST') { // un seul essai par jour ; le résultat est définitif
+      const today = parisDay(); if (String(body.day) !== today) return err('Ce n’est pas le défi du jour.');
+      const acc = Math.max(0, Math.min(1000, Math.round(+body.acc))), secs = Math.max(0, Math.min(86400, Math.round(+body.secs || 0)));
+      if (!Number.isFinite(acc)) return err('Résultat invalide.');
+      await db.prepare('INSERT INTO defi (user_id, day, acc, secs, upd) VALUES (?, ?, ?, ?, ?) ON CONFLICT(user_id, day) DO NOTHING').bind(u.id, today, acc, secs, now()).run();
+      const mine = await db.prepare('SELECT acc, secs FROM defi WHERE user_id = ? AND day = ?').bind(u.id, today).first();
+      return json({ done: true, acc: mine.acc, secs: mine.secs });
+    }
+    if (route === 'defi/board' && method === 'GET') {
+      const today = parisDay(), scope = url.searchParams.get('scope') === 'all' ? 'all' : 'day';
+      const mine = await db.prepare('SELECT acc, secs FROM defi WHERE user_id = ? AND day = ?').bind(u.id, today).first();
+      if (!mine) return json({ done: false, rows: [] }); // le classement s'ouvre une fois le défi terminé
+      let rows = [], me = null;
+      if (scope === 'day') {
+        const rs = await db.prepare('SELECT x.id AS uid, x.display AS name, x.avatar AS av, d.acc AS acc, d.secs AS secs FROM defi d JOIN users x ON x.id = d.user_id WHERE d.day = ? AND x.show_rank = 1 ORDER BY d.acc DESC, d.secs ASC, x.id ASC LIMIT ?').bind(today, TOP).all();
+        rows = (rs.results || []).map((r, i) => ({ rank: i + 1, name: r.name, av: r.av || '', acc: r.acc, secs: r.secs, me: r.uid === u.id }));
+        const c = await db.prepare('SELECT COUNT(*) AS c FROM defi d JOIN users x ON x.id = d.user_id WHERE d.day = ? AND x.show_rank = 1 AND (d.acc > ? OR (d.acc = ? AND d.secs < ?))').bind(today, mine.acc, mine.acc, mine.secs).first();
+        me = { rank: u.show_rank ? c.c + 1 : null, acc: mine.acc, secs: mine.secs };
+      } else { // moyenne de précision sur tous les défis joués ; absent du classement après 3 jours sans jouer
+        const lim = new Date(today + 'T00:00:00Z'); lim.setUTCDate(lim.getUTCDate() - 3); const minDay = lim.toISOString().slice(0, 10);
+        const rs = await db.prepare('SELECT x.id AS uid, x.display AS name, x.avatar AS av, AVG(d.acc) AS acc, COUNT(*) AS n, MAX(d.day) AS last FROM defi d JOIN users x ON x.id = d.user_id WHERE x.show_rank = 1 GROUP BY d.user_id HAVING MAX(d.day) >= ? ORDER BY AVG(d.acc) DESC, COUNT(*) DESC, x.id ASC LIMIT ?').bind(minDay, TOP).all();
+        rows = (rs.results || []).map((r, i) => ({ rank: i + 1, name: r.name, av: r.av || '', acc: Math.round(r.acc), n: r.n, me: r.uid === u.id }));
+        const av = await db.prepare('SELECT AVG(acc) AS a, COUNT(*) AS n FROM defi WHERE user_id = ?').bind(u.id).first();
+        me = { rank: (rows.find(r => r.me) || {}).rank || null, acc: Math.round(av.a || 0), n: av.n };
+      }
+      return json({ done: true, scope, rows, me });
+    }
+    if (route === 'defi/status' && method === 'GET') {
+      const mine = await db.prepare('SELECT acc, secs FROM defi WHERE user_id = ? AND day = ?').bind(u.id, parisDay()).first();
+      return json({ done: !!mine, acc: mine ? mine.acc : 0, secs: mine ? mine.secs : 0 });
     }
     if (route === 'me' && method === 'GET') return json({ user: pub(u), data: u.data || '' });
     return err('Route inconnue.', 404);
