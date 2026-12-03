@@ -68,7 +68,7 @@ async function ensureTables(db) {
   tableReady = true;
 }
 const pub = u => ({ username: u.display, xp: u.xp, level: u.level, show: !!u.show_rank, av: u.avatar || '' });
-const AV_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+const AV_RE = /^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+|flag:[a-z]{2})$/;
 const ipOf = req => req.headers.get('cf-connecting-ip') || 'x';
 
 async function scoreOf(db, u, region) {
