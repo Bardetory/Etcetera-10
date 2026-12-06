@@ -674,7 +674,7 @@ svg.map.fast>*{visibility:hidden}
 .gvhost{position:absolute;inset:0;overflow:hidden;background:#03050c var(--stars);background-size:420px 420px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .gvcv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .gvcred{position:absolute;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(4px + env(safe-area-inset-bottom,0px));font:500 10px var(--font-body);color:rgba(255,255,255,.55);pointer-events:none;text-shadow:0 0 3px #000;z-index:2}
-.mlhost .mlmap{position:absolute;inset:0;touch-action:none}.mlhost .maplibregl-canvas{outline:none}.mlhost .maplibregl-ctrl-attrib{background:rgba(3,5,12,.55)!important;color:rgba(255,255,255,.7)!important;font:500 10px var(--font-body)!important;margin:0 0 calc(2px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))!important;border-radius:6px}.mlhost .maplibregl-ctrl-attrib a{color:inherit!important}.mlhost .maplibregl-ctrl-attrib-button{filter:invert(1)}
+.mlhost::before{content:'';position:absolute;left:50%;top:var(--gy,50%);width:calc(var(--gr,300px)*2.5);height:calc(var(--gr,300px)*2.5);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,transparent 77%,rgba(90,160,255,.42) 80.5%,rgba(60,120,240,.18) 87%,rgba(40,90,220,.05) 95%,transparent 100%);opacity:var(--ga,1);pointer-events:none;z-index:0}.mlhost .gvlab{font-size:13px;letter-spacing:.03em;animation:gvlin .35s ease-out}@keyframes gvlin{from{opacity:0;margin-top:4px}to{opacity:1;margin-top:0}}.mlhost .mlmap{position:absolute;inset:0;touch-action:none}.mlhost .maplibregl-canvas{outline:none}.mlhost .maplibregl-ctrl-attrib{background:rgba(3,5,12,.55)!important;color:rgba(255,255,255,.7)!important;font:500 10px var(--font-body)!important;margin:0 0 calc(2px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))!important;border-radius:6px}.mlhost .maplibregl-ctrl-attrib a{color:inherit!important}.mlhost .maplibregl-ctrl-attrib-button{filter:invert(1)}
 .gvov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .gvm{position:absolute;left:0;top:0;will-change:transform}
 .gvlab{position:absolute;left:0;top:0;transform:translate(-50%,-135%);white-space:nowrap;font:600 12px var(--font-body);color:#fff;text-shadow:0 0 3px #03050c,0 0 3px #03050c,0 0 6px #03050c}.gvlab.cont{color:#ffcf5a}
@@ -2078,14 +2078,14 @@ class MLGlobe {
     const hv = this.mapEl = host.firstChild;
     const map = this.map = new maplibregl.Map({
       container: hv, style: { version: 8, projection: { type: 'globe' }, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#0b2442' } }],
-        sky: { 'sky-color': '#2f6fbf', 'horizon-color': '#9fd0ff', 'fog-color': '#cfe6ff', 'sky-horizon-blend': .6, 'horizon-fog-blend': .55, 'fog-ground-blend': .3, 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, .9, 8, 0] } },
+        sky: { 'sky-color': '#1f5fc4', 'horizon-color': '#8fcaff', 'fog-color': '#bfe0ff', 'sky-horizon-blend': .85, 'horizon-fog-blend': .8, 'fog-ground-blend': .45, 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 4, 1, 7, .5, 10, 0] } },
       center: [10, 20], zoom: 1.6, minZoom: .6, maxZoom: 17.5, maxPitch: 0, pitchWithRotate: false, dragRotate: false, keyboard: false, doubleClickZoom: true, renderWorldCopies: false,
       attributionControl: false, fadeDuration: 100, canvasContextAttributes: { antialias: true }, cancelPendingTileRequestsWhileZooming: true, maxTileCacheSize: 240
     });
     map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '' }), 'bottom-left');
     map.touchZoomRotate.disableRotation();
     this.cam0 = { lon: 10, lat: 20, z: 1.6 }; this.home = { lon: 10, lat: 20, z: 1.6 }; this.pt = 120; this.pb = 104;
-    map.on('load', () => { this.ready = true; this.addSources(); this.setProvider(0); this.sync(); if (this.pend) { const p = this.pend; this.pend = null; p(); } this.moved(); });
+    const m0 = map; map.on('load', () => { this.ready = true; this.addSources(); this.setProvider(0); this.sync(); if (this.nightData) m0.getSource('night').setData(this.nightData); if (this.pend) { const p = this.pend; this.pend = null; p(); } this.moved(); });
     map.on('move', () => this.moved());
     map.on('resize', () => this.moved());
     map.on('click', e => { if (!this.gm.cb.tap) return; const [wx, wy] = this.ll2w(this.wrapLon(e.lngLat.lng), e.lngLat.lat); this.gm.cb.tap(wx, wy, e.point.x, e.point.y); });
@@ -2120,8 +2120,9 @@ class MLGlobe {
     const m = this.map, E = { type: 'FeatureCollection', features: [] };
     m.addSource('bord', { type: 'geojson', data: E, tolerance: .15, buffer: 16 });
     m.addSource('dyn', { type: 'geojson', data: E, tolerance: .15, buffer: 16 });
-    m.addSource('pts', { type: 'geojson', data: E });
+    m.addSource('pts', { type: 'geojson', data: E }); m.addSource('night', { type: 'geojson', data: E });
     const zi = (a, b, c) => ['interpolate', ['linear'], ['zoom'], 1, a, 5, b, 12, c];
+    m.addLayer({ id: 'night', type: 'fill', source: 'night', paint: { 'fill-color': '#020a1c', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 3, ['get', 'o'], 6, ['*', ['get', 'o'], .3]], 'fill-antialias': false } });
     m.addLayer({ id: 'dyn-fill', type: 'fill', source: 'dyn', filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['>', ['get', 'fo'], 0]], paint: { 'fill-color': ['to-color', ['get', 'fc']], 'fill-opacity': ['get', 'fo'], 'fill-antialias': true } });
     m.addLayer({ id: 'bord-dark', type: 'line', source: 'bord', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#0a0e20', 'line-opacity': .45, 'line-width': zi(1.2, 2.2, 3.6) } });
     m.addLayer({ id: 'bord-white', type: 'line', source: 'bord', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#ffffff', 'line-opacity': .7, 'line-width': zi(.5, .9, 1.5) } });
@@ -2132,7 +2133,22 @@ class MLGlobe {
     const m = this.map, P = this.PROV[i]; this.pi = i; this.fails = 0;
     if (m.getLayer('sat')) m.removeLayer('sat'); if (m.getSource('sat')) m.removeSource('sat');
     m.addSource('sat', { type: 'raster', tiles: [P.u], tileSize: 256, maxzoom: P.mz, attribution: P.a });
-    m.addLayer({ id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-fade-duration': 160, 'raster-resampling': 'linear', 'raster-contrast': .06, 'raster-saturation': .08 } }, m.getLayer('dyn-fill') ? 'dyn-fill' : undefined);
+    m.addLayer({ id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-fade-duration': 160, 'raster-resampling': 'linear', 'raster-contrast': .06, 'raster-saturation': .08 } }, m.getLayer('night') ? 'night' : undefined);
+  }
+  /* ---- soleil : terminateur avec crépuscules (fixe dans le monde, face éclairée tournée vers la zone de jeu) ---- */
+  sun(lonS, decl) {
+    const R = Math.PI / 180, d = decl * R, bands = [[0, .2], [-6, .16], [-12, .16], [-18, .2]], feats = [], p0 = -d, l0 = lonS + 180;
+    for (const [a, o] of bands) {
+      const dl = (90 + a) * R, pts = [];
+      for (let b = 0; b < 360; b += 1.5) {
+        const th = b * R, la = Math.asin(Math.sin(p0) * Math.cos(dl) + Math.cos(p0) * Math.sin(dl) * Math.cos(th)), lo = l0 + Math.atan2(Math.sin(th) * Math.sin(dl) * Math.cos(p0), Math.cos(dl) - Math.sin(p0) * Math.sin(la)) / R;
+        pts.push([((lo + 540) % 360) - 180, Math.max(-85, Math.min(85, la / R))]);
+      }
+      pts.sort((x, y) => x[0] - y[0]); const edge = d >= 0 ? -85 : 85;
+      const ring = [[-180, pts[0][1]], ...pts, [180, pts[pts.length - 1][1]], [180, edge], [-180, edge], [-180, pts[0][1]]];
+      feats.push({ type: 'Feature', properties: { o }, geometry: { type: 'Polygon', coordinates: [ring] } });
+    }
+    this.nightData = { type: 'FeatureCollection', features: feats }; if (this.ready) this.map.getSource('night').setData(this.nightData);
   }
   /* ---- données du jeu (SVG masqué → GeoJSON) ---- */
   rings(el) {
@@ -2208,7 +2224,12 @@ class MLGlobe {
     const g = this.gm, z = this.map.getZoom(), k = Math.max(.02, 512 * Math.pow(2, z) / 4096), c = this.map.getCenter(), [wx, wy] = this.ll2w(this.wrapLon(c.lng), c.lat);
     g.T.k = k; g.T.x = this.w / 2 - k * wx; g.T.y = (this.cy || this.h / 2) - k * wy;
   }
-  moved() { this.syncT(); if (this.ready) this.placeOv(); }
+  moved() {
+    this.syncT(); if (this.ready) this.placeOv();
+    const m = this.map, z = m.getZoom(), Rg = .875 * 512 * Math.pow(2, z) / (2 * Math.PI), c = m.getCenter(), st = this.host.style;
+    st.setProperty('--gr', Rg.toFixed(0) + 'px'); st.setProperty('--gy', (this.cy || this.h / 2).toFixed(0) + 'px'); st.setProperty('--ga', Math.max(0, Math.min(1, 1.6 - z * .22)).toFixed(2));
+    st.backgroundPosition = (-c.lng * 1.6).toFixed(0) + 'px ' + (c.lat * 1.6).toFixed(0) + 'px';
+  }
   setRegions(ids, keep) {
     this.regs = ids; const gm = this.gm; let c = gm.regionCenter(ids), rho = 90;
     if (ids.length < ALLR.length) {
@@ -2218,10 +2239,10 @@ class MLGlobe {
     }
     this.home = { lon: c[0], lat: Math.max(-80, Math.min(80, c[1])), z: this.fitZ(rho) };
     if (!keep || !this.inited) { this.inited = true; this.map.jumpTo({ center: [this.home.lon, this.home.lat], zoom: this.home.z }); }
-    this.lsig = null; this.sync(); this.moved();
+    this.sun(this.home.lon + 55, 16); this.lsig = null; this.sync(); this.moved();
   }
   intro() {
-    const h = this.home, go = () => { this.map.jumpTo({ center: [h.lon - 100, Math.max(-25, Math.min(40, h.lat * .6))], zoom: Math.max(.7, h.z - 1.6) }); this.flyTo(h.lon, h.lat, h.z, true, 2600); };
+    const h = this.home, go = () => { this.map.jumpTo({ center: [h.lon - 130, Math.max(-25, Math.min(40, h.lat * .6))], zoom: .6 }); this.flyTo(h.lon, h.lat, h.z, true, 3600); };
     if (this.ready) go(); else this.pend = go;
   }
   stopFly() { try { this.map.stop(); } catch (e) { } }
@@ -2230,7 +2251,9 @@ class MLGlobe {
       z = Math.max(.6, Math.min(17, z)); lat = Math.max(-82, Math.min(82, lat));
       if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { this.map.jumpTo({ center: [lon, lat], zoom: z }); return; }
       const c = this.map.getCenter(); let dl = lon - c.lng; dl = ((dl + 540) % 360) - 180;
-      this.map.easeTo({ center: [c.lng + dl, lat], zoom: z, duration: dur || Math.min(1300, 550 + Math.hypot(dl, lat - c.lat) * 6 + Math.abs(z - this.map.getZoom()) * 70), easing: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, essential: true });
+      const dist = Math.hypot(dl, lat - c.lat), du = dur || Math.min(1900, 650 + dist * 9 + Math.abs(z - this.map.getZoom()) * 90), ez = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      if (dist > 22 && !dur) this.map.flyTo({ center: [c.lng + dl, lat], zoom: z, duration: du, curve: 1.25, easing: ez, essential: true });
+      else this.map.easeTo({ center: [c.lng + dl, lat], zoom: z, duration: du, easing: ez, essential: true });
     };
     if (this.ready) doIt(); else this.pend = doIt;
   }
@@ -2984,7 +3007,7 @@ function switchTab(t) {
 /* ============================================================
    Partie
    ============================================================ */
-const NEWS = { v: '2026-12-07a', date: '2 décembre 2026', t: 'Early access', items: [
+const NEWS = { v: '2026-12-07b', date: '2 décembre 2026', t: 'Early access', items: [
   ['Corrections', ['Les propositions d’autocomplétion cliquées sont maintenant toujours prises en compte, même si ce n’est pas la première', 'Points des petits pays plus gros et plus faciles à toucher', 'Abkhazie supprimée : elle fait partie de la Géorgie', 'Validation d’un pays ou d’une capitale de nouveau fiable', 'Points de la carte revenus à leur ancien aspect ; seul le petit pays interrogé a une zone de clic agrandie, comme pour les pays-îles'], ],
   ['Défi du jour', ['Nouveau bouton en haut du menu : un thème de géographie différent chaque jour (le Sahel, les Balkans, les fleuves de Sibérie…), le même pour tout le monde', 'Une seule tentative par jour ; après le défi, classement du jour (précision, puis rapidité) et classement général (moyenne de tous tes défis)', 'Sans compte, le classement reste flouté', 'Plus de 100 défis en rotation, soit plus de trois mois sans répétition', 'Le défi se joue sur une seule page : la carte à gauche (4/5), le classement à droite (1/5)', 'Avant de commencer, la carte est floutée sur la région ; un décompte de 3 secondes surligne ce qui sera interrogé', 'Toute la région reste cliquable (autres pays, fleuves, reliefs…), même ce qui n’est pas interrogé', 'En fin de défi : barre d’XP et bouton vers le classement', 'Une fois le défi fait, le bouton du menu devient « Classement du défi du jour »']],
   ['Icônes', ['Les émojis sont remplacés par des icônes dessinées aux couleurs du site']],
@@ -2992,7 +3015,7 @@ const NEWS = { v: '2026-12-07a', date: '2 décembre 2026', t: 'Early access', it
   ['Révision', ['La carte reste en Mercator', 'Bouton ⤢ : gros plan plein écran sur la sélection (régions et catégories)']],
   ['Compte', ['Progression synchronisée entre tes appareils (niveau, badges, série de jours, classement)', 'Photo de profil (visible aussi au classement)', 'Changer de pseudo', 'Changer de mot de passe', 'Sans photo, ton profil reçoit un drapeau tiré au hasard, qu’il garde ; clique sur ta photo pour importer une image ou choisir le drapeau de ton choix (recherche par pays), pseudo et mot de passe regroupés dans deux cartes']],
   ['Interface', ['Cloche des nouveautés', 'Les décors de la page d’accueil vont jusqu’au bord de l’écran', 'Textes inutiles retirés']],
-  ['Cartes', ['11 projections au choix, aperçu de la carte, contours des océans plus fins', 'Mers et océans redessinés : limites plus lisses qui suivent les côtes, sans chevauchement, et tous les océans (dont l’océan Austral) et les grandes mers du globe ajoutés', 'Grands lacs ajoutés à la catégorie Mers (Grands Lacs d’Amérique du Nord, Baïkal, Titicaca, Malawi, Tchad, mer Morte…)', 'Déserts, forêts et reliefs lissés, découpés sur les côtes et sans chevauchement', 'Fleuves : la liste suit désormais les 50 plus grands fleuves et rivières du monde (Columbia, Madeira et Tamise ajoutés, les cours d’eau plus secondaires retirés) et icône des fleuves simplifiée (goutte d’eau seule)', 'Nouvelle carte : le Globe terrestre, ouvert à tous depuis le menu — une vraie sphère 3D à faire tourner du doigt ou à la souris (avec inertie), zoom molette/pincement, fond d’étoiles qui défile derrière, atmosphère, noms des pays et capitales au choix ; touche un pays pour voir son nom et sa capitale', 'Nouvelle projection « Globe » (disponible dès le niveau 1) : la carte de jeu elle-même devient un globe à faire tourner — tous les modes fonctionnent dessus (pays, capitales, villes, fleuves, mers, reliefs…), la carte pivote vers la bonne réponse quand tu te trompes, fond étoilé qui défile ; le défi du jour reste sur une carte à plat', 'Globe plus fluide : pendant que tu fais tourner ou zoomes, la carte passe en rendu allégé (plus rapide, surtout sur iPad) puis se redessine en détail dès que tu relâches ; le globe d’exploration est lui aussi allégé ; correction d’un point fantôme (par exemple pour le désert de Gobi) qui apparaissait dans l’espace quand l’élément était de l’autre côté de la Terre', 'Globe : plus de points pour les éléments trouvés, seuls les pays se colorent selon la tentative ; la projection Globe est disponible dès le niveau 1 ; correction de l’eau qui prenait la couleur de la terre sous certains angles quand on tient la planète (aussi sur le globe du menu)', 'Globe du jeu : même rendu que le globe du menu (halo, relief, quadrillage), y compris pendant la rotation, et les fleuves trouvés restent affichés pendant le geste ; la rotation se termine plus vite avant que la carte ne se redessine ; saisie des capitales renforcée', 'Globe du jeu repensé façon Google Earth : la carte est un objet fixe, nord en haut, et c’est la caméra qui tourne autour (glisser pour tourner, molette ou pincer pour zoomer vers le point visé) ; les reliefs et points de l’autre face sont simplement cachés par la planète ; les points des petits pays gardent une taille fixe et ne bougent plus ; rendu en WebGL pour la fluidité', 'Globe réaliste : vraies images satellites de la NASA, éclairage du soleil avec face nocturne et lumières des villes, atmosphère lumineuse et reflets sur les océans ; entrée en scène depuis l’espace au début de chaque partie ; frontières et couleurs de jeu nettes à tout zoom ; qualité qui s’adapte toute seule à la puissance de l’appareil', 'Globe : imagerie satellite haute définition qui se raffine en direct pendant le zoom (tuiles NASA chargées à la volée, fondu sans à-coup entre les niveaux, repli sur l’image locale hors ligne) ; frontières toujours nettes ; quand tu rates un élément, le globe zoome automatiquement dessus ; sur tactile, la carte ne bouge plus à l’ouverture du clavier : seule la zone de saisie reste collée en bas, au-dessus du clavier', 'Globe : zoom maximum bien plus net grâce aux images satellites Sentinel-2 (≈10 m/pixel) chargées à la volée, zoom possible plus près ; frontières, points et couleurs de jeu redessinés en continu pendant le déplacement et le zoom, donc nets sans attendre', 'Listes revues : éléments trop secondaires retirés (petits canaux, forêts et déserts mineurs, doublons de reliefs)', 'Globe : nouvelle carte satellite MapLibre avec les vraies images Esri World Imagery chargées à la volée à chaque zoom (jusqu’au niveau des rues, bien plus net qu’avant), vraie sphère avec atmosphère, frontières et couleurs de jeu en vecteur toujours nettes ; le jeu fonctionne comme avant (clic, zoom automatique sur l’élément raté, étiquettes) ; si les tuiles Esri sont bloquées, repli automatique sur Sentinel-2 puis sur l’ancien globe']],
+  ['Cartes', ['11 projections au choix, aperçu de la carte, contours des océans plus fins', 'Mers et océans redessinés : limites plus lisses qui suivent les côtes, sans chevauchement, et tous les océans (dont l’océan Austral) et les grandes mers du globe ajoutés', 'Grands lacs ajoutés à la catégorie Mers (Grands Lacs d’Amérique du Nord, Baïkal, Titicaca, Malawi, Tchad, mer Morte…)', 'Déserts, forêts et reliefs lissés, découpés sur les côtes et sans chevauchement', 'Fleuves : la liste suit désormais les 50 plus grands fleuves et rivières du monde (Columbia, Madeira et Tamise ajoutés, les cours d’eau plus secondaires retirés) et icône des fleuves simplifiée (goutte d’eau seule)', 'Nouvelle carte : le Globe terrestre, ouvert à tous depuis le menu — une vraie sphère 3D à faire tourner du doigt ou à la souris (avec inertie), zoom molette/pincement, fond d’étoiles qui défile derrière, atmosphère, noms des pays et capitales au choix ; touche un pays pour voir son nom et sa capitale', 'Nouvelle projection « Globe » (disponible dès le niveau 1) : la carte de jeu elle-même devient un globe à faire tourner — tous les modes fonctionnent dessus (pays, capitales, villes, fleuves, mers, reliefs…), la carte pivote vers la bonne réponse quand tu te trompes, fond étoilé qui défile ; le défi du jour reste sur une carte à plat', 'Globe plus fluide : pendant que tu fais tourner ou zoomes, la carte passe en rendu allégé (plus rapide, surtout sur iPad) puis se redessine en détail dès que tu relâches ; le globe d’exploration est lui aussi allégé ; correction d’un point fantôme (par exemple pour le désert de Gobi) qui apparaissait dans l’espace quand l’élément était de l’autre côté de la Terre', 'Globe : plus de points pour les éléments trouvés, seuls les pays se colorent selon la tentative ; la projection Globe est disponible dès le niveau 1 ; correction de l’eau qui prenait la couleur de la terre sous certains angles quand on tient la planète (aussi sur le globe du menu)', 'Globe du jeu : même rendu que le globe du menu (halo, relief, quadrillage), y compris pendant la rotation, et les fleuves trouvés restent affichés pendant le geste ; la rotation se termine plus vite avant que la carte ne se redessine ; saisie des capitales renforcée', 'Globe du jeu repensé façon Google Earth : la carte est un objet fixe, nord en haut, et c’est la caméra qui tourne autour (glisser pour tourner, molette ou pincer pour zoomer vers le point visé) ; les reliefs et points de l’autre face sont simplement cachés par la planète ; les points des petits pays gardent une taille fixe et ne bougent plus ; rendu en WebGL pour la fluidité', 'Globe réaliste : vraies images satellites de la NASA, éclairage du soleil avec face nocturne et lumières des villes, atmosphère lumineuse et reflets sur les océans ; entrée en scène depuis l’espace au début de chaque partie ; frontières et couleurs de jeu nettes à tout zoom ; qualité qui s’adapte toute seule à la puissance de l’appareil', 'Globe : imagerie satellite haute définition qui se raffine en direct pendant le zoom (tuiles NASA chargées à la volée, fondu sans à-coup entre les niveaux, repli sur l’image locale hors ligne) ; frontières toujours nettes ; quand tu rates un élément, le globe zoome automatiquement dessus ; sur tactile, la carte ne bouge plus à l’ouverture du clavier : seule la zone de saisie reste collée en bas, au-dessus du clavier', 'Globe : zoom maximum bien plus net grâce aux images satellites Sentinel-2 (≈10 m/pixel) chargées à la volée, zoom possible plus près ; frontières, points et couleurs de jeu redessinés en continu pendant le déplacement et le zoom, donc nets sans attendre', 'Listes revues : éléments trop secondaires retirés (petits canaux, forêts et déserts mineurs, doublons de reliefs)', 'Globe : nouvelle carte satellite MapLibre avec les vraies images Esri World Imagery chargées à la volée à chaque zoom (jusqu’au niveau des rues, bien plus net qu’avant), vraie sphère avec atmosphère, frontières et couleurs de jeu en vecteur toujours nettes ; le jeu fonctionne comme avant (clic, zoom automatique sur l’élément raté, étiquettes) ; si les tuiles Esri sont bloquées, repli automatique sur Sentinel-2 puis sur l’ancien globe', 'Globe plus proche de Google Earth : halo bleu lumineux autour de la planète, soleil avec jour, crépuscule et nuit qui s’estompent quand on zoome pour garder les pays lisibles, fond d’étoiles qui défile légèrement quand on tourne, entrée depuis l’espace plus lente, vols de caméra en arc (on s’éloigne puis on plonge) pour les longs trajets, étiquettes qui apparaissent en fondu']],
   ['Avant', ['Repères géographiques, classement par région, corrections de frontières']]
 ] };
 /* Icônes dessinées pour le site : trait encre, une couleur propre à chacune. Les émojis du texte sont remplacés automatiquement. */
