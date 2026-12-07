@@ -674,7 +674,7 @@ svg.map.fast>*{visibility:hidden}
 .gvhost{position:absolute;inset:0;overflow:hidden;background:#03050c var(--stars);background-size:420px 420px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .gvcv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .gvcred{position:absolute;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(4px + env(safe-area-inset-bottom,0px));font:500 10px var(--font-body);color:rgba(255,255,255,.55);pointer-events:none;text-shadow:0 0 3px #000;z-index:2}
-.mlhost::before{content:'';position:absolute;left:50%;top:var(--gy,50%);width:calc(var(--gr,300px)*2.5);height:calc(var(--gr,300px)*2.5);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,transparent 77%,rgba(90,160,255,.42) 80.5%,rgba(60,120,240,.18) 87%,rgba(40,90,220,.05) 95%,transparent 100%);opacity:var(--ga,1);pointer-events:none;z-index:0}.mlshade{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(170,210,255,0) 58%,rgba(170,210,255,calc(.2*var(--sr,1))) 88%,rgba(205,230,255,calc(.42*var(--sr,1))) 100%),radial-gradient(circle farthest-side at 21% 17%,rgba(2,6,20,0) 55%,rgba(2,6,20,calc(.36*var(--sn,1))) 76%,rgba(1,4,14,calc(.9*var(--sn,1))) 100%)}.mlhost .gvlab{font-size:13px;letter-spacing:.03em;animation:gvlin .35s ease-out}@keyframes gvlin{from{opacity:0;margin-top:4px}to{opacity:1;margin-top:0}}.mlhost .mlmap{position:absolute;inset:0;touch-action:none}.mlhost .maplibregl-canvas{outline:none}.mlhost .maplibregl-ctrl-attrib{background:rgba(3,5,12,.55)!important;color:rgba(255,255,255,.7)!important;font:500 10px var(--font-body)!important;margin:0 0 calc(2px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))!important;border-radius:6px}.mlhost .maplibregl-ctrl-attrib a{color:inherit!important}.mlhost .maplibregl-ctrl-attrib-button{filter:invert(1)}
+.mlhost::before{content:'';position:absolute;left:50%;top:var(--gy,50%);width:calc(var(--gr,300px)*2.5);height:calc(var(--gr,300px)*2.5);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,transparent 77%,rgba(90,160,255,.42) 80.5%,rgba(60,120,240,.18) 87%,rgba(40,90,220,.05) 95%,transparent 100%);opacity:var(--ga,1);pointer-events:none;z-index:0}.mlshade{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(170,210,255,0) 58%,rgba(170,210,255,calc(.2*var(--sr,1))) 88%,rgba(205,230,255,calc(.42*var(--sr,1))) 100%),radial-gradient(circle farthest-side at 21% 17%,rgba(0,0,0,0) 66%,rgba(0,0,0,calc(.45*var(--sn,1))) 82%,rgba(0,0,0,calc(.95*var(--sn,1))) 96%,rgba(0,0,0,calc(.98*var(--sn,1))) 100%)}.mlhost .gvlab{font-size:13px;letter-spacing:.03em;animation:gvlin .35s ease-out}@keyframes gvlin{from{opacity:0;margin-top:4px}to{opacity:1;margin-top:0}}.mlhost .mlmw,.mlhost .mlsk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mlhost .mlmw{filter:blur(2px)}.mlhost .mlmap{position:absolute;inset:0;touch-action:none}.mlhost .maplibregl-canvas{outline:none}.mlhost .maplibregl-ctrl-attrib{background:rgba(3,5,12,.55)!important;color:rgba(255,255,255,.7)!important;font:500 10px var(--font-body)!important;margin:0 0 calc(2px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))!important;border-radius:6px}.mlhost .maplibregl-ctrl-attrib a{color:inherit!important}.mlhost .maplibregl-ctrl-attrib-button{filter:invert(1)}
 .gvov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .gvm{position:absolute;left:0;top:0;will-change:transform}
 .gvlab{position:absolute;left:0;top:0;transform:translate(-50%,-135%);white-space:nowrap;font:600 12px var(--font-body);color:#fff;text-shadow:0 0 3px #03050c,0 0 3px #03050c,0 0 6px #03050c}.gvlab.cont{color:#ffcf5a}
@@ -2070,13 +2070,13 @@ class MLGlobe {
   constructor(gm) {
     this.gm = gm; this.TW = 4096; this.TH = 2048; this.DEG = 180 / Math.PI; this.kind = 'ml';
     const host = this.host = document.createElement('div'); host.className = 'gvhost mlhost'; host.style.display = 'none';
-    host.innerHTML = '<div class="mlmap"></div><div class="mlshade"></div><div class="gvov"></div>'; this.shade = host.children[1]; gm.svg.after(host); try { host.style.backgroundImage = 'url(' + MLGlobe.sky() + ')'; host.style.backgroundSize = '4096px 2048px'; host.style.backgroundRepeat = 'no-repeat'; host.style.backgroundColor = '#030508'; } catch (e) { }
+    host.innerHTML = '<canvas class="mlmw"></canvas><canvas class="mlsk"></canvas><div class="mlmap"></div><div class="mlshade"></div><div class="gvov"></div>'; this.mw = host.children[0]; this.sk = host.children[1]; this.shade = host.children[3]; gm.svg.after(host); host.style.backgroundColor = '#030508';
     this.ov = host.lastChild; this.marks = new Map(); this.pi = 0; this.fails = 0; this.tileOk = false; this.ready = false; this.pend = null;
     this.PROV = [
       { u: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', mz: 18, a: 'Imagerie © Esri, Maxar, Earthstar Geographics' },
       { u: 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg', mz: 13, a: 'Sentinel-2 cloudless © EOX (CC BY-NC-SA)' }
     ];
-    const hv = this.mapEl = host.firstChild;
+    const hv = this.mapEl = host.querySelector('.mlmap');
     const map = this.map = new maplibregl.Map({
       container: hv, style: { version: 8, projection: { type: 'globe' }, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#0a1f3a' } }],
         sky: { 'sky-color': '#1f5fc4', 'horizon-color': '#8fcaff', 'fog-color': '#bfe0ff', 'sky-horizon-blend': .85, 'horizon-fog-blend': .8, 'fog-ground-blend': .55, 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 4, 1, 7, .5, 10, 0] } },
@@ -2104,25 +2104,37 @@ class MLGlobe {
     });
     this.mo.observe(gm.svg, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'd'] });
   }
-  static sky() { // vrai ciel : catalogue d’étoiles (magnitude < 6, positions réelles) et Voie lactée, en projection équirectangulaire
-    if (MLGlobe._sky) return MLGlobe._sky; const W = 4096, H = 2048, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-    x.fillStyle = '#030508'; x.fillRect(0, 0, W, H);
-    let D = null; try { D = JSON.parse(document.getElementById('skyd').textContent); } catch (e) { }
-    const X = lo => ((lo + 180) / 360) * W, Y = la => ((90 - la) / 180) * H;
+  static skyData() { // catalogue réel (magnitude < 6) + étoiles faibles + Voie lactée, en vecteurs célestes
+    if (MLGlobe._sd) return MLGlobe._sd; let D = null; try { D = JSON.parse(document.getElementById('skyd').textContent); } catch (e) { }
+    const R = Math.PI / 180, st = [], mw = [];
     if (D) {
-      const lay = document.createElement('canvas'); lay.width = W; lay.height = H; const y = lay.getContext('2d'), al = [.018, .02, .028, .04, .055];
-      D.m.forEach((rings, k) => { y.fillStyle = 'rgba(190,205,240,' + al[k] + ')'; for (const r of rings) { y.beginPath(); for (let q = 0; q < r.length; q += 2) { const px = X(r[q]), py = Y(r[q + 1]); q ? y.lineTo(px, py) : y.moveTo(px, py); } y.closePath(); y.fill(); } });
-      x.save(); try { x.filter = 'blur(10px)'; } catch (e) { } x.drawImage(lay, 0, 0); x.restore();
-      let s = 5; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-      for (let i = 0; i < 7000; i++) { x.fillStyle = 'rgba(200,215,255,' + (.04 + rnd() * .13) + ')'; x.fillRect(rnd() * W, rnd() * H, 1, 1); }
-      const f = D.s; for (let i = 0; i < f.length; i += 4) {
-        const lo = f[i] / 20, la = f[i + 1] / 20, mg = f[i + 2] / 10, bv = f[i + 3] / 10, px = X(lo), py = Y(la), k = Math.max(0, 6.2 - mg);
-        const R = bv < .3 ? 175 : bv < .8 ? 240 : 255, G = bv < .3 ? 200 : bv < .8 ? 238 : bv < 1.3 ? 210 : 185, B = bv < .3 ? 255 : bv < .8 ? 225 : bv < 1.3 ? 175 : 140, a = Math.min(1, .3 + k / 6.5), r = .45 + k * .3;
-        x.fillStyle = 'rgba(' + R + ',' + G + ',' + B + ',' + a + ')'; x.beginPath(); x.arc(px, py, r, 0, 6.2832); x.fill();
-        if (mg < 2.4) { const gr = x.createRadialGradient(px, py, 0, px, py, r * 5); gr.addColorStop(0, 'rgba(' + R + ',' + G + ',' + B + ',.32)'); gr.addColorStop(1, 'rgba(' + R + ',' + G + ',' + B + ',0)'); x.fillStyle = gr; x.fillRect(px - r * 5, py - r * 5, r * 10, r * 10); }
-      }
+      const f = D.s; for (let i = 0; i < f.length; i += 4) { const a = f[i] / 20 * R, d = f[i + 1] / 20 * R, mg = f[i + 2] / 10, bv = f[i + 3] / 10; st.push([Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d), mg, bv]); }
+      let s = 9; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 7000; i++) { const a = rnd() * 6.2832, z = rnd() * 2 - 1, q = Math.sqrt(1 - z * z); st.push([q * Math.cos(a), q * Math.sin(a), z, 6.3 + rnd() * 1.7, .6]); }
+      D.m.forEach((rings, k) => rings.forEach(r => { const o = []; for (let q = 0; q < r.length; q += 2) { const a = r[q] * R, d = r[q + 1] * R; o.push([Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)]); } mw.push([k, o]); }));
     }
-    return (MLGlobe._sky = c.toDataURL('image/jpeg', .88));
+    return (MLGlobe._sd = { st, mw });
+  }
+  skyReq() {
+    clearTimeout(this.skIdle); this.skIdle = setTimeout(() => { this.skFull = true; this.drawSky(); }, 160); if (this.skraf) return; const n = performance.now();
+    if (n - this.skT < 40) this.skraf = setTimeout(() => this.drawSky(), 40 - (n - this.skT)); else this.skraf = requestAnimationFrame(() => this.drawSky());
+  }
+  drawSky() { // le ciel est une seconde sphère : il tourne avec la planète (projection azimutale centrée sur la direction opposée à la caméra)
+    this.skraf = 0; this.skT = performance.now(); const full = this.skFull; this.skFull = false; const c = this.sk, mc = this.mw; if (!c || !this.ready) return; const w = this.w, h = this.h, x = c.getContext('2d'), D = MLGlobe.skyData(), m = this.map.getCenter(), R = Math.PI / 180;
+    const a = (m.lng + 180) * R, ph = -m.lat * R, F = [Math.cos(ph) * Math.cos(a), Math.cos(ph) * Math.sin(a), Math.sin(ph)], U = [-Math.sin(ph) * Math.cos(a), -Math.sin(ph) * Math.sin(a), Math.cos(ph)], Rt = [F[1] * U[2] - F[2] * U[1], F[2] * U[0] - F[0] * U[2], F[0] * U[1] - F[1] * U[0]];
+    const sc = Math.max((this.limb || 200) * 1.25, Math.hypot(w, h) / 2 / 1.6), cosMax = Math.cos(Math.min(3.14, Math.hypot(w, h) / sc)), cx = w / 2, cy = this.cy || h / 2;
+    const P = v => { const z = v[0] * F[0] + v[1] * F[1] + v[2] * F[2], th = Math.acos(Math.max(-1, Math.min(1, z))), sn = Math.sqrt(Math.max(1e-9, 1 - z * z)), px = v[0] * Rt[0] + v[1] * Rt[1] + v[2] * Rt[2], py = v[0] * U[0] + v[1] * U[1] + v[2] * U[2]; return [cx + px / sn * th * sc, cy - py / sn * th * sc, th]; };
+    const dpr = Math.min(devicePixelRatio || 1, 2); if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); } x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
+    const k = .25, mx = mc.getContext('2d'); if (mc.width !== Math.round(w * k)) { mc.width = Math.round(w * k); mc.height = Math.round(h * k); } mx.setTransform(k, 0, 0, k, 0, 0); mx.clearRect(0, 0, w, h);
+    const al = [.02, .022, .03, .042, .06]; let lastK = -1;
+    for (const [lv, ring] of D.mw) { let ok = false; mx.beginPath(); let started = false, prev = null; for (let qi = 0; qi < ring.length; qi += 2) { const v = ring[qi], p = P(v); if (p[2] > 2.5) { started = false; continue; } if (!started) { mx.moveTo(p[0], p[1]); started = true; } else mx.lineTo(p[0], p[1]); ok = true; } if (ok) { mx.fillStyle = 'rgba(195,210,245,' + al[lv] + ')'; mx.fill(); } }
+    for (const s of D.st) {
+      if (!full && s[3] > 6.2) continue; const z = s[0] * F[0] + s[1] * F[1] + s[2] * F[2]; if (z < cosMax) continue; const p = P(s); if (p[0] < -6 || p[0] > w + 6 || p[1] < -6 || p[1] > h + 6) continue;
+      const mg = s[3], bv = s[4], kk = Math.max(0, 6.2 - mg), al2 = Math.min(1, .3 + kk / 6.5), r = .4 + kk * .27;
+      x.fillStyle = bv < .3 ? 'rgba(175,200,255,' + al2 + ')' : bv < .8 ? 'rgba(240,238,225,' + al2 + ')' : bv < 1.3 ? 'rgba(255,210,175,' + al2 + ')' : 'rgba(255,185,140,' + al2 + ')';
+      if (r < .9) x.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); else { x.beginPath(); x.arc(p[0], p[1], r, 0, 6.2832); x.fill(); }
+      if (mg < 2.2) { const g = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 5); g.addColorStop(0, 'rgba(210,225,255,.3)'); g.addColorStop(1, 'rgba(210,225,255,0)'); x.fillStyle = g; x.fillRect(p[0] - r * 5, p[1] - r * 5, r * 10, r * 10); }
+    }
   }
   get w() { return this.host.clientWidth; } get h() { return this.host.clientHeight; }
   get cam() { const c = this.map.getCenter(), z = this.map.getZoom(); return { lon: c.lng, lat: c.lat, alt: Math.pow(2, 2.2 - z) }; }
@@ -2133,7 +2145,7 @@ class MLGlobe {
   resize() {
     const h = this.h; if (this.w < 20 || h < 20) return;
     const pt = 120, pb = 104; this.pt = h > pt + pb + 200 ? pt : 0; this.pb = h > pt + pb + 200 ? pb : 0;
-    this.map.resize(); this.map.setPadding({ top: this.pt, bottom: this.pb, left: 0, right: 0 });
+    this.map.resize(); const pk = this.pt + ':' + this.pb; if (pk !== this._pk) { this._pk = pk; this.map.setPadding({ top: this.pt, bottom: this.pb, left: 0, right: 0 }); }
     this.cy = this.pt + (h - this.pt - this.pb) / 2; if (this.regs) this.setRegions(this.regs, true); this.moved();
   }
   /* ---- sources & couches ---- */
@@ -2143,7 +2155,7 @@ class MLGlobe {
     m.addSource('dyn', { type: 'geojson', data: E, tolerance: .15, buffer: 16 });
     m.addSource('pts', { type: 'geojson', data: E }); m.addSource('haze', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]]] } } });
     const zi = (a, b, c) => ['interpolate', ['linear'], ['zoom'], 1, a, 5, b, 12, c];
-    m.addLayer({ id: 'haze', type: 'fill', source: 'haze', paint: { 'fill-color': '#d9e6f4', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], .6, .34, 2, .22, 4, .1, 6, .06], 'fill-antialias': false } });
+    m.addLayer({ id: 'haze', type: 'fill', source: 'haze', paint: { 'fill-color': '#d9e6f4', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], .6, .28, 2, .18, 4, .08, 6, .05], 'fill-antialias': false } });
     m.addSource('dem', { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 11, encoding: 'terrarium', attribution: 'Relief © Mapzen, AWS Terrain Tiles' });
     m.addLayer({ id: 'hill', type: 'hillshade', source: 'dem', paint: { 'hillshade-exaggeration': ['interpolate', ['linear'], ['zoom'], 1, .25, 3, .55, 5, .75], 'hillshade-shadow-color': '#10151f', 'hillshade-highlight-color': '#ffffff', 'hillshade-accent-color': '#1b212d', 'hillshade-illumination-direction': 315, 'hillshade-illumination-anchor': 'map' } });
     m.addLayer({ id: 'dyn-fill', type: 'fill', source: 'dyn', filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['>', ['get', 'fo'], 0]], paint: { 'fill-color': ['to-color', ['get', 'fc']], 'fill-opacity': ['get', 'fo'], 'fill-antialias': true } });
@@ -2155,31 +2167,32 @@ class MLGlobe {
   setProvider(i) {
     const m = this.map, P = this.PROV[i]; this.pi = i; this.fails = 0;
     if (m.getLayer('sat')) m.removeLayer('sat'); if (m.getSource('sat')) m.removeSource('sat');
-    m.addSource('sat', { type: 'raster', tiles: [P.u], tileSize: 256, maxzoom: P.mz, attribution: P.a });
+    m.addSource('sat', { type: 'raster', tiles: [P.u], tileSize: 128, maxzoom: P.mz, attribution: P.a });
     m.addLayer({ id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-fade-duration': 160, 'raster-resampling': 'linear', 'raster-contrast': -.05, 'raster-saturation': -.25, 'raster-brightness-max': .98 } }, m.getLayer('dyn-fill') ? 'dyn-fill' : undefined);
   }
-  /* ---- nuages : image NASA GIBS (MODIS Terra, couleurs réelles) récupérée au début de la partie ; on ne garde que ce qui est blanc ---- */
-  static cloudImg(k) {
-    if (!MLGlobe._cl) MLGlobe._cl = {}; const d = new Date(Date.now() - 864e5 * k), ymd = d.toISOString().slice(0, 10);
-    if (MLGlobe._cl[ymd]) return MLGlobe._cl[ymd];
-    const url = 'https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:4326&BBOX=-180,-90,180,90&WIDTH=2048&HEIGHT=1024&FORMAT=image/jpeg&TIME=' + ymd;
-    return (MLGlobe._cl[ymd] = new Promise((ok, ko) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = () => { delete MLGlobe._cl[ymd]; ko(new Error('nuages')); }; im.src = url; }));
+  /* ---- nuages : tuiles NASA GIBS (VIIRS, couleurs réelles) filtrées pour ne garder que le blanc ; rechargées au début de chaque partie ---- */
+  static regProto() {
+    if (MLGlobe._pr) return; MLGlobe._pr = true;
+    maplibregl.addProtocol('gibsc', async (params, ab) => {
+      const r = await fetch(params.url.replace('gibsc://', 'https://'), { signal: ab && ab.signal }); if (!r.ok) throw new Error('tuile ' + r.status);
+      const bmp = await createImageBitmap(await r.blob()), S = 256, cv = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(S, S) : Object.assign(document.createElement('canvas'), { width: S, height: S }), x = cv.getContext('2d', { willReadFrequently: true });
+      x.drawImage(bmp, 0, 0, S, S); const id = x.getImageData(0, 0, S, S), p = id.data, ss = (v, e0, e1) => { v = (v - e0) / (e1 - e0); v = v < 0 ? 0 : v > 1 ? 1 : v; return v * v * (3 - 2 * v); };
+      for (let i = 0; i < p.length; i += 4) { const a = p[i], b = p[i + 1], c = p[i + 2], mn = Math.min(a, b, c), sat = Math.max(a, b, c) - mn, al = ss(mn, 160, 225) * (1 - ss(sat, 40, 85)); p[i] = 247; p[i + 1] = 250; p[i + 2] = 255; p[i + 3] = al * 240; }
+      x.putImageData(id, 0, 0); const blob = cv.convertToBlob ? await cv.convertToBlob({ type: 'image/png' }) : await new Promise(res => cv.toBlob(res, 'image/png'));
+      return { data: await blob.arrayBuffer() };
+    });
   }
-  async loadClouds() {
-    let im = null; for (const k of [1, 2, 3]) { try { im = await MLGlobe.cloudImg(k); break; } catch (e) { } } if (!im || !this.map) return;
-    const W = 2048, H = 1024, a = document.createElement('canvas'); a.width = W; a.height = H; const ax = a.getContext('2d', { willReadFrequently: true }); ax.drawImage(im, 0, 0, W, H);
-    let id; try { id = ax.getImageData(0, 0, W, H); } catch (e) { return; }
-    const p = id.data, ss = (v, e0, e1) => { v = (v - e0) / (e1 - e0); v = v < 0 ? 0 : v > 1 ? 1 : v; return v * v * (3 - 2 * v); };
-    for (let i = 0; i < p.length; i += 4) { const r = p[i], g = p[i + 1], b = p[i + 2], mn = Math.min(r, g, b), sat = Math.max(r, g, b) - mn, al = ss(mn, 150, 220) * (1 - ss(sat, 40, 90)); p[i] = 246; p[i + 1] = 249; p[i + 2] = 255; p[i + 3] = al * 235; }
-    ax.putImageData(id, 0, 0);
-    const S = 2048, c0 = document.createElement('canvas'); c0.width = c0.height = S; const x = c0.getContext('2d');
-    const mer = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / S)));
-    for (let y = 0; y < S; y++) { const la = mer(y + .5) * 180 / Math.PI, sy = (90 - la) / 180 * H; x.drawImage(a, 0, Math.max(0, Math.min(H - 1, sy)), W, 1, 0, y, S, 1); }
-    const c = document.createElement('canvas'); c.width = c.height = S; const cx2 = c.getContext('2d'); try { cx2.filter = 'blur(1.2px)'; } catch (e) { } cx2.drawImage(c0, 0, 0);
-    const blob = await new Promise(res => c.toBlob(res, 'image/png')); if (!blob || !this.map) return; const url = URL.createObjectURL(blob), m = this.map;
-    if (m.getSource('clouds')) { m.getSource('clouds').updateImage({ url }); return; }
-    m.addSource('clouds', { type: 'image', url, coordinates: [[-180, 85.0511], [180, 85.0511], [180, -85.0511], [-180, -85.0511]] });
-    m.addLayer({ id: 'clouds', type: 'raster', source: 'clouds', paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], .6, .9, 3, .75, 5, .4, 6.5, .22], 'raster-fade-duration': 800, 'raster-resampling': 'linear' } }, m.getLayer('dyn-fill') ? 'dyn-fill' : undefined);
+  async loadClouds() { // choisit la date la plus récente disponible, puis (re)charge les tuiles
+    if (this.cloudBusy) return; this.cloudBusy = true;
+    try {
+      MLGlobe.regProto(); const m = this.map; let day = null;
+      for (const k of [0, 1, 2]) { const ymd = new Date(Date.now() - 864e5 * k).toISOString().slice(0, 10); try { const r = await fetch('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/' + ymd + '/GoogleMapsCompatible_Level9/1/0/0.jpg', { cache: 'no-store' }); if (r.ok) { day = ymd; break; } } catch (e) { } }
+      if (!day || !this.map) return; this.cloudDay = day;
+      const tl = ['gibsc://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/' + day + '/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg?r=' + Date.now()];
+      if (m.getSource('clouds')) m.getSource('clouds').setTiles(tl);
+      else { m.addSource('clouds', { type: 'raster', tiles: tl, tileSize: 256, maxzoom: 9, attribution: 'Nuages © NASA GIBS' });
+        m.addLayer({ id: 'clouds', type: 'raster', source: 'clouds', paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], .6, .92, 3, .8, 5, .45, 6.5, .25], 'raster-fade-duration': 700, 'raster-resampling': 'linear' } }, m.getLayer('dyn-fill') ? 'dyn-fill' : undefined); }
+    } catch (e) { } finally { this.cloudBusy = false; }
   }
   /* ---- données du jeu (SVG masqué → GeoJSON) ---- */
   rings(el) {
@@ -2264,7 +2277,7 @@ class MLGlobe {
     const m = this.map, z = m.getZoom(), Rg = this.limbR(), c = m.getCenter(), st = this.host.style, sh = this.shade, cl = (v, a, b) => Math.max(0, Math.min(1, (v - a) / (b - a)));
     st.setProperty('--gr', Rg.toFixed(1) + 'px'); st.setProperty('--gy', (this.cy || this.h / 2).toFixed(0) + 'px'); st.setProperty('--ga', (1 - cl(z, 2.6, 4.6)).toFixed(2));
     if (sh) { const D = Rg * 2; sh.style.width = sh.style.height = D.toFixed(1) + 'px'; sh.style.left = (this.w / 2 - Rg).toFixed(1) + 'px'; sh.style.top = ((this.cy || this.h / 2) - Rg).toFixed(1) + 'px'; sh.style.display = Rg > this.w * 3 ? 'none' : ''; sh.style.setProperty('--sn', (1 - cl(z, 2.4, 4.4)).toFixed(2)); sh.style.setProperty('--sr', (1 - cl(z, 3, 5.4)).toFixed(2)); }
-    st.backgroundPosition = (this.w / 2 - 2048 - c.lng * 1.4).toFixed(0) + 'px ' + (this.h / 2 - 1024 + c.lat * 1.4).toFixed(0) + 'px';
+    this.limb = Rg; this.skyReq();
   }
   setRegions(ids, keep) {
     this.regs = ids; const gm = this.gm; let c = gm.regionCenter(ids), rho = 90;
@@ -2278,7 +2291,7 @@ class MLGlobe {
     this.lsig = null; this.sync(); this.moved();
   }
   intro() {
-    const h = this.home, go = () => { this.map.jumpTo({ center: [h.lon - 130, Math.max(-25, Math.min(40, h.lat * .6))], zoom: .6 }); this.flyTo(h.lon, h.lat, h.z, true, 3600); };
+    this.loadClouds(); const h = this.home, go = () => { this.map.jumpTo({ center: [h.lon - 130, Math.max(-25, Math.min(40, h.lat * .6))], zoom: .6 }); this.flyTo(h.lon, h.lat, h.z, true, 3600); };
     if (this.ready) go(); else this.pend = go;
   }
   stopFly() { try { this.map.stop(); } catch (e) { } }
@@ -3043,7 +3056,7 @@ function switchTab(t) {
 /* ============================================================
    Partie
    ============================================================ */
-const NEWS = { v: '2026-12-07e', date: '2 décembre 2026', t: 'Early access', items: [
+const NEWS = { v: '2026-12-07f', date: '2 décembre 2026', t: 'Early access', items: [
   ['Corrections', ['Les propositions d’autocomplétion cliquées sont maintenant toujours prises en compte, même si ce n’est pas la première', 'Points des petits pays plus gros et plus faciles à toucher', 'Abkhazie supprimée : elle fait partie de la Géorgie', 'Validation d’un pays ou d’une capitale de nouveau fiable', 'Points de la carte revenus à leur ancien aspect ; seul le petit pays interrogé a une zone de clic agrandie, comme pour les pays-îles'], ],
   ['Défi du jour', ['Nouveau bouton en haut du menu : un thème de géographie différent chaque jour (le Sahel, les Balkans, les fleuves de Sibérie…), le même pour tout le monde', 'Une seule tentative par jour ; après le défi, classement du jour (précision, puis rapidité) et classement général (moyenne de tous tes défis)', 'Sans compte, le classement reste flouté', 'Plus de 100 défis en rotation, soit plus de trois mois sans répétition', 'Le défi se joue sur une seule page : la carte à gauche (4/5), le classement à droite (1/5)', 'Avant de commencer, la carte est floutée sur la région ; un décompte de 3 secondes surligne ce qui sera interrogé', 'Toute la région reste cliquable (autres pays, fleuves, reliefs…), même ce qui n’est pas interrogé', 'En fin de défi : barre d’XP et bouton vers le classement', 'Une fois le défi fait, le bouton du menu devient « Classement du défi du jour »']],
   ['Icônes', ['Les émojis sont remplacés par des icônes dessinées aux couleurs du site']],
@@ -3051,7 +3064,7 @@ const NEWS = { v: '2026-12-07e', date: '2 décembre 2026', t: 'Early access', it
   ['Révision', ['La carte reste en Mercator', 'Bouton ⤢ : gros plan plein écran sur la sélection (régions et catégories)']],
   ['Compte', ['Progression synchronisée entre tes appareils (niveau, badges, série de jours, classement)', 'Photo de profil (visible aussi au classement)', 'Changer de pseudo', 'Changer de mot de passe', 'Sans photo, ton profil reçoit un drapeau tiré au hasard, qu’il garde ; clique sur ta photo pour importer une image ou choisir le drapeau de ton choix (recherche par pays), pseudo et mot de passe regroupés dans deux cartes']],
   ['Interface', ['Cloche des nouveautés', 'Les décors de la page d’accueil vont jusqu’au bord de l’écran', 'Textes inutiles retirés']],
-  ['Cartes', ['11 projections au choix, aperçu de la carte, contours des océans plus fins', 'Mers et océans redessinés : limites plus lisses qui suivent les côtes, sans chevauchement, et tous les océans (dont l’océan Austral) et les grandes mers du globe ajoutés', 'Grands lacs ajoutés à la catégorie Mers (Grands Lacs d’Amérique du Nord, Baïkal, Titicaca, Malawi, Tchad, mer Morte…)', 'Déserts, forêts et reliefs lissés, découpés sur les côtes et sans chevauchement', 'Fleuves : la liste suit désormais les 50 plus grands fleuves et rivières du monde (Columbia, Madeira et Tamise ajoutés, les cours d’eau plus secondaires retirés) et icône des fleuves simplifiée (goutte d’eau seule)', 'Nouvelle carte : le Globe terrestre, ouvert à tous depuis le menu — une vraie sphère 3D à faire tourner du doigt ou à la souris (avec inertie), zoom molette/pincement, fond d’étoiles qui défile derrière, atmosphère, noms des pays et capitales au choix ; touche un pays pour voir son nom et sa capitale', 'Nouvelle projection « Globe » (disponible dès le niveau 1) : la carte de jeu elle-même devient un globe à faire tourner — tous les modes fonctionnent dessus (pays, capitales, villes, fleuves, mers, reliefs…), la carte pivote vers la bonne réponse quand tu te trompes, fond étoilé qui défile ; le défi du jour reste sur une carte à plat', 'Globe plus fluide : pendant que tu fais tourner ou zoomes, la carte passe en rendu allégé (plus rapide, surtout sur iPad) puis se redessine en détail dès que tu relâches ; le globe d’exploration est lui aussi allégé ; correction d’un point fantôme (par exemple pour le désert de Gobi) qui apparaissait dans l’espace quand l’élément était de l’autre côté de la Terre', 'Globe : plus de points pour les éléments trouvés, seuls les pays se colorent selon la tentative ; la projection Globe est disponible dès le niveau 1 ; correction de l’eau qui prenait la couleur de la terre sous certains angles quand on tient la planète (aussi sur le globe du menu)', 'Globe du jeu : même rendu que le globe du menu (halo, relief, quadrillage), y compris pendant la rotation, et les fleuves trouvés restent affichés pendant le geste ; la rotation se termine plus vite avant que la carte ne se redessine ; saisie des capitales renforcée', 'Globe du jeu repensé façon Google Earth : la carte est un objet fixe, nord en haut, et c’est la caméra qui tourne autour (glisser pour tourner, molette ou pincer pour zoomer vers le point visé) ; les reliefs et points de l’autre face sont simplement cachés par la planète ; les points des petits pays gardent une taille fixe et ne bougent plus ; rendu en WebGL pour la fluidité', 'Globe réaliste : vraies images satellites de la NASA, éclairage du soleil avec face nocturne et lumières des villes, atmosphère lumineuse et reflets sur les océans ; entrée en scène depuis l’espace au début de chaque partie ; frontières et couleurs de jeu nettes à tout zoom ; qualité qui s’adapte toute seule à la puissance de l’appareil', 'Globe : imagerie satellite haute définition qui se raffine en direct pendant le zoom (tuiles NASA chargées à la volée, fondu sans à-coup entre les niveaux, repli sur l’image locale hors ligne) ; frontières toujours nettes ; quand tu rates un élément, le globe zoome automatiquement dessus ; sur tactile, la carte ne bouge plus à l’ouverture du clavier : seule la zone de saisie reste collée en bas, au-dessus du clavier', 'Globe : zoom maximum bien plus net grâce aux images satellites Sentinel-2 (≈10 m/pixel) chargées à la volée, zoom possible plus près ; frontières, points et couleurs de jeu redessinés en continu pendant le déplacement et le zoom, donc nets sans attendre', 'Listes revues : éléments trop secondaires retirés (petits canaux, forêts et déserts mineurs, doublons de reliefs)', 'Globe : nouvelle carte satellite MapLibre avec les vraies images Esri World Imagery chargées à la volée à chaque zoom (jusqu’au niveau des rues, bien plus net qu’avant), vraie sphère avec atmosphère, frontières et couleurs de jeu en vecteur toujours nettes ; le jeu fonctionne comme avant (clic, zoom automatique sur l’élément raté, étiquettes) ; si les tuiles Esri sont bloquées, repli automatique sur Sentinel-2 puis sur l’ancien globe', 'Globe plus proche de Google Earth : halo bleu lumineux autour de la planète, soleil avec jour, crépuscule et nuit qui s’estompent quand on zoome pour garder les pays lisibles, fond d’étoiles qui défile légèrement quand on tourne, entrée depuis l’espace plus lente, vols de caméra en arc (on s’éloigne puis on plonge) pour les longs trajets, étiquettes qui apparaissent en fondu', 'Globe : brume légère et couleurs satellite adoucies façon Google Earth, zoom maximum limité au niveau 5 ; correction du globe qui se bloquait quand on le faisait glisser', 'Globe : le jour et la nuit sont abandonnés (rendu pas assez beau) ; ciel étoilé plus réaliste avec étoiles de toutes tailles, Voie lactée et constellations, fond noir profond ; couleurs satellite plus naturelles ; relief ombré (montagnes avec volume) grâce aux données d’altitude AWS Terrarium', 'Globe : vrai ciel étoilé (catalogue d’environ 5 000 étoiles à leur vraie position, Voie lactée), halo bien collé à la planète, planète plus brumeuse et ombrée en bas à droite quand on dézoome, nuages réels récupérés (NASA) au début de la partie, zoom maximum au niveau 6']],
+  ['Cartes', ['11 projections au choix, aperçu de la carte, contours des océans plus fins', 'Mers et océans redessinés : limites plus lisses qui suivent les côtes, sans chevauchement, et tous les océans (dont l’océan Austral) et les grandes mers du globe ajoutés', 'Grands lacs ajoutés à la catégorie Mers (Grands Lacs d’Amérique du Nord, Baïkal, Titicaca, Malawi, Tchad, mer Morte…)', 'Déserts, forêts et reliefs lissés, découpés sur les côtes et sans chevauchement', 'Fleuves : la liste suit désormais les 50 plus grands fleuves et rivières du monde (Columbia, Madeira et Tamise ajoutés, les cours d’eau plus secondaires retirés) et icône des fleuves simplifiée (goutte d’eau seule)', 'Nouvelle carte : le Globe terrestre, ouvert à tous depuis le menu — une vraie sphère 3D à faire tourner du doigt ou à la souris (avec inertie), zoom molette/pincement, fond d’étoiles qui défile derrière, atmosphère, noms des pays et capitales au choix ; touche un pays pour voir son nom et sa capitale', 'Nouvelle projection « Globe » (disponible dès le niveau 1) : la carte de jeu elle-même devient un globe à faire tourner — tous les modes fonctionnent dessus (pays, capitales, villes, fleuves, mers, reliefs…), la carte pivote vers la bonne réponse quand tu te trompes, fond étoilé qui défile ; le défi du jour reste sur une carte à plat', 'Globe plus fluide : pendant que tu fais tourner ou zoomes, la carte passe en rendu allégé (plus rapide, surtout sur iPad) puis se redessine en détail dès que tu relâches ; le globe d’exploration est lui aussi allégé ; correction d’un point fantôme (par exemple pour le désert de Gobi) qui apparaissait dans l’espace quand l’élément était de l’autre côté de la Terre', 'Globe : plus de points pour les éléments trouvés, seuls les pays se colorent selon la tentative ; la projection Globe est disponible dès le niveau 1 ; correction de l’eau qui prenait la couleur de la terre sous certains angles quand on tient la planète (aussi sur le globe du menu)', 'Globe du jeu : même rendu que le globe du menu (halo, relief, quadrillage), y compris pendant la rotation, et les fleuves trouvés restent affichés pendant le geste ; la rotation se termine plus vite avant que la carte ne se redessine ; saisie des capitales renforcée', 'Globe du jeu repensé façon Google Earth : la carte est un objet fixe, nord en haut, et c’est la caméra qui tourne autour (glisser pour tourner, molette ou pincer pour zoomer vers le point visé) ; les reliefs et points de l’autre face sont simplement cachés par la planète ; les points des petits pays gardent une taille fixe et ne bougent plus ; rendu en WebGL pour la fluidité', 'Globe réaliste : vraies images satellites de la NASA, éclairage du soleil avec face nocturne et lumières des villes, atmosphère lumineuse et reflets sur les océans ; entrée en scène depuis l’espace au début de chaque partie ; frontières et couleurs de jeu nettes à tout zoom ; qualité qui s’adapte toute seule à la puissance de l’appareil', 'Globe : imagerie satellite haute définition qui se raffine en direct pendant le zoom (tuiles NASA chargées à la volée, fondu sans à-coup entre les niveaux, repli sur l’image locale hors ligne) ; frontières toujours nettes ; quand tu rates un élément, le globe zoome automatiquement dessus ; sur tactile, la carte ne bouge plus à l’ouverture du clavier : seule la zone de saisie reste collée en bas, au-dessus du clavier', 'Globe : zoom maximum bien plus net grâce aux images satellites Sentinel-2 (≈10 m/pixel) chargées à la volée, zoom possible plus près ; frontières, points et couleurs de jeu redessinés en continu pendant le déplacement et le zoom, donc nets sans attendre', 'Listes revues : éléments trop secondaires retirés (petits canaux, forêts et déserts mineurs, doublons de reliefs)', 'Globe : nouvelle carte satellite MapLibre avec les vraies images Esri World Imagery chargées à la volée à chaque zoom (jusqu’au niveau des rues, bien plus net qu’avant), vraie sphère avec atmosphère, frontières et couleurs de jeu en vecteur toujours nettes ; le jeu fonctionne comme avant (clic, zoom automatique sur l’élément raté, étiquettes) ; si les tuiles Esri sont bloquées, repli automatique sur Sentinel-2 puis sur l’ancien globe', 'Globe plus proche de Google Earth : halo bleu lumineux autour de la planète, soleil avec jour, crépuscule et nuit qui s’estompent quand on zoome pour garder les pays lisibles, fond d’étoiles qui défile légèrement quand on tourne, entrée depuis l’espace plus lente, vols de caméra en arc (on s’éloigne puis on plonge) pour les longs trajets, étiquettes qui apparaissent en fondu', 'Globe : brume légère et couleurs satellite adoucies façon Google Earth, zoom maximum limité au niveau 5 ; correction du globe qui se bloquait quand on le faisait glisser', 'Globe : le jour et la nuit sont abandonnés (rendu pas assez beau) ; ciel étoilé plus réaliste avec étoiles de toutes tailles, Voie lactée et constellations, fond noir profond ; couleurs satellite plus naturelles ; relief ombré (montagnes avec volume) grâce aux données d’altitude AWS Terrarium', 'Globe : vrai ciel étoilé (catalogue d’environ 5 000 étoiles à leur vraie position, Voie lactée), halo bien collé à la planète, planète plus brumeuse et ombrée en bas à droite quand on dézoome, nuages réels récupérés (NASA) au début de la partie, zoom maximum au niveau 6', 'Globe : le ciel étoilé est maintenant une vraie seconde sphère qui tourne avec la planète (plus de bord ni de téléportation), carte satellite plus nette dès les premiers zooms, nuit en noir pur, nuages NASA réels rechargés au début de chaque partie, animation d’arrivée sur la planète rejouée à chaque partie']],
   ['Avant', ['Repères géographiques, classement par région, corrections de frontières']]
 ] };
 /* Icônes dessinées pour le site : trait encre, une couleur propre à chacune. Les émojis du texte sont remplacés automatiquement. */
