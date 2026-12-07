@@ -5,7 +5,7 @@
 <title>Etcetera /10</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: menu (tabs Jouer / Réviser) · plein écran de jeu avec HUD · résultats. Thème clair unique. */
 :root{
@@ -674,7 +674,7 @@ svg.map.fast>*{visibility:hidden}
 .gvhost{position:absolute;inset:0;overflow:hidden;background:#03050c;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .gvcv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .gvcred{position:absolute;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(4px + env(safe-area-inset-bottom,0px));font:500 10px var(--font-body);color:rgba(255,255,255,.55);pointer-events:none;text-shadow:0 0 3px #000;z-index:2}
-.mlhost::before{content:'';position:absolute;left:50%;top:var(--gy,50%);width:calc(var(--gr,300px)*2.5);height:calc(var(--gr,300px)*2.5);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,transparent 77%,rgba(90,160,255,.42) 80.5%,rgba(60,120,240,.18) 87%,rgba(40,90,220,.05) 95%,transparent 100%);opacity:var(--ga,1);pointer-events:none;z-index:0}.mlshade{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(170,210,255,0) 58%,rgba(170,210,255,calc(.2*var(--sr,1))) 88%,rgba(205,230,255,calc(.42*var(--sr,1))) 100%),radial-gradient(circle farthest-side at 21% 17%,rgba(0,0,0,0) 66%,rgba(0,0,0,calc(.45*var(--sn,1))) 82%,rgba(0,0,0,calc(.95*var(--sn,1))) 96%,rgba(0,0,0,calc(.98*var(--sn,1))) 100%)}.mlhost .gvlab{font-size:13px;letter-spacing:.03em;animation:gvlin .35s ease-out}@keyframes gvlin{from{opacity:0;margin-top:4px}to{opacity:1;margin-top:0}}.mlhost .mlmw,.mlhost .mlsk,.mlhost .mlmoon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mlhost .mlmw{filter:blur(2px)}.mlhost .mlmap{position:absolute;inset:0;touch-action:none}.mlhost .maplibregl-canvas{outline:none}.mlhost .maplibregl-ctrl-attrib{background:rgba(3,5,12,.55)!important;color:rgba(255,255,255,.7)!important;font:500 10px var(--font-body)!important;margin:0 0 calc(2px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))!important;border-radius:6px}.mlhost .maplibregl-ctrl-attrib a{color:inherit!important}.mlhost .maplibregl-ctrl-attrib-button{filter:invert(1)}
+.mlhost::before{content:'';position:absolute;left:var(--gx,50%);top:var(--gy,50%);width:calc(var(--gr,300px)*2.5);height:calc(var(--gr,300px)*2.5);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,transparent 77%,rgba(90,160,255,.42) 80.5%,rgba(60,120,240,.18) 87%,rgba(40,90,220,.05) 95%,transparent 100%);opacity:var(--ga,1);pointer-events:none;z-index:0}.mlshade{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(170,210,255,0) 58%,rgba(170,210,255,calc(.2*var(--sr,1))) 88%,rgba(205,230,255,calc(.42*var(--sr,1))) 100%),radial-gradient(circle farthest-side at 21% 17%,rgba(0,0,0,0) 66%,rgba(0,0,0,calc(.45*var(--sn,1))) 82%,rgba(0,0,0,calc(.95*var(--sn,1))) 96%,rgba(0,0,0,calc(.98*var(--sn,1))) 100%)}.mlhost .gvlab{font-size:13px;letter-spacing:.03em;animation:gvlin .35s ease-out}@keyframes gvlin{from{opacity:0;margin-top:4px}to{opacity:1;margin-top:0}}.mlhost .mlmw,.mlhost .mlsk,.mlhost .mlmoon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mlhost .mlmw{filter:blur(2px)}.mlhost .mlmap{position:absolute;inset:0;touch-action:none}.mlhost .maplibregl-canvas{outline:none}.mlhost .maplibregl-ctrl-attrib{background:rgba(3,5,12,.55)!important;color:rgba(255,255,255,.7)!important;font:500 10px var(--font-body)!important;margin:0 0 calc(2px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))!important;border-radius:6px}.mlhost .maplibregl-ctrl-attrib a{color:inherit!important}.mlhost .maplibregl-ctrl-attrib-button{filter:invert(1)}
 .gvov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .gvm{position:absolute;left:0;top:0;will-change:transform}
 .gvlab{position:absolute;left:0;top:0;transform:translate(-50%,-135%);white-space:nowrap;font:600 12px var(--font-body);color:#fff;text-shadow:0 0 3px #03050c,0 0 3px #03050c,0 0 6px #03050c}.gvlab.cont{color:#ffcf5a}
@@ -689,19 +689,347 @@ svg.map.globe .glow,svg.map.globe .grat,svg.map.globe .shade{display:inline}
 .map .glow{fill:url(#gglow);pointer-events:none;stroke:none}
 .map .grat{fill:none;stroke:rgba(255,255,255,.16);stroke-width:.6px;vector-effect:non-scaling-stroke;pointer-events:none}
 .map .shade{fill:url(#gshade);pointer-events:none;stroke:none}
+/* ====================================================================
+   THÈME « HUD » — interface sombre, vitrée, cadres métalliques (réaliste · futuriste · militaire)
+   ==================================================================== */
+:root{
+  --font-display:"Chakra Petch","Rajdhani",system-ui,sans-serif;
+  --font-logo:"Chakra Petch","Rajdhani",system-ui,sans-serif;
+  --font-body:"Rajdhani","Chakra Petch",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#04070d; --panel:rgba(8,17,30,.74); --panel-2:rgba(26,44,66,.62); --ink:#dcecfb; --ink-2:#8ea8c0; --line:rgba(120,172,225,.26);
+  --accent:#2fd4f5; --accent-ink:#021219; --accent-soft:rgba(47,212,245,.13); --halo:#04070d;
+  --ok:#35e089; --warn:#ffc233; --mid:#ff8a3a; --bad:#ff4d5e; --shadow:none; --lshade:#031018;
+  --edge:rgba(130,190,245,.42); --edge-hi:rgba(170,225,255,.85); --steel1:#46586c; --steel2:#1d2a39; --steel3:#101923;
+  --glass:linear-gradient(180deg,rgba(16,30,48,.74),rgba(6,13,23,.82));
+  --cut:10px; color-scheme:dark;
+}
+html{background:#04070d}
+body{background:radial-gradient(1100px 700px at 78% -10%,#0d2036 0%,transparent 60%),radial-gradient(900px 600px at 12% 110%,#0a1a2c 0%,transparent 62%),#04070d;background-attachment:fixed;font-size:17px;font-weight:500;letter-spacing:.01em}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:linear-gradient(rgba(110,170,230,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(110,170,230,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 78%)}
+#app{position:relative;z-index:1}
+h1,h2,h3{letter-spacing:.02em;font-weight:700}
+.h2{font-size:24px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.h2::before{content:"";display:inline-block;width:10px;height:10px;margin-right:12px;background:var(--accent);box-shadow:0 0 12px var(--accent);clip-path:polygon(0 0,100% 50%,0 100%);vertical-align:-1px}
+.sub,.sum,.small{color:var(--ink-2)}
+::selection{background:rgba(47,212,245,.35)}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#27425c;border-radius:5px}::-webkit-scrollbar-track{background:transparent}
+
+/* ---- cadres vitrés avec équerres métalliques ---- */
+.card,.pstrip,.sheetcard,.newsbox,.endmsg,.medet,.actile,.daily,.rev-map,.psum,.resume,.recbox,.stat,.rev-info,.gl-info,.df-mini,.unlocktxt,.pop,.reveal,.hf{
+  --c:var(--edge-hi);border:1px solid var(--line)!important;border-radius:2px!important;box-shadow:inset 0 0 40px rgba(47,212,245,.025),0 10px 30px rgba(0,0,0,.35)!important;
+  background:
+   linear-gradient(var(--c),var(--c)) top left/16px 2px no-repeat,linear-gradient(var(--c),var(--c)) top left/2px 16px no-repeat,
+   linear-gradient(var(--c),var(--c)) top right/16px 2px no-repeat,linear-gradient(var(--c),var(--c)) top right/2px 16px no-repeat,
+   linear-gradient(var(--c),var(--c)) bottom left/16px 2px no-repeat,linear-gradient(var(--c),var(--c)) bottom left/2px 16px no-repeat,
+   linear-gradient(var(--c),var(--c)) bottom right/16px 2px no-repeat,linear-gradient(var(--c),var(--c)) bottom right/2px 16px no-repeat,
+   var(--glass)!important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink)}
+.rev-map,.hf{backdrop-filter:none;-webkit-backdrop-filter:none}
+.pill{background:var(--glass)!important;border:1px solid var(--edge)!important;border-radius:2px!important;box-shadow:inset 0 1px 0 rgba(180,225,255,.18),0 6px 18px rgba(0,0,0,.4)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.pill small,.q small{letter-spacing:.2em;color:var(--accent)!important}
+.timer,.count b{font-family:var(--font-display);text-shadow:0 0 14px rgba(47,212,245,.45)}
+.q b{text-transform:uppercase;letter-spacing:.05em;font-size:23px}
+
+/* ---- boutons métalliques ---- */
+.btn,.dfbtn,.tab,.gl-chip,.zbtn,.newsbtn,.unlockbtn,.chip,.big,.it,.rcard,.st,.prechip,.thm,.seg button,.starbtn,.reveal button,.sugg button{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.07em;font-weight:600;font-size:13.5px}
+.btn,.dfbtn,.gl-chip,.unlockbtn,.reveal button{
+  position:relative;border:0!important;border-radius:0!important;color:var(--ink)!important;padding:11px 20px!important;
+  background:linear-gradient(180deg,var(--steel1),var(--steel2) 52%,var(--steel3))!important;
+  box-shadow:inset 0 0 0 1px rgba(170,210,245,.4),inset 0 1px 0 rgba(255,255,255,.22),0 4px 14px rgba(0,0,0,.4)!important;
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+  transition:filter .15s,box-shadow .15s,transform .1s;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.btn:hover,.dfbtn:hover,.gl-chip:hover{filter:brightness(1.18);box-shadow:inset 0 0 0 1px var(--accent),inset 0 1px 0 rgba(255,255,255,.3),0 0 18px rgba(47,212,245,.3)!important;transform:none}
+.btn:active,.dfbtn:active{transform:translateY(1px);filter:brightness(.92)}
+.btn.pri,.gl-chip.on{background:linear-gradient(180deg,#46e0ff,#13a2c4 55%,#0a6f8c)!important;color:#021219!important;text-shadow:0 1px 0 rgba(255,255,255,.3);box-shadow:inset 0 0 0 1px #aef0ff,inset 0 1px 0 rgba(255,255,255,.6),0 0 20px rgba(47,212,245,.35)!important}
+.btn.pri small{opacity:.8}
+.btn[disabled]{opacity:.4;filter:grayscale(.6)}
+.dfbtn{padding:11px 18px!important}.dfbtn.done{filter:grayscale(1) brightness(.7)}
+.glbtn{background:linear-gradient(180deg,#5a7bd8,#2b4aa8 55%,#1a2d6e)!important}.glbtn.lk{background:linear-gradient(180deg,#5b6572,#2b323b)!important;color:#aab3be!important}
+.dfbtn:not(.glbtn):not(.done){background:linear-gradient(180deg,#ffd35c,#e09a14 55%,#9b6206)!important;color:#1a1000!important;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.zbtn,.newsbtn{border:1px solid var(--edge)!important;border-radius:2px!important;background:var(--glass)!important;color:var(--accent)!important;box-shadow:0 4px 14px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.zbtn:hover,.newsbtn:hover{border-color:var(--accent)!important;box-shadow:0 0 16px rgba(47,212,245,.4)!important}
+.newsbtn svg{stroke:var(--accent)}.newsbtn svg path:first-child{fill:rgba(47,212,245,.15)}
+.newsbtn i{background:var(--bad)!important;border:2px solid #04070d!important}
+.ctl .btn{padding:9px 16px!important}.ctl .btn[aria-pressed="true"]{background:linear-gradient(180deg,#46e0ff,#13a2c4 55%,#0a6f8c)!important;color:#021219!important}
+.gl-chip{opacity:.9;font-size:12.5px}
+
+/* ---- navigation ---- */
+.top{align-items:flex-end;gap:18px}
+.tabs{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:0!important;gap:4px;box-shadow:none!important}
+.tab{border-radius:0!important;padding:11px 24px!important;color:var(--ink-2)!important;font-size:14px;position:relative;background:transparent!important;border:0!important}
+.tab:hover{color:var(--ink)!important;background:rgba(47,212,245,.07)!important}
+.tab[aria-selected="true"]{color:var(--accent)!important;background:linear-gradient(180deg,transparent,rgba(47,212,245,.14))!important;text-shadow:0 0 12px rgba(47,212,245,.6)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.logo{font-family:var(--font-logo)!important;font-weight:700;font-size:clamp(26px,3.2vw,38px)!important;letter-spacing:.2em;text-transform:uppercase;transform:none!important;margin:0!important;color:#eaf6ff}
+.logo i{-webkit-text-stroke:0!important;text-shadow:0 0 18px rgba(47,212,245,.35)!important;color:#eaf6ff!important;transform:none!important}
+.logo .sl{color:var(--accent)!important;text-shadow:0 0 14px rgba(47,212,245,.8)!important}.logo .sl:nth-last-child(3){margin-left:.35em!important}
+.brand span{font-family:var(--font-display);color:var(--accent);letter-spacing:.3em;font-size:11px;border:1px solid var(--edge);padding:3px 9px}
+
+/* ---- menu : planète à gauche ---- */
+:root{--gpw:clamp(250px,21vw,440px)}
+#hside{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:16px;bottom:16px;width:var(--gpw);display:flex;flex-direction:column;gap:12px;z-index:1}
+#hglobe{position:relative;flex:0 0 75%;min-height:0;overflow:hidden;background:#02050a!important;padding:0}
+#hglobe .gvhost,#hglobe .mlhost{position:absolute;inset:0}
+.hg-tag{position:absolute;left:12px;top:10px;z-index:3;display:flex;flex-direction:column;gap:1px;pointer-events:none;font-family:var(--font-display);text-shadow:0 0 6px #000}
+.hg-tag b{font-size:15px;letter-spacing:.35em;color:var(--accent)}.hg-tag span{font-size:9.5px;letter-spacing:.18em;color:var(--ink-2)}
+.hg-ro{position:absolute;left:12px;bottom:10px;z-index:3;display:flex;flex-direction:column;gap:2px;font:600 11px var(--font-display);letter-spacing:.14em;color:var(--ink-2);pointer-events:none;text-shadow:0 0 6px #000}
+.hg-ro b{color:var(--ink);font-weight:600;margin-left:6px;font-variant-numeric:tabular-nums}
+.hg-sc{position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.0) 0 2px,rgba(0,0,0,.12) 3px);mix-blend-mode:multiply;opacity:.5}
+#hside .pstrip{flex:1;min-height:0;overflow:hidden;padding:10px 12px;gap:10px;flex-wrap:wrap;align-content:center}
+#hside .pstrip .pchips{justify-content:flex-start;width:100%}
+#home .wrap{max-width:none;margin:0 0 0 calc(var(--gpw) + 28px);padding-block:22px 48px;position:relative;z-index:1}
+.no-hub #hside{display:none}.no-hub #home .wrap{margin-left:auto;margin-right:auto;max-width:1120px}
+@media (max-width:900px){
+  #hside{position:relative;left:auto;top:auto;bottom:auto;width:auto;margin:12px 0 0;flex-direction:column}
+  #hglobe{flex:none;height:30vh}
+  #home .wrap{margin:0 auto;padding-block:14px 40px}
+}
+
+/* ---- étapes, choix, puces ---- */
+.stepper{gap:4px}
+.st{border:1px solid var(--line)!important;border-radius:0!important;background:rgba(10,20,34,.6)!important;padding:5px 14px!important;color:var(--ink-2);font-size:12.5px}
+.st i{border-radius:0!important;background:#16293c!important;color:var(--ink-2);font-family:var(--font-display);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.st.done i{background:var(--ok)!important;color:#021a0d}
+.st.cur{border-color:var(--accent)!important;background:var(--accent-soft)!important;color:var(--ink)}.st.cur i{background:var(--accent)!important;color:var(--accent-ink)}
+.choice{gap:14px}
+.big{border:1px solid var(--line)!important;border-radius:0!important;background:var(--glass)!important;box-shadow:none!important;position:relative;padding:20px 22px!important;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));transition:border-color .15s,background .15s,box-shadow .15s}
+.big::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),transparent);opacity:.7}
+.big:hover{border-color:var(--accent)!important;background:linear-gradient(180deg,rgba(47,212,245,.16),rgba(6,13,23,.85))!important;box-shadow:0 0 26px rgba(47,212,245,.22)!important;transform:none}
+.big strong{font-family:var(--font-display);font-size:19px!important;text-transform:uppercase;letter-spacing:.1em;color:var(--ink)}
+.big:hover strong{color:var(--accent)}
+.big span{color:var(--ink-2);font-size:15px;line-height:1.3}
+.choice.two .big strong{font-size:23px!important}
+.chip{border:1px solid var(--line)!important;border-radius:0!important;background:rgba(10,20,34,.6)!important;color:var(--ink);padding:8px 14px!important;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.chip:hover{border-color:var(--accent)!important;background:var(--accent-soft)!important}
+.chip[aria-pressed="true"]{background:linear-gradient(180deg,#2fd4f5,#0e8aa8)!important;border-color:#aef0ff!important;color:#021219!important;box-shadow:0 0 16px rgba(47,212,245,.3)}
+.chip.locked{opacity:.4}
+.seg{border:1px solid var(--line)!important;border-radius:0!important}.seg button{background:rgba(10,20,34,.6)!important;color:var(--ink)}.seg button+button{border-left-color:var(--line)!important}.seg button[aria-pressed="true"]{background:var(--accent)!important;color:var(--accent-ink)}
+.srch,.ans input,.rkform input,.presave input,.inl input,textarea{background:rgba(4,10,18,.7)!important;border:1px solid var(--edge)!important;border-radius:0!important;color:var(--ink)!important;box-shadow:inset 0 0 16px rgba(0,0,0,.4)!important}
+.srch:focus,.ans input:focus,.rkform input:focus,input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 1px var(--accent),0 0 18px rgba(47,212,245,.28)!important}
+.srch{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232fd4f5' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")!important}
+.bar{border-top:1px solid var(--line)!important}
+.resume{border-style:solid!important}.daily{border-left:3px solid var(--accent)!important}
+.prog{border-top:1px solid var(--line)!important}.prog summary{text-transform:uppercase;letter-spacing:.1em;font-family:var(--font-display);font-size:14px;color:var(--accent)}
+.it{border:1px solid var(--line)!important;border-radius:0!important;background:rgba(10,20,34,.55)!important;color:var(--ink)}.it:hover{border-color:var(--accent)!important}
+.it[aria-current="true"]{background:var(--accent)!important;color:var(--accent-ink)!important}.it[aria-current="true"] em{color:inherit}
+.rcard,.bdg2,.rgrid>*{border:1px solid var(--line)!important;border-radius:0!important;background:rgba(10,20,34,.55)!important;box-shadow:none!important}
+.rcard:hover:not([disabled]){border-color:var(--accent)!important}.bdg2.on{border-color:var(--accent)!important;background:var(--accent-soft)!important}
+.nbc{background:var(--accent-soft)!important;border-radius:0!important;color:var(--accent)}.nbc.bdg{background:rgba(255,194,51,.14)!important;color:var(--warn)}
+.pchips span{background:rgba(10,20,34,.6)!important;border:1px solid var(--line)!important;border-radius:0!important}
+.lvl{border-radius:0!important;border:1px solid var(--edge-hi)!important;background:linear-gradient(180deg,#1b5a72,#0a2a38)!important;color:var(--accent)!important;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:none!important}
+.xpbar,.pbar,.mbar{background:#0b1622!important;border:1px solid var(--line)!important;border-radius:0!important;height:9px}.xpbar i{background:linear-gradient(90deg,#0d8aa8,#2fd4f5)!important;border-radius:0;box-shadow:0 0 12px rgba(47,212,245,.6)}
+.mbar{height:12px}.mbar i{border-radius:0}.pbar i{border-radius:0}
+.psum{background:rgba(47,212,245,.08)!important}.psum.xp{background:rgba(53,224,137,.08)!important}
+.ctag{background:rgba(255,194,51,.14)!important;color:var(--warn)!important;border:0!important;border-radius:0!important}
+
+/* ---- classement, comptes ---- */
+.brow{border:1px solid var(--line)!important;border-radius:0!important;background:rgba(10,20,34,.55)!important;box-shadow:none!important}
+.brow:nth-child(1),.brow.me{border-color:var(--accent)!important;background:var(--accent-soft)!important}
+.av{border:1px solid var(--edge)!important;box-shadow:none!important}
+.board.blur{filter:blur(6px) brightness(.8)}
+.unlockbtn{background:linear-gradient(180deg,#46e0ff,#13a2c4 55%,#0a6f8c)!important;color:#021219!important}
+.actile{border-left:3px solid var(--accent)!important}.ti{border-radius:0!important;border:1px solid var(--edge)!important;background:var(--accent-soft)!important}
+.mscore b{color:var(--accent)!important;-webkit-text-stroke:0!important;text-shadow:0 0 20px rgba(47,212,245,.6)!important}
+.medet{border-radius:2px!important}
+
+/* ---- jeu ---- */
+.toast{background:rgba(6,14,25,.92)!important;border:1px solid var(--edge);border-radius:0!important;color:var(--ink)!important;text-transform:uppercase;letter-spacing:.06em;font-family:var(--font-display);font-size:13px}
+.toast.good{border-color:var(--ok);color:var(--ok)!important;box-shadow:0 0 16px rgba(53,224,137,.3)}.toast.bad{border-color:var(--bad);color:var(--bad)!important;box-shadow:0 0 16px rgba(255,77,94,.3)}
+.sugg{background:rgba(6,14,25,.95)!important;border:1px solid var(--edge)!important;border-radius:0!important}.sugg button{background:transparent!important;color:var(--ink);border-bottom-color:var(--line)!important;text-transform:none;letter-spacing:.02em;font-size:16px}.sugg button:hover,.sugg button.on{background:var(--accent-soft)!important;color:var(--accent)}
+.sugg.qcm button{text-transform:uppercase}
+.reveal{background:linear-gradient(180deg,rgba(60,14,22,.85),rgba(20,6,10,.9))!important;border-color:rgba(255,77,94,.6)!important;--c:#ff6b7a}
+.reveal button{color:var(--bad)!important;background:#fff0!important}
+.endmsg{border-radius:2px!important}.endmsg .epct{color:var(--accent);text-shadow:0 0 30px rgba(47,212,245,.55)}
+.endfx.on{background:rgba(2,6,12,.78)}
+#game.dfcd #g-svg{background:#0b1622}
+.df-title{text-transform:uppercase;letter-spacing:.06em;text-shadow:0 0 30px rgba(47,212,245,.5)!important;color:#eaf6ff!important}
+.df-kick{background:var(--glass)!important;border:1px solid var(--edge)!important;border-radius:0!important;color:var(--accent)!important;letter-spacing:.25em!important}
+.df-side{background:rgba(5,12,22,.88)!important;border-left:1px solid var(--edge)!important}
+.gl-title{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.25em;color:var(--accent)!important}
+.gl-tip{background:rgba(6,14,25,.95)!important;border:1px solid var(--edge)!important;border-radius:0!important;color:var(--ink)!important}
+.gvcred,.mlhost .maplibregl-ctrl-attrib{opacity:.55}
+
+/* ---- fenêtres ---- */
+.sheet,.newsov{background:rgba(2,6,12,.72)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.newsbox{background:var(--glass)!important}.newsbox h2,.sheethead{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.newsbox h3{color:var(--ink-2)!important}.newsx{color:var(--ink)!important}
+.flb img{background:#0b1622!important;border-color:var(--edge)!important}.flb.on{background:var(--accent-soft)!important;border-color:var(--accent)!important;box-shadow:none!important}
+.flb small{color:var(--ink)}
+
+/* ---- neutralisation du style « autocollant » précédent ---- */
+#home::before,#home::after{display:none!important}
+.logo,.brand span,.tab,.tab:hover,.st,.st.cur,.big,.big:hover,.big:nth-child(odd),.big:nth-child(even),.chip,.chip:hover,.chip[aria-pressed="true"],.btn,.btn:hover,.it,.it:hover,.pstrip,.pstrip:hover,.lvl,.q,.zbtn,.zbtn:hover,.rcard:hover:not([disabled]),.rcard,.card,.dfbtn,.dfbtn:hover,.thm,.prechip,.ctl .btn{transform:none!important}
+.h2{background:none!important;padding:0!important;margin-left:0!important;display:block;font-family:var(--font-display)!important;font-size:clamp(20px,2.2vw,26px)!important;line-height:1.15;margin-bottom:14px}
+.brand span{background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:3px 9px!important;color:var(--accent)!important;font-weight:600!important;font-size:11px!important;letter-spacing:.3em!important}
+.top{padding-right:64px}
+.pill.q,.q{background:var(--glass)!important;border-radius:2px!important}
+.logo{font-size:clamp(24px,2.8vw,36px)!important}
+#home{background:none!important}
+#hglobe .maplibregl-ctrl-bottom-left{left:auto;right:0;bottom:2px}
+#hglobe .maplibregl-ctrl-attrib{background:transparent!important}
+#hglobe .maplibregl-ctrl-attrib a,#hglobe .maplibregl-ctrl-attrib{color:rgba(190,215,240,.55)!important}
+.srch{background-repeat:no-repeat!important;background-position:14px 50%!important;background-size:20px!important;padding-left:44px!important}
+.wmap,.pvmap{border:1px solid var(--edge)!important;border-radius:0!important;box-shadow:inset 0 0 30px rgba(0,0,0,.5)!important;background:#050c15!important}
+.hg-ro{left:auto;right:12px;top:10px;bottom:auto;text-align:right;align-items:flex-end}.hg-ro b{margin-left:6px}
+.rev-map{border-radius:0!important}
+.score{-webkit-text-stroke:0!important;text-shadow:0 0 34px rgba(47,212,245,.55)!important;color:var(--accent)!important;font-size:clamp(64px,10vw,110px)!important;letter-spacing:.02em!important}
+.stat:nth-child(n){background:var(--glass)!important}.stat b{font-size:26px!important}.stat span{color:var(--ink-2)!important;font-weight:500!important;text-transform:uppercase;letter-spacing:.1em;font-size:12px!important}
+.dist{height:12px!important;border:1px solid var(--edge)!important;border-radius:0!important;background:#0b1622!important}
+.grp{border:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;background:rgba(10,20,34,.55)!important}
+.grp summary{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.07em;font-weight:600!important;font-size:14px}
+.grp summary b{border:1px solid var(--edge)!important;border-radius:0!important;background:transparent!important}
+.grp .sw{border:0!important;border-radius:0!important}
+.hg-ro{left:12px!important;right:auto!important;top:auto!important;bottom:38px!important;text-align:left;align-items:flex-start}
+.pchips .rkbtn{border-radius:0!important;border:1px solid var(--edge)!important;background:rgba(10,20,34,.6)!important;box-shadow:none!important;color:var(--ink)!important;font-family:var(--font-display);text-transform:uppercase;letter-spacing:.07em;font-size:12.5px}
+.pchips .rkbtn:hover{border-color:var(--accent)!important}
+/* NM-START — menu principal minimaliste (ornements métalliques, globe en coin) */
+#home.nmon{overflow:hidden;min-height:100vh;min-height:100dvh;background:#02050a!important}
+#home.nmon .wrap,#home.nmon .newsbtn{display:none!important}
+#home:not(.nmon):not(.expon):not(.rkon):not(.tvon) #hside{display:none!important}
+#home.nmon #hside{position:fixed!important;inset:0!important;left:0!important;top:0!important;bottom:0!important;width:auto!important;margin:0!important;z-index:0;display:block!important}
+#home.nmon #hglobe{position:absolute!important;inset:0;height:auto!important;flex:none;border:0!important;background:#02050a!important;background-image:none!important;box-shadow:none!important;clip-path:none!important;padding:0}
+#home.nmon #hglobe::before,#home.nmon #hglobe::after{display:none!important}
+#home.nmon .hg-tag,#home.nmon .hg-ro,#home.nmon .hg-sc,#home.nmon #pstrip{display:none!important}
+#nm{position:fixed;inset:0;z-index:3;pointer-events:none;font-family:"IBM Plex Mono",ui-monospace,monospace;color:#dfe6ee}
+#nm button{pointer-events:auto}
+.nm-title{position:absolute;left:max(40px,env(safe-area-inset-left,0px));top:max(34px,env(safe-area-inset-top,0px));font:600 clamp(20px,2.4vw,30px)/1 "Barlow Condensed","Chakra Petch",sans-serif;letter-spacing:.42em;color:#fff;text-shadow:0 0 18px rgba(0,0,0,.8)}
+.nm-title b{color:#ffb347;font-weight:600}
+.nm-top{position:absolute;right:max(36px,env(safe-area-inset-right,0px));top:max(30px,env(safe-area-inset-top,0px));display:flex;gap:16px;align-items:center}
+.nm-mid{position:absolute;left:max(40px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-62%);display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.nm-bot{position:absolute;left:max(40px,env(safe-area-inset-left,0px));bottom:max(40px,env(safe-area-inset-bottom,0px));display:flex;gap:22px;flex-wrap:wrap;max-width:calc(100vw - 80px)}
+.ob{position:relative;display:inline-flex}
+.ob>button{position:relative;z-index:1;background:transparent!important;border:0!important;outline:0;box-shadow:none!important;border-radius:0!important;clip-path:none!important;cursor:pointer;color:#dfe6ee;display:flex;gap:10px;align-items:center;font:500 15px "IBM Plex Mono",ui-monospace,monospace;text-transform:none;letter-spacing:0;padding:0;transition:color .15s}
+.ob>button:hover{color:#fff}
+.ob>button svg{flex:none}
+.ob .fr{position:absolute;inset:0;border:1px solid #9aa6b3;opacity:0;transition:opacity .15s;pointer-events:none}
+.ob:active .fr,.ob:focus-within .fr{opacity:1}
+.ob .cn{position:absolute;pointer-events:none;overflow:visible}
+.ob .cn path{stroke-dasharray:var(--len,80);stroke-dashoffset:0;transition:stroke-dashoffset .22s cubic-bezier(.3,.7,.3,1)}
+.ob.tb::before,.ob.tb::after{content:"";position:absolute;left:12px;right:12px;height:1px;background:linear-gradient(90deg,#5b6570,#aeb8c3 50%,#5b6570);opacity:.45;pointer-events:none}
+.ob.tb::before{top:0}.ob.tb::after{bottom:0}
+.ob.am>button{color:#ffb347;font:600 clamp(20px,2.2vw,24px) "Barlow Condensed","Chakra Petch",sans-serif;letter-spacing:.3em;text-transform:uppercase;height:68px;padding:0 52px;gap:14px}
+.ob.am .fr{border-color:#ffb347}
+.ob.am:active .fr{box-shadow:0 0 18px rgba(255,179,71,.35),inset 0 0 12px rgba(255,179,71,.12)}
+/* Jouer : les deux autres angles se dessinent au survol */
+.ob.am .cn.x path{stroke-dashoffset:var(--len,80)}
+.ob.am:hover .cn.x path,.ob.am:focus-within .cn.x path{stroke-dashoffset:0}
+.ob.sq>button{width:46px;height:46px;justify-content:center;color:#9aa6b3}
+.ob.sq>button:hover{color:#fff}
+.ob.pf>button{height:46px;padding:0 20px 0 16px;font-size:14px}
+.ob.bt>button{height:56px;padding:0 28px}
+.nm-perso{background:none!important;border:0!important;color:#7f8a96!important;font:400 14px "IBM Plex Mono",monospace!important;cursor:pointer;padding:0 6px!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important;clip-path:none!important}
+.nm-perso:hover{color:#dfe6ee!important}
+@media (max-width:640px){.nm-bot{gap:12px;left:20px;bottom:24px}.ob.bt>button{height:48px;padding:0 16px;font-size:13px}.nm-mid{left:20px}.nm-title{left:20px;top:24px;font-size:18px}.nm-top{right:18px;top:20px;gap:10px}.ob.am>button{height:60px;padding:0 36px}}
+/* NM-END */
+/* NM2-START — Explorer : globe + panneau fixe à droite */
+#nm .nm-title,#nm .nm-top,#nm .nm-mid,#nm .nm-bot{transition:opacity .3s}
+#nm.out .nm-title,#nm.out .nm-top,#nm.out .nm-mid,#nm.out .nm-bot{opacity:0;pointer-events:none}
+#home.nmon:not(.expon) #nm{animation:nmin .5s ease both}
+@keyframes nmin{from{opacity:0}to{opacity:1}}
+#home:not(.nmon) #nm{display:none}
+#home.expon #hside{display:block!important;position:fixed!important;inset:0!important;width:auto!important;margin:0!important;z-index:0}
+#home.expon #hglobe{position:absolute!important;inset:0;height:auto!important;border:0!important;background:#02050a!important;clip-path:none!important;box-shadow:none!important}
+#home.expon #hglobe::before,#home.expon #hglobe::after,#home.expon .hg-tag,#home.expon .hg-ro,#home.expon .hg-sc,#home.expon #pstrip{display:none!important}
+#home.expon{background:#02050a!important;overflow:hidden;min-height:100vh;min-height:100dvh}
+#home.expon .wrap{position:static;padding:0;margin:0;max-width:none;display:block}
+#home.expon .top,#home.expon .newsbtn{display:none!important}
+#home.expon #pane-rev{position:fixed;inset:0;z-index:2;display:grid!important;grid-template-columns:minmax(0,1fr) var(--pw,0px);grid-template-rows:auto minmax(0,1fr);gap:12px;padding:68px 16px 16px;pointer-events:none;--pw:min(400px,38vw);animation:exin .5s ease both}
+#home.expon #pane-rev.exfold{--pw:44px}
+#home.expon #pane-rev>*{pointer-events:none}
+@keyframes exin{from{opacity:0}to{opacity:1}}
+#home.exout #pane-rev{opacity:0;transition:opacity .35s}
+#home.expon .rev-grid{display:contents}
+#home.expon .rev-map{position:fixed;inset:0;z-index:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;height:auto!important;max-height:none!important;pointer-events:auto}
+#home.expon .rev-filters{grid-column:2;grid-row:1;pointer-events:auto;position:relative;z-index:2;display:flex;flex-direction:column;gap:10px;max-height:42vh;overflow:auto;padding:12px 14px}
+#home.expon .rev-filters .h2{display:none}
+#home.expon .rev-side{grid-column:2;grid-row:2;pointer-events:auto;position:relative;z-index:2;max-height:none;min-height:0;overflow:auto;padding:10px 12px;background:var(--panel);border:1px solid var(--edge)}
+#home.expon #pane-rev.exfold .rev-filters,#home.expon #pane-rev.exfold .rev-side{display:none}
+#home.expon .rev-info{left:auto;top:auto;bottom:24px;right:calc(var(--pwv,0px) + 24px);left:92px}
+#home.expon .rev-hint,#home.expon #rev-full{display:none}
+#home.expon .rev-map .zoom{top:auto!important;bottom:24px;right:calc(var(--exp,0px) + 20px);left:auto}
+#home.expon .rev-map.full{position:fixed}
+#home.expon #pane-rev.exfold~* {}
+.ex-ctl{position:fixed;z-index:41;top:max(20px,env(safe-area-inset-top,0px));display:none}
+#home.expon .ex-ctl,#home.expon #nm-back-w{display:inline-flex}
+#nm-back-w{position:fixed;left:max(24px,env(safe-area-inset-left,0px));top:max(20px,env(safe-area-inset-top,0px));z-index:41;display:none}
+#home:not(.nmon):not(.expon) #nm-back-w{display:inline-flex}
+#ex-fold-w{right:max(16px,env(safe-area-inset-right,0px))}
+#ex-flat-w{right:calc(max(16px,env(safe-area-inset-right,0px)) + 62px)}
+@media (max-width:640px){#home.expon #pane-rev{--pw:0px;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:64px 10px 10px}#home.expon .rev-filters,#home.expon .rev-side{grid-column:1}#home.expon .rev-filters{grid-row:2;max-height:34vh}#home.expon .rev-side{display:none}#home.expon .rev-map .zoom{right:16px;bottom:40vh}}
+/* NM2-END */
+/* LB-START — Classement : globe en bas à gauche, panneau à droite */
+#lb{display:none}
+#home.rkon{background:#02050a!important;overflow:hidden;min-height:100vh;min-height:100dvh}
+#home.rkon #hside{display:block!important;position:fixed!important;inset:0!important;width:auto!important;margin:0!important;z-index:0}
+#home.rkon #hglobe{position:absolute!important;inset:0;height:auto!important;border:0!important;background:#02050a!important;clip-path:none!important;box-shadow:none!important}
+#home.rkon #hglobe::before,#home.rkon #hglobe::after,#home.rkon .hg-tag,#home.rkon .hg-ro,#home.rkon .hg-sc,#home.rkon #pstrip,#home.rkon .wrap,#home.rkon .newsbtn{display:none!important}
+#home.rkon #lb{display:flex;position:fixed;z-index:2;right:16px;top:68px;bottom:16px;width:min(480px,46vw);flex-direction:column;overflow:auto;animation:exin .5s ease both}
+#home.exout #lb{opacity:0;transition:opacity .35s}
+#lb .boardcard{background:var(--panel);border:1px solid var(--edge);padding:14px;min-height:100%;box-shadow:none}
+#lb .rkhead,#lb .boardcard>p.small{display:none}
+#lb .rkscopes{margin-bottom:10px}
+@media (max-width:640px){#home.rkon #lb{left:10px;right:10px;top:auto;height:56vh;width:auto}}
+/* LB-END */
+/* TV-START — Défi du jour : l'écran posé sur la Lune */
+#tv{display:none}
+#home.tvon{background:#02050a!important;overflow:hidden;min-height:100vh;min-height:100dvh}
+#home.tvon #hside{display:block!important;position:fixed!important;inset:0!important;width:auto!important;margin:0!important;z-index:0}
+#home.tvon #hglobe{position:absolute!important;inset:0;height:auto!important;border:0!important;background:#02050a!important;clip-path:none!important;box-shadow:none!important}
+#home.tvon #hglobe::before,#home.tvon #hglobe::after,#home.tvon .hg-tag,#home.tvon .hg-ro,#home.tvon .hg-sc,#home.tvon #pstrip,#home.tvon .wrap,#home.tvon .newsbtn{display:none!important}
+#home.tvon #tv{display:flex;position:fixed;inset:0;z-index:2;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:70px 20px 24px;pointer-events:none}
+.tv-top{font:500 clamp(14px,1.8vw,20px) "IBM Plex Mono",monospace;color:#dfe6ee;letter-spacing:.04em;text-align:center;text-shadow:0 0 14px #000,0 0 3px #000;opacity:0;transition:opacity .5s .5s}
+.tv-top b{color:#ffb347;font-weight:600}
+#tv.on .tv-top{opacity:1}
+.tv-frame{position:relative;width:min(92vw,1020px,calc((100vh - 190px)*1.76));aspect-ratio:1200/682;border:1px solid #8d98a5;background:#02050a;box-shadow:0 0 0 5px #0b1018,0 0 0 6px #5b6570,0 0 60px rgba(120,180,255,.22),0 30px 90px #000;overflow:hidden;pointer-events:auto;transform:scale(0,0);opacity:0}
+#tv.on .tv-frame{animation:crton .8s cubic-bezier(.3,.7,.2,1) .35s both}
+#tv.off .tv-frame{animation:crtoff .5s ease-in both}
+@keyframes crton{0%{transform:scale(0,.006);opacity:1;filter:brightness(5)}45%{transform:scale(1,.006);filter:brightness(3)}100%{transform:scale(1,1);opacity:1;filter:none}}
+@keyframes crtoff{0%{transform:scale(1,1);opacity:1}60%{transform:scale(1,.006);filter:brightness(4)}100%{transform:scale(0,.006);opacity:0}}
+#tv-map{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.62) saturate(.85) blur(1.5px);transition:filter .8s}
+#tv.live #tv-map{filter:none}
+.tv-scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.14) 3px);mix-blend-mode:multiply}
+.tv-ui{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;color:#dfe6ee}
+.tv-ui .tv-cd{font:600 clamp(80px,16vw,170px) "Barlow Condensed",sans-serif;color:#ffb347;text-shadow:0 0 30px rgba(255,179,71,.6);animation:tvpulse 1s ease both}
+@keyframes tvpulse{0%{transform:scale(1.5);opacity:0}25%{opacity:1}100%{transform:scale(.9);opacity:.2}}
+.tv-ui .tv-done{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;width:92%;height:88%;align-items:stretch}
+.tv-ui .tv-sc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(2,5,10,.7);border:1px solid rgba(255,255,255,.18)}
+.tv-ui .tv-sc b{font:600 clamp(36px,7vw,76px) "Barlow Condensed",sans-serif;color:#ffb347}
+.tv-ui .tv-sc small{color:#8fa0b2}
+#tv-board{overflow:auto;background:rgba(2,5,10,.78);border:1px solid rgba(255,255,255,.18);padding:8px}
+#tv-board .rkhead,#tv-board .chips{display:none}
+#tv-board .chips.tvk{display:flex}
+#tv-go{pointer-events:auto}
+#home.exout #tv{opacity:0;transition:opacity .4s}
+@media (max-width:640px){.tv-ui .tv-done{grid-template-columns:1fr;grid-template-rows:auto 1fr}.tv-frame{width:94vw}}
+/* TV-END */
+
+
+
 </style>
 
 <div id="app">
 
 <!-- ======== MENU ======== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="gsea" cx=".5" cy=".5" r=".5" fx=".325" fy=".3" fr=".05"><stop offset="0" style="stop-color:color-mix(in srgb,var(--sea),#fff 28%)"/><stop offset=".55" style="stop-color:var(--sea)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--sea),#0b1d3a 42%)"/></radialGradient><radialGradient id="gglow" cx=".5" cy=".5" r=".5"><stop offset=".845" stop-color="rgb(120,190,255)" stop-opacity=".55"/><stop offset=".899" stop-color="rgb(90,150,255)" stop-opacity=".18"/><stop offset="1" stop-color="rgb(60,110,255)" stop-opacity="0"/></radialGradient><radialGradient id="gshade" cx=".5" cy=".5" r=".51" fx=".31" fy=".29" fr=".1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".6" stop-color="rgb(0,0,30)" stop-opacity="0"/><stop offset="1" stop-color="rgb(0,10,40)" stop-opacity=".3"/></radialGradient></defs></svg>
-<section id="home" class="screen">
+<section id="home" class="screen nmon">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="st" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="40"><stop offset="0" stop-color="#f1f5f9"/><stop offset=".3" stop-color="#8d98a5"/><stop offset=".55" stop-color="#cfd7e0"/><stop offset="1" stop-color="#5b6570"/></linearGradient><linearGradient id="am" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="40"><stop offset="0" stop-color="#ffe7bd"/><stop offset=".3" stop-color="#d98a1f"/><stop offset=".55" stop-color="#ffc66b"/><stop offset="1" stop-color="#9a5a0c"/></linearGradient></defs></svg><div id="nm"><div class="nm-title">ETCE<b>TERRA</b></div><div class="nm-top"><span class="ob sq"><button type="button" id="nm-bell" aria-label="Nouveautés"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21a2 2 0 0 0 4 0"/></svg></button><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;left:-3px;--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;right:-3px;transform:scaleX(-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;left:-3px;transform:scaleY(-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;right:-3px;transform:scale(-1,-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="fr"></div></span><span class="ob sq"><button type="button" id="nm-set" aria-label="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;left:-3px;--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;right:-3px;transform:scaleX(-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;left:-3px;transform:scaleY(-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;right:-3px;transform:scale(-1,-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="fr"></div></span><span class="ob pf"><button type="button" id="nm-prof" aria-label="Profil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="nm-pt">0 j</span></button><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;left:-3px;--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;right:-3px;transform:scaleX(-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;left:-3px;transform:scaleY(-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;right:-3px;transform:scale(-1,-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="fr"></div></span></div><div class="nm-mid"><span class="ob am"><button type="button" id="nm-play" ><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Jouer</span></button><svg class="cn" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;left:-3px;--len:90"><path d="M1 30V9H8V1H34" stroke="url(#am)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn x" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;right:-3px;transform:scaleX(-1);--len:90"><path d="M1 30V9H8V1H34" stroke="url(#am)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn x" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;left:-3px;transform:scaleY(-1);--len:90"><path d="M1 30V9H8V1H34" stroke="url(#am)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;right:-3px;transform:scale(-1,-1);--len:90"><path d="M1 30V9H8V1H34" stroke="url(#am)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="fr"></div></span><button type="button" class="nm-perso" id="nm-perso">Personnaliser</button></div><div class="nm-bot"><span class="ob bt tb"><button type="button" id="nm-exp" ><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Explorer</button><svg class="cn" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;left:-3px;--len:90"><path d="M5 30V15H1V1H30" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;right:-3px;transform:scaleX(-1);--len:90"><path d="M5 30V15H1V1H30" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;left:-3px;transform:scaleY(-1);--len:90"><path d="M5 30V15H1V1H30" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;right:-3px;transform:scale(-1,-1);--len:90"><path d="M5 30V15H1V1H30" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="fr"></div></span><span class="ob bt tb"><button type="button" id="nm-def" ><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg><span id="nm-dt">Défi du jour</span></button><svg class="cn" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;left:-3px;--len:90"><path d="M5 30V15H1V1H30" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;right:-3px;transform:scaleX(-1);--len:90"><path d="M5 30V15H1V1H30" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;left:-3px;transform:scaleY(-1);--len:90"><path d="M5 30V15H1V1H30" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;right:-3px;transform:scale(-1,-1);--len:90"><path d="M5 30V15H1V1H30" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="fr"></div></span><span class="ob bt tb"><button type="button" id="nm-rank" ><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/></svg>Classement</button><svg class="cn" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;left:-3px;--len:90"><path d="M5 30V15H1V1H30" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;right:-3px;transform:scaleX(-1);--len:90"><path d="M5 30V15H1V1H30" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;left:-3px;transform:scaleY(-1);--len:90"><path d="M5 30V15H1V1H30" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;right:-3px;transform:scale(-1,-1);--len:90"><path d="M5 30V15H1V1H30" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="fr"></div></span></div></div><span class="ob pf" id="nm-back-w"><button type="button" id="nm-back" aria-label="Retour au menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;left:-3px;--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;right:-3px;transform:scaleX(-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;left:-3px;transform:scaleY(-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;right:-3px;transform:scale(-1,-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="fr"></div></span><span class="ob sq ex-ctl" id="ex-flat-w"><button type="button" id="ex-flat" aria-label="Globe ou carte plate"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 12h18M9 6v12M15 6v12"/></svg></button><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;left:-3px;--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;right:-3px;transform:scaleX(-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;left:-3px;transform:scaleY(-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;right:-3px;transform:scale(-1,-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="fr"></div></span><span class="ob sq ex-ctl" id="ex-fold-w"><button type="button" id="ex-fold" aria-label="Replier le panneau"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;left:-3px;--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="top:-3px;right:-3px;transform:scaleX(-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;left:-3px;transform:scaleY(-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="cn" width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="bottom:-3px;right:-3px;transform:scale(-1,-1);--len:90"><path d="M1 15V1H7V5H15" stroke="url(#st)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="fr"></div></span>
+ <aside id="hside">
+  <div id="hglobe" class="hf"><svg id="menu-svg" aria-hidden="true"></svg>
+   <div class="hg-tag"><b>TERRA</b><span>ORBITE BASSE · LIAISON ACTIVE</span></div>
+   <div class="hg-ro" id="hg-ro"><span>LAT <b id="hg-lat">+00.0°</b></span><span>LON <b id="hg-lon">+000.0°</b></span></div>
+   <div class="hg-sc"></div>
+  </div>
+  <div class="pstrip" id="pstrip" role="button" tabindex="0" aria-label="Ouvrir ma progression"></div>
+ </aside>
+ <div id="lb"><div id="lb-body"></div></div>
+ <div id="tv"><div class="tv-top" id="tv-top"></div><div class="tv-frame" id="tv-frame"><canvas id="tv-map" width="1200" height="682"></canvas><div class="tv-ui" id="tv-ui"></div><div class="tv-scan"></div></div></div>
  <div class="wrap">
   <header class="top">
    <div class="brand"><b class="logo" aria-label="Etcetera /10"><i>E</i><i>t</i><i>c</i><i>e</i><i>t</i><i>e</i><i>r</i><i>a</i><i class="sl">/</i><i class="sl">1</i><i class="sl">0</i></b><span>Early access</span></div>
    <div class="tabs" role="tablist" aria-label="Section">
     <button class="tab" role="tab" id="tab-play" aria-selected="true">Jouer</button>
     <button class="tab" role="tab" id="tab-rev" aria-selected="false">Réviser</button>
+    <button class="tab" role="tab" id="tab-rank" aria-selected="false">Classement</button>
    </div>
   </header>
   <button type="button" id="news-btn" class="newsbtn" aria-label="Nouveautés" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="var(--sun)" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21.5a2 2 0 0 0 4 0"/></svg><i id="news-dot" hidden></i></button>
@@ -711,8 +1039,6 @@ svg.map.globe .glow,svg.map.globe .grat,svg.map.globe .shade{display:inline}
    <div class="stepper" id="steps"></div>
    <div id="wiz"></div>
   </div>
-
-  <div class="pstrip" id="pstrip" role="button" tabindex="0" aria-label="Ouvrir ma progression"></div>
 
   <div id="pane-rank" hidden></div>
 
@@ -1170,7 +1496,7 @@ class GeoMap {
   setRegions(ids) { this.regions = ids; this.gvIntro = true; this.relayout(); }
   relayout() {
     if (!this.regions) return;
-    const wantGV = !this.merc && this.svg.id === 'g-svg' && currentProj() === 'globe' && !(G.st && G.st.defi) && (MLGlobe.ok() || GlobeView.ok());
+    const wantGV = this.menu ? MLGlobe.ok() : this.explore ? (!this.merc && MLGlobe.ok()) : (!this.merc && this.svg.id === 'g-svg' && currentProj() === 'globe' && !(G.st && G.st.defi) && (MLGlobe.ok() || GlobeView.ok()));
     this.gvOn = wantGV; this.svg.style.display = wantGV ? 'none' : '';
     if (wantGV) { if (!this.gv) { try { this.gv = MLGlobe.ok() ? new MLGlobe(this) : new GlobeView(this); } catch (e) { document.querySelectorAll('.mlhost').forEach(n => n.remove()); MLGlobe._ok = false; this.gv = new GlobeView(this); } } this.gv.show(true); } else if (this.gv) this.gv.show(false);
     if (this.W < 20) return;
@@ -1184,7 +1510,7 @@ class GeoMap {
     this.cache = new Map();
     this.buildBase();
     this.applyT();
-    if (this.gvOn) { this.vp.setAttribute('transform', 'translate(0,0) scale(1)'); this.gv.setRegions(this.regions); if (this.gvIntro) { this.gvIntro = false; this.gv.intro(); } }
+    if (this.gvOn) { this.vp.setAttribute('transform', 'translate(0,0) scale(1)'); this.gv.setRegions(this.regions); if (this.gvIntro) { this.gvIntro = false; if (this.explore) this.gv.flyHome(false); else this.gv.intro(); } }
     if (this.cb.relayout) this.cb.relayout();
   }
   /* ---- globe : rotation par reprojection ---- */
@@ -2123,7 +2449,7 @@ class MLGlobe {
   drawSky() { // le ciel est une seconde sphère : il tourne avec la planète (projection azimutale centrée sur la direction opposée à la caméra)
     this.skraf = 0; this.skT = performance.now(); const full = this.skFull; this.skFull = false; const c = this.sk, mc = this.mw; if (!c || !this.ready) return; const w = this.w, h = this.h, x = c.getContext('2d'), D = MLGlobe.skyData(), m = this.map.getCenter(), R = Math.PI / 180;
     const a = (m.lng + 180) * R, ph = -m.lat * R, F = [Math.cos(ph) * Math.cos(a), Math.cos(ph) * Math.sin(a), Math.sin(ph)], U = [-Math.sin(ph) * Math.cos(a), -Math.sin(ph) * Math.sin(a), Math.cos(ph)], Rt = [F[1] * U[2] - F[2] * U[1], F[2] * U[0] - F[0] * U[2], F[0] * U[1] - F[1] * U[0]];
-    const sc = Math.max((this.limb || 200) * 1.25, Math.hypot(w, h) / 2 / 1.6), cosMax = Math.cos(Math.min(3.14, Math.hypot(w, h) / sc)), cx = w / 2, cy = this.cy || h / 2;
+    const sc = Math.max((this.limb || 200) * 1.25, Math.hypot(w, h) / 2 / 1.6), cosMax = Math.cos(Math.min(3.14, Math.hypot(w, h) / sc)), cx = this.cx || w / 2, cy = this.cy || h / 2;
     const P = v => { const z = v[0] * F[0] + v[1] * F[1] + v[2] * F[2], th = Math.acos(Math.max(-1, Math.min(1, z))), sn = Math.sqrt(Math.max(1e-9, 1 - z * z)), px = v[0] * Rt[0] + v[1] * Rt[1] + v[2] * Rt[2], py = v[0] * U[0] + v[1] * U[1] + v[2] * U[2]; return [cx + px / sn * th * sc, cy - py / sn * th * sc, th]; };
     const dpr = Math.min(devicePixelRatio || 1, 2); if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); } x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
     const k = .25, mx = mc.getContext('2d'); if (mc.width !== Math.round(w * k)) { mc.width = Math.round(w * k); mc.height = Math.round(h * k); } mx.setTransform(k, 0, 0, k, 0, 0); mx.clearRect(0, 0, w, h);
@@ -2136,9 +2462,27 @@ class MLGlobe {
       if (r < .9) x.fillRect(p[0] - r, p[1] - r, r * 2, r * 2); else { x.beginPath(); x.arc(p[0], p[1], r, 0, 6.2832); x.fill(); }
       if (mg < 2.2) { const g = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 5); g.addColorStop(0, 'rgba(210,225,255,.3)'); g.addColorStop(1, 'rgba(210,225,255,0)'); x.fillStyle = g; x.fillRect(p[0] - r * 5, p[1] - r * 5, r * 10, r * 10); }
     }
+    /* sphères d'étoiles supplémentaires : elles tournent à des vitesses différentes (parallaxe) et se dilatent différemment au zoom, pour donner de la profondeur */
+    const fr = (lg, lt) => { lt = ((lt + 90) % 360 + 360) % 360; lt = lt > 180 ? 360 - lt : lt; lt -= 90; const a2 = (lg + 180) * R, p2 = -lt * R, F2 = [Math.cos(p2) * Math.cos(a2), Math.cos(p2) * Math.sin(a2), Math.sin(p2)], U2 = [-Math.sin(p2) * Math.cos(a2), -Math.sin(p2) * Math.sin(a2), Math.cos(p2)]; return [F2, U2, [F2[1] * U2[2] - F2[2] * U2[1], F2[2] * U2[0] - F2[0] * U2[2], F2[0] * U2[1] - F2[1] * U2[0]]]; };
+    for (const Ly of MLGlobe.skyLayers()) {
+      const [F2, U2, R2] = fr(m.lng * Ly.s, m.lat * Ly.s), s2 = sc * Ly.z, cm = Math.cos(Math.min(3.14, Math.hypot(w, h) / s2)), step = full ? 1 : Ly.skip;
+      for (let i = 0; i < Ly.n; i += step) {
+        const o = i * 6, vx = Ly.a[o], vy = Ly.a[o + 1], vz = Ly.a[o + 2], z = vx * F2[0] + vy * F2[1] + vz * F2[2]; if (z < cm) continue;
+        const th = Math.acos(Math.max(-1, Math.min(1, z))), sn = Math.sqrt(Math.max(1e-9, 1 - z * z)), px = cx + (vx * R2[0] + vy * R2[1] + vz * R2[2]) / sn * th * s2, py = cy - (vx * U2[0] + vy * U2[1] + vz * U2[2]) / sn * th * s2; if (px < -6 || px > w + 6 || py < -6 || py > h + 6) continue;
+        const b = Ly.a[o + 3], r = Ly.r * (.5 + b * .9), t = Ly.a[o + 4]; x.fillStyle = t < .25 ? 'rgba(170,200,255,' + (Ly.al * (.35 + b * .65)) + ')' : t < .8 ? 'rgba(245,243,232,' + (Ly.al * (.35 + b * .65)) + ')' : 'rgba(255,200,160,' + (Ly.al * (.35 + b * .65)) + ')';
+        if (r < .9) x.fillRect(px - r, py - r, r * 2, r * 2); else { x.beginPath(); x.arc(px, py, r, 0, 6.2832); x.fill(); }
+        if (Ly.glow && b > .8) { const g = x.createRadialGradient(px, py, 0, px, py, r * 5); g.addColorStop(0, 'rgba(200,220,255,.28)'); g.addColorStop(1, 'rgba(200,220,255,0)'); x.fillStyle = g; x.fillRect(px - r * 5, py - r * 5, r * 10, r * 10); }
+      }
+    }
   }
   /* ---- la Lune : orbite lente autour de la Terre (plan incliné de 23° sur l'équateur), dessinée au-dessus de la carte, cachée quand la planète la masque ---- */
   /* texture lunaire : mosaïque satellite LRO (NASA Moon Trek) ; si elle est injoignable, relief de cratères généré */
+  static skyLayers() {
+    if (MLGlobe._sl) return MLGlobe._sl; let sd = 99; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    return (MLGlobe._sl = [{ s: .35, z: .72, n: 1500, r: .55, al: .5, skip: 2 }, { s: 1.65, z: 1.3, n: 380, r: 1.05, al: .85, skip: 2 }, { s: 2.7, z: 1.85, n: 90, r: 1.6, al: .8, skip: 1, glow: true }].map(L => {
+      const a = new Float32Array(L.n * 6); for (let i = 0; i < L.n; i++) { const u = rn() * 2 - 1, p = rn() * 6.2832, q = Math.sqrt(1 - u * u); a[i * 6] = q * Math.cos(p); a[i * 6 + 1] = q * Math.sin(p); a[i * 6 + 2] = u; a[i * 6 + 3] = Math.pow(rn(), 2.2); a[i * 6 + 4] = rn() < .12 ? rn() * .2 : rn() < .5 ? .3 + rn() * .4 : .8 + rn() * .6; } L.a = a; return L;
+    }));
+  }
   static moonProc() {
     const W = 1024, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.fillStyle = 'rgb(150,148,144)'; x.fillRect(0, 0, W, H);
     let sd = 7; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
@@ -2181,7 +2525,7 @@ class MLGlobe {
     cv.getContext('2d').putImageData(id, 0, 0); return cv;
   }
   moonLoop() {
-    if (this._ml) return; this._ml = true; const t0 = performance.now(), R = Math.PI / 180, INC = 23 * R; let box = null; this._t0 = t0;
+    if (this._ml) return; this._ml = true; const t0 = performance.now(), R = Math.PI / 180, INC = 23 * R, ORB = this.orb || 4.2; let box = null; this._t0 = t0;
     const tick = () => {
       requestAnimationFrame(tick); const c = this.moon; if (!c || !this.ready || !this.host.isConnected || !this.host.offsetParent) return;
       const w = this.w, h = this.h, dpr = Math.min(devicePixelRatio || 1, 2), x = c.getContext('2d');
@@ -2193,14 +2537,17 @@ class MLGlobe {
       const cb = Math.cos(bg), sb = Math.sin(bg), Rt = [E[0] * cb - N[0] * sb, E[1] * cb - N[1] * sb, E[2] * cb - N[2] * sb], Up = [N[0] * cb + E[0] * sb, N[1] * cb + E[1] * sb, N[2] * cb + E[2] * sb];
       const th = 1.1 + (performance.now() - t0) / 1000 * 6.2832 / 240, M = [Math.cos(th), Math.sin(th) * Math.cos(INC), Math.sin(th) * Math.sin(INC)];
       /* modèle 3D : la Lune est un vrai objet de l'espace (rayon 0,14 et orbite 4,2 rayons terrestres, valeurs FIXES), vue par la même caméra en perspective que la planète */
-      const RM = .14, ORB = 4.2, fv = mp.transform && mp.transform.fov ? (mp.transform.fov > 3 ? mp.transform.fov * R : mp.transform.fov) : .6435, f = (h / 2) / Math.tan(fv / 2), Dc = Math.sqrt(1 + (f / limb) * (f / limb)), P = [M[0] * ORB, M[1] * ORB, M[2] * ORB];
-      const q = [P[0] - Dc * C[0], P[1] - Dc * C[1], P[2] - Dc * C[2]], dep = -(q[0] * C[0] + q[1] * C[1] + q[2] * C[2]); if (dep < .25) return;
-      const cx = w / 2 + f * (q[0] * Rt[0] + q[1] * Rt[1] + q[2] * Rt[2]) / dep, cy = (this.cy || h / 2) - f * (q[0] * Up[0] + q[1] * Up[1] + q[2] * Up[2]) / dep, rr = f * RM / dep, dp = M[0] * C[0] + M[1] * C[1] + M[2] * C[2];
-      if (rr < 1.5 || cx < -rr || cx > w + rr || cy < -rr || cy > h + rr) return; const dc = Math.hypot(cx - w / 2, cy - (this.cy || h / 2)); if (dp < 0 && dc + rr < limb) return;
+      const RM = .14, fv = mp.transform && mp.transform.fov ? (mp.transform.fov > 3 ? mp.transform.fov * R : mp.transform.fov) : .6435, f = (h / 2) / Math.tan(fv / 2), Dc = Math.sqrt(1 + (f / limb) * (f / limb)), P = [M[0] * ORB, M[1] * ORB, M[2] * ORB];
+      const q = [P[0] - Dc * C[0], P[1] - Dc * C[1], P[2] - Dc * C[2]], dep0 = -(q[0] * C[0] + q[1] * C[1] + q[2] * C[2]); if (dep0 < .25 && !(this.mfocus > 0)) return; const dep = Math.max(dep0, .25);
+      let cx = (this.cx || w / 2) + f * (q[0] * Rt[0] + q[1] * Rt[1] + q[2] * Rt[2]) / dep, cy = (this.cy || h / 2) - f * (q[0] * Up[0] + q[1] * Up[1] + q[2] * Up[2]) / dep, rr = f * RM / dep, dp = M[0] * C[0] + M[1] * C[1] + M[2] * C[2];
+      const F = this.mfocus || 0; if (F > 0) { const e = F * F * (3 - 2 * F); cx += ((this.cx || w / 2) - cx) * e; cy += ((this.cy || h / 2) - cy) * e; rr += (Math.max(w, h) * .62 - rr) * e; } /* gros plan sur la Lune (défi du jour) */
+      if (rr < 1.5 || cx < -rr || cx > w + rr || cy < -rr || cy > h + rr) return; const dc = Math.hypot(cx - (this.cx || w / 2), cy - (this.cy || h / 2)); if (dp < 0 && F < .3 && dc + rr < limb) return;
       x.save(); x.imageSmoothingQuality = 'high';
-      x.drawImage(this.moonRender(Math.max(40, Math.min(170, Math.ceil(rr * 2 * dpr))), Rt, Up, C, [-M[0], -M[1], -M[2]]), cx - rr, cy - rr, rr * 2, rr * 2);
-      if (dp < 0) { /* derrière la planète : le disque l'efface, et le halo de l'atmosphère l'estompe et la teinte progressivement avant qu'elle ne disparaisse */
-        const ex = w / 2, ey = this.cy || h / 2, Ro = limb * 1.24; let g = x.createRadialGradient(ex, ey, 0, ex, ey, Ro); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.8, 'rgba(0,0,0,1)'); g.addColorStop(.9, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      const sz = Math.max(40, Math.min(F > .2 ? 320 : 170, Math.ceil(rr * 2 * dpr))); let mi; /* en gros plan la Lune ne bouge presque pas : on la rend une fois puis on réutilise l'image (fluidité) */
+      if (F > .97 && this._mfc && this._mfc.S === sz && performance.now() - this._mfc.t < 6000) mi = this._mfc.c; else { mi = this.moonRender(sz, Rt, Up, C, [-M[0], -M[1], -M[2]]); if (F > .97) { const c2 = document.createElement('canvas'); c2.width = c2.height = sz; c2.getContext('2d').drawImage(mi, 0, 0); this._mfc = { S: sz, t: performance.now(), c: c2 }; mi = c2; } }
+      x.drawImage(mi, cx - rr, cy - rr, rr * 2, rr * 2);
+      if (dp < 0 && F < .3) { /* derrière la planète : le disque l'efface, et le halo de l'atmosphère l'estompe et la teinte progressivement avant qu'elle ne disparaisse */
+        const ex = this.cx || w / 2, ey = this.cy || h / 2, Ro = limb * 1.24; let g = x.createRadialGradient(ex, ey, 0, ex, ey, Ro); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.8, 'rgba(0,0,0,1)'); g.addColorStop(.9, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
         x.globalCompositeOperation = 'destination-out'; x.fillStyle = g; x.fillRect(cx - rr - 2, cy - rr - 2, rr * 2 + 4, rr * 2 + 4);
         g = x.createRadialGradient(ex, ey, limb * .98, ex, ey, Ro); g.addColorStop(0, 'rgba(90,150,255,.5)'); g.addColorStop(.5, 'rgba(110,170,255,.3)'); g.addColorStop(1, 'rgba(110,170,255,0)'); x.globalCompositeOperation = 'source-atop'; x.fillStyle = g; x.fillRect(cx - rr - 2, cy - rr - 2, rr * 2 + 4, rr * 2 + 4);
       }
@@ -2208,17 +2555,17 @@ class MLGlobe {
     };
     requestAnimationFrame(tick);
   }
-  get w() { return this.host.clientWidth; } get h() { return this.host.clientHeight; }
+  get w() { return this.host.clientWidth; } get h() { return this.host.clientHeight; } get menu() { return !!this.gm.menu; } get explore() { return !!this.gm.explore; }
   get cam() { const c = this.map.getCenter(), z = this.map.getZoom(); return { lon: c.lng, lat: c.lat, alt: Math.pow(2, 2.2 - z) }; }
   wrapLon(l) { return ((l + 540) % 360) - 180; }
   w2ll(wx, wy) { return [wx / this.TW * 360 - 180, 90 - wy / this.TH * 180]; }
   ll2w(lon, lat) { return [(lon + 180) / 360 * this.TW, (90 - lat) / 180 * this.TH]; }
   show(on) { this.host.style.display = on ? 'block' : 'none'; if (on) { this.resize(); this.map.resize(); } }
   resize() {
-    const h = this.h; if (this.w < 20 || h < 20) return;
-    const pt = 120, pb = 104; this.pt = h > pt + pb + 200 ? pt : 0; this.pb = h > pt + pb + 200 ? pb : 0;
-    this.map.resize(); const pk = this.pt + ':' + this.pb; if (pk !== this._pk) { this._pk = pk; this.map.setPadding({ top: this.pt, bottom: this.pb, left: 0, right: 0 }); }
-    this.cy = this.pt + (h - this.pt - this.pb) / 2; if (this.regs) this.setRegions(this.regs, true); this.moved();
+    const h = this.h; if (this.w < 20 || h < 20) return; if (this.menu) { this.map.resize(); this.moved(); return; }
+    const pt = 120, pb = 104, ex = this.explore; this.pt = !ex && h > pt + pb + 200 ? pt : 0; this.pb = !ex && h > pt + pb + 200 ? pb : 0; const pr = ex ? Math.min(this.gm.padR || 0, this.w * .6) : 0;
+    this.map.resize(); const pk = this.pt + ':' + this.pb + ':' + pr; if (pk !== this._pk) { this._pk = pk; this.map.setPadding({ top: this.pt, bottom: this.pb, left: 0, right: pr }); }
+    this.cx = pr ? (this.w - pr) / 2 : 0; this.cy = this.pt + (h - this.pt - this.pb) / 2; if (this.regs) this.setRegions(this.regs, true); this.moved();
   }
   /* ---- sources & couches ---- */
   addSources() {
@@ -2460,14 +2807,14 @@ class MLGlobe {
     g.T.k = k; g.T.x = this.w / 2 - k * wx; g.T.y = (this.cy || this.h / 2) - k * wy;
   }
   limbR() { // rayon réel de la planète à l'écran (mesuré, la perspective le rend non linéaire)
-    const m = this.map, cx = this.w / 2, cy = this.cy || this.h / 2, on = r => { try { const l = m.unproject([cx + r, cy]); if (!isFinite(l.lng) || !isFinite(l.lat) || m.transform.isLocationOccluded(l)) return false; const p = m.project(l); return Math.hypot(p.x - cx - r, p.y - cy) < 1.5; } catch (e) { return false; } };
+    const m = this.map, cx = this.cx || this.w / 2, cy = this.cy || this.h / 2, on = r => { try { const l = m.unproject([cx + r, cy]); if (!isFinite(l.lng) || !isFinite(l.lat) || m.transform.isLocationOccluded(l)) return false; const p = m.project(l); return Math.hypot(p.x - cx - r, p.y - cy) < 1.5; } catch (e) { return false; } };
     let lo = 0, hi = Math.max(this.w, this.h) * 1.6; if (on(hi)) return hi; for (let i = 0; i < 13; i++) { const mid = (lo + hi) / 2; if (on(mid)) lo = mid; else hi = mid; } return lo;
   }
   moved() {
     this.syncT(); if (this.ready) this.placeOv();
     const m = this.map, z = m.getZoom(), Rg = this.limbR(), c = m.getCenter(), st = this.host.style, sh = this.shade, cl = (v, a, b) => Math.max(0, Math.min(1, (v - a) / (b - a)));
-    st.setProperty('--gr', Rg.toFixed(1) + 'px'); st.setProperty('--gy', (this.cy || this.h / 2).toFixed(0) + 'px'); st.setProperty('--ga', (1 - cl(z, 2.6, 4.6)).toFixed(2));
-    if (sh) { const D = Rg * 2; sh.style.width = sh.style.height = D.toFixed(1) + 'px'; sh.style.left = (this.w / 2 - Rg).toFixed(1) + 'px'; sh.style.top = ((this.cy || this.h / 2) - Rg).toFixed(1) + 'px'; sh.style.display = Rg > this.w * 3 ? 'none' : ''; sh.style.setProperty('--sn', (1 - cl(z, 2.4, 4.4)).toFixed(2)); sh.style.setProperty('--sr', (1 - cl(z, 3, 5.4)).toFixed(2)); }
+    st.setProperty('--gr', Rg.toFixed(1) + 'px'); st.setProperty('--gx', (this.cx || this.w / 2).toFixed(0) + 'px'); st.setProperty('--gy', (this.cy || this.h / 2).toFixed(0) + 'px'); st.setProperty('--ga', (1 - cl(z, 2.6, 4.6)).toFixed(2));
+    if (sh) { const D = Rg * 2; sh.style.width = sh.style.height = D.toFixed(1) + 'px'; sh.style.left = ((this.cx || this.w / 2) - Rg).toFixed(1) + 'px'; sh.style.top = ((this.cy || this.h / 2) - Rg).toFixed(1) + 'px'; sh.style.display = Rg > this.w * 3 ? 'none' : ''; sh.style.setProperty('--sn', (1 - cl(z, 2.4, 4.4)).toFixed(2)); sh.style.setProperty('--sr', (1 - cl(z, 3, 5.4)).toFixed(2)); }
     this.limb = Rg; this.skyReq();
   }
   setRegions(ids, keep) {
@@ -2996,7 +3343,52 @@ function launchDaily() {
    Navigation
    ============================================================ */
 const screens = { home: $('#home'), game: $('#game'), result: $('#result'), globe: $('#globe') };
-function show(name) { for (const [k, el] of Object.entries(screens)) el.hidden = k !== name; if (name !== 'game') $('#game').classList.remove('dfmode', 'dfpre', 'dfplay', 'dfcd', 'dfdone'); window.scrollTo(0, 0); if (name === 'home') { renderStrip(); } }
+function show(name) { for (const [k, el] of Object.entries(screens)) el.hidden = k !== name; if (name !== 'game') $('#game').classList.remove('dfmode', 'dfpre', 'dfplay', 'dfcd', 'dfdone'); window.scrollTo(0, 0); if (name === 'home') { setNM(true); } else Hub.stop(); }
+
+
+/* ============================================================
+   Globe du menu : la planète (même modèle 3D, Lune, étoiles que le jeu) tourne seule à gauche
+   ============================================================ */
+const Hub = {
+  gm: null, on: false, raf: 0, lon: -25, last: 0, fail: false, ro: 0,
+  init() {
+    if (this.gm || this.fail) return;
+    try {
+      if (!MLGlobe.ok() || matchMedia('(max-width:560px)').matches && 0) throw 0;
+      const gm = new GeoMap($('#menu-svg'), { pad: { t: 0, r: 0, b: 0, l: 0 } }); gm.menu = true; gm.setRegions(ALLR); this.gm = gm; this.kz = 1.2;
+      const gv = gm.gv; if (!gv || gv.kind !== 'ml') throw 0; gv.orb = 2.5; gv.stopFly(); gv.map.dragPan.disable(); gv.map.scrollZoom.disable(); gv.map.doubleClickZoom.disable(); gv.map.touchZoomRotate.disable(); gv.host.style.pointerEvents = 'none'; const hide = () => { try { gv.map.setLayoutProperty('pts', 'visibility', 'none'); gv.map.setLayoutProperty('dyn-fill', 'visibility', 'none'); gv.map.setLayoutProperty('dyn-line', 'visibility', 'none'); } catch (e) { } }; if (gv.ready) hide(); else gv.map.once('load', () => setTimeout(hide, 50));
+    } catch (e) { this.fail = true; this.gm = null; document.documentElement.classList.add('no-hub'); }
+  },
+  start() {
+    this.init(); if (!this.gm || this.on) return; this.on = true; this.last = performance.now();
+    const tick = t => {
+      if (!this.on) return; this.raf = requestAnimationFrame(tick); const gv = this.gm.gv, dt = Math.min(.1, (t - this.last) / 1000); this.last = t; if (!gv || !gv.ready || !gv.host.offsetParent) return;
+      if (!this.fc) this.lon += dt * 4; else { let dl = this.fc.lon - this.lon; dl = ((dl + 540) % 360) - 180; this.lon += dl * (1 - Math.exp(-dt * 3)); } const la0 = 17 + 11 * Math.sin(t / 11000); if (this.latc == null) this.latc = la0; this.latc += ((this.fc ? this.fc.lat : la0) - this.latc) * (1 - Math.exp(-dt * 3)); const lat = this.latc, w = gv.host.clientWidth || 800, hh = gv.host.clientHeight || 600, cl = (this.lon = this.lon % 360) > 180 ? this.lon - 360 : this.lon,
+        port = w < hh * .9, tg = this.tg, ex = tg ? tg(w, hh) : null, d0 = port ? Math.min(w * 1.15, hh * .62) : Math.min(hh * 1.12, w * .78), X0 = w * (port ? .66 : .7), Y0 = hh * (port ? .74 : .68), kk = 1 - Math.exp(-dt * 5);
+      if (!this.cu) this.cu = { d: d0, X: X0, Y: Y0 }; const T0 = ex || { d: d0, X: X0, Y: Y0 }; for (const q of ['d', 'X', 'Y']) this.cu[q] += (T0[q] - this.cu[q]) * kk;
+      const d = this.cu.d, X = this.cu.X, Y = this.cu.Y, z = Math.log2(d * Math.PI / 512 * (this.kz || 1)), key = [w, hh, Math.round(X), Math.round(Y)].join();
+      if (key !== this.pk) { this.pk = key; gv.cx = X; gv.cy = Y; gv.map.setPadding({ left: Math.max(0, 2 * X - w), right: Math.max(0, w - 2 * X), top: Math.max(0, 2 * Y - hh), bottom: Math.max(0, hh - 2 * Y) }); }
+      gv.mfocus = (gv.mfocus || 0) + ((this.mf || 0) - (gv.mfocus || 0)) * (1 - Math.exp(-dt * 2.6)); if (Math.abs((this.mf || 0) - gv.mfocus) < .004) gv.mfocus = this.mf || 0;
+      gv.map.jumpTo({ center: [cl, lat], zoom: z }); if (gv.ready && this.rkA !== this.rkId) this.applyRk();
+      if (t - this.ro > 250) { this.ro = t; const f = (v, n, p) => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(1).padStart(n, '0') + '°' + p; $('#hg-lat').textContent = f(lat, 4, ''); $('#hg-lon').textContent = f(cl, 5, ''); }
+    };
+    this.raf = requestAnimationFrame(tick);
+  },
+  setScope(id) { // classement : la planète recule et la région choisie s'illumine
+    this.rkId = id === 'w' ? null : id; if (this.rkId && this.gm) { const c = this.gm.regionCenter([this.rkId]); this.fc = { lon: c[0], lat: Math.max(-70, Math.min(70, c[1])) }; } else this.fc = null;
+  },
+  applyRk() {
+    const gv = this.gm && this.gm.gv; if (!gv || !gv.ready) return; this.rkA = this.rkId; const m = gv.map, id = this.rkId, E = { type: 'FeatureCollection', features: [] };
+    let data = E; if (id) { const isos = new Set(ITEMS.filter(i => i.c === 'pays' && i.r.includes(id)).map(i => i.g.iso)); data = { type: 'FeatureCollection', features: Globe.build().ctr.filter(c => isos.has(c.i)).map(c => ({ type: 'Feature', properties: { c: RCOL[id] }, geometry: c.mp })) }; }
+    if (!m.getSource('rkreg')) { m.addSource('rkreg', { type: 'geojson', data }); m.addLayer({ id: 'rk-fill', type: 'fill', source: 'rkreg', paint: { 'fill-color': ['get', 'c'], 'fill-opacity': .5, 'fill-antialias': false } }); m.addLayer({ id: 'rk-line', type: 'line', source: 'rkreg', paint: { 'line-color': ['get', 'c'], 'line-width': 1.8, 'line-opacity': .95 } }); } else m.getSource('rkreg').setData(data);
+  },
+  stop() { /* on libère entièrement le WebGL du menu pendant la partie (un seul globe actif à la fois) */
+    this.on = false; this.rkA = null; cancelAnimationFrame(this.raf); const gm = this.gm; if (!gm) return; this.gm = null;
+    try { const gv = gm.gv; gv.ro.disconnect(); gv.mo.disconnect(); gv.map.remove(); gv.host.remove(); gm.ro.disconnect(); } catch (e) { }
+    const old = $('#menu-svg'); if (old) { const n = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); n.id = 'menu-svg'; n.setAttribute('aria-hidden', 'true'); old.replaceWith(n); }
+  }
+};
+setTimeout(() => { if (!screens.home.hidden) Hub.start(); }, 0);
 
 /* ============================================================
    Menu « Jouer » : assistant en étapes
@@ -3106,7 +3498,7 @@ function renderWiz(animate = true) {
   $('#steps').innerHTML = keys.map((k, i) => '<button type="button" class="st' + (i === S.step ? ' cur' : '') + (i < S.step ? ' done' : '') + '" data-s="' + i + '"' + (allowed(k) ? '' : ' disabled') + '><i>' + (i < S.step ? '✓' : i + 1) + '</i>' + STEP_LABEL[k] + '</button>').join('');
   $$('#steps [data-s]').forEach(b => b.addEventListener('click', () => { S.step = +b.dataset.s; renderWiz(); }));
   const go = n => { S.step = n; renderWiz(); };
-  $('.tabs').hidden = S.step === 0;
+  $('.tabs').hidden = false;
   const nextBar = nextHTML => '<div class="bar"><button class="btn" id="w-back" type="button">Retour</button>' + nextHTML + '</div>';
   if (cur === 'mode') {
     w.innerHTML = '<div class="df-head"><div class="h2">Que veux-tu faire ?</div><div class="dfrow"><button type="button" id="gl-btn" class="dfbtn glbtn"></button><button type="button" id="df-btn" class="dfbtn"></button></div></div><p class="glnote" id="gl-note" hidden></p>' +
@@ -3236,6 +3628,7 @@ document.addEventListener('keydown', e => {
 });
 $('#tab-play').addEventListener('click', () => switchTab('play'));
 $('#tab-rev').addEventListener('click', () => switchTab('rev'));
+$('#tab-rank').addEventListener('click', () => switchTab('rank'));
 const openProg = () => { S.progOpen = true; S.step = 0; switchTab('play'); renderWiz(false); const d = $('#progd'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 $('#pstrip').addEventListener('click', openProg);
 $('#pstrip').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProg(); } });
@@ -3243,15 +3636,104 @@ function switchTab(t) {
   $('#tab-play').setAttribute('aria-selected', t === 'play'); $('#tab-rev').setAttribute('aria-selected', t === 'rev');
   $('#pane-play').hidden = t !== 'play'; $('#pane-rev').hidden = t !== 'rev'; $('#pane-rank').hidden = t !== 'rank'; $('#pstrip').hidden = t !== 'play'; renderStrip();
   $('#pane-rev').style.display = t === 'rev' ? 'flex' : 'none'; $('#pane-rank').style.display = t === 'rank' ? 'flex' : 'none';
-  $('.tabs').hidden = (t === 'play' && S.step === 0) || t === 'rank';
+  $('.tabs').hidden = false; $('#tab-rank').setAttribute('aria-selected', t === 'rank');
   if (t === 'rank') renderRank();
   if (t === 'rev') initRevision();
 }
 
+
+/* ============================================================
+   Menu principal minimaliste
+   ============================================================ */
+function setNM(on) {
+  const h = $('#home'); h.classList.toggle('nmon', on); h.classList.remove('expon', 'rkon', 'tvon'); Hub.mf = 0; window.scrollTo(0, 0);
+  if (on) { try { const st = Prof.streak(); $('#nm-pt').textContent = st.n + ' j'; } catch (e) { } try { Defi.paint(); } catch (e) { } Hub.start(); }
+  else Hub.stop();
+  renderStrip();
+}
+function quickPlay() { // un tap : réglages par défaut, éléments à revoir en priorité
+  const sv = store.get(), st = Object.assign(settingsNow(), { regions: sv && sv.regions && sv.regions.length ? sv.regions : ALLR.slice(), cats: ALLC.slice(), perso: false, mode: 'quick' });
+  launch(st);
+}
+
+function exPad() { const w = innerWidth; if (w <= 640) return 0; return $('#pane-rev').classList.contains('exfold') ? 72 : Math.min(400, w * .38) + 28; }
+function exApply() { if (!R.map) return; R.map.padR = exPad(); document.documentElement.style.setProperty('--exp', R.map.padR + 'px'); if (R.map.gv) R.map.gv.resize(); }
+function enterExplore() {
+  if ($('#home').classList.contains('expon')) return; const w = innerWidth, hh = innerHeight, pw = w <= 640 ? 0 : Math.min(400, w * .38) + 28;
+  $('#nm').classList.add('out'); Hub.tg = (W, H) => { const aw = W - pw; return { d: Math.min(H * .9, aw * .92), X: aw / 2, Y: H / 2 }; };
+  setTimeout(() => {
+    Hub.tg = null; const h = $('#home'); h.classList.remove('nmon'); h.classList.add('expon'); $('#nm').classList.remove('out'); switchTab('rev'); exApply(); renderStrip();
+    setTimeout(() => Hub.stop(), 900);
+  }, 800);
+}
+function leaveExplore() {
+  const h = $('#home'); if (h.classList.contains('tvon')) { TV.close(); Hub.mf = 0; Hub.tg = null; h.classList.add('exout'); setTimeout(() => { setNM(true); h.classList.remove('exout'); }, 900); return; }
+  if (h.classList.contains('rkon')) { Hub.tg = null; Hub.rkId = null; Hub.fc = null; h.classList.add('exout'); setTimeout(() => { setNM(true); h.classList.remove('exout'); renderWiz(false); }, 850); return; }
+  if (!h.classList.contains('expon')) return setNM(true);
+  if (R.map && R.map.gvOn) R.map.gv.flyHome(true);
+  h.classList.add('exout'); setTimeout(() => { setNM(true); h.classList.remove('exout'); }, 850);
+}
+
+function lbTarget() { const W = innerWidth, pw = W <= 640 ? 0 : Math.min(480, W * .46) + 28; return (w, h) => { const aw = w - pw; if (Hub.rkId) return { d: Math.min(h * .66, aw * .8), X: aw * .5, Y: h * .56 }; return { d: Math.min(h * 1.08, aw * 1.05), X: aw * .36, Y: h * .8 }; }; }
+function enterRank() {
+  if (['expon', 'rkon'].some(c => $('#home').classList.contains(c))) return; rk.scope = 'w'; Hub.rkId = null; Hub.fc = null;
+  $('#nm').classList.add('out'); Hub.tg = lbTarget();
+  setTimeout(() => { const h = $('#home'); h.classList.remove('nmon'); h.classList.add('rkon'); $('#nm').classList.remove('out'); renderLb(); renderStrip(); }, 800);
+}
+function renderLb() {
+  $('#wiz').innerHTML = ''; const b = $('#lb-body'); b.innerHTML = boardCardHTML(); bindBoard(b);
+  $$('[data-sc]', b).forEach(x => x.addEventListener('click', () => Hub.setScope(x.dataset.sc)));
+  const j = $('#rk-join', b); if (j) { const n = j.cloneNode(true); j.replaceWith(n); n.addEventListener('click', () => { setNM(false); rk.mode = 'register'; switchTab('rank'); }); }
+}
+
+const TV = { day: null, img: null, tm: 0, draw() { // la planète, projetée en Mercator, sur l'écran
+    const cv = $('#tv-map'), c = cv.getContext('2d'), W = cv.width, H = cv.height, go = im => { const sw = im.naturalWidth, sh = im.naturalHeight, y0 = Math.log(Math.tan(Math.PI / 4 + 78 * Math.PI / 360)), y1 = Math.log(Math.tan(Math.PI / 4 - 60 * Math.PI / 360));
+      for (let y = 0; y < H; y++) { const my = y0 + (y1 - y0) * (y + .5) / H, lat = (2 * Math.atan(Math.exp(my)) - Math.PI / 2) * 180 / Math.PI; c.drawImage(im, 0, Math.max(0, Math.min(sh - 1, (90 - lat) / 180 * sh)), sw, 1, 0, y, W, 1); } };
+    if (this.img) return go(this.img); const im = new Image(); im.onload = () => { this.img = im; go(im); }; im.src = 'data:image/jpeg;base64,' + $('#earth-day').textContent.trim();
+  },
+  ui() {
+    const k = Defi.cur(), dn = Defi.done(), ui = $('#tv-ui'), tv = $('#tv'); this.day = k.day; $('#tv-top').innerHTML = 'Aujourd’hui la Lune reflète <b>' + esc(k.c.t) + '</b>';
+    tv.classList.toggle('live', dn);
+    if (!dn) { ui.innerHTML = '<span class="ob am"><button type="button" id="tv-go"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Lancer</span></button>' + cornersHTML() + '<div class="fr"></div></span>'; $('#tv-go').addEventListener('click', () => this.go()); return; }
+    const e = Defi.mine(); ui.innerHTML = '<div class="tv-done"><div class="tv-sc"><b>' + (e[0] / 10).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %</b><small>' + esc(k.c.t) + '</small></div><div id="tv-board"></div></div>'; Defi.bid = '#tv-board'; $('#df-board').innerHTML = ''; Defi.renderBoard(); Defi.flush();
+  },
+  go() {
+    const ui = $('#tv-ui'); let n = 3; ui.innerHTML = '<div class="tv-cd">3</div>'; $('#tv').classList.add('live');
+    const iv = setInterval(() => { n--; if (n > 0) { ui.innerHTML = '<div class="tv-cd">' + n + '</div>'; return; } clearInterval(iv); Defi.bid = null; Defi.open(); let tries = 0; const wait = () => { if (gmap.P && gmap.regions || ++tries > 120) Defi.start(true); else setTimeout(wait, 50); }; wait(); }, 1000);
+  },
+  open(instant) {
+    this.draw(); this.ui(); const tv = $('#tv'); tv.classList.remove('off'); tv.classList.add('on'); clearInterval(this.tm);
+    this.tm = setInterval(() => { if (Defi.day() !== this.day) { tv.classList.remove('on'); tv.classList.add('off'); setTimeout(() => { if (!$('#home').classList.contains('tvon')) return; this.ui(); tv.classList.remove('off'); void tv.offsetWidth; tv.classList.add('on'); }, 1400); } }, 15000);
+  },
+  close() { clearInterval(this.tm); const tv = $('#tv'); tv.classList.remove('on'); Defi.bid = null; }
+};
+function cornersHTML() { const P = { tl: ['top:-3px;left:-3px', ''], tr: ['top:-3px;right:-3px', 'transform:scaleX(-1);'], bl: ['bottom:-3px;left:-3px', 'transform:scaleY(-1);'], br: ['bottom:-3px;right:-3px', 'transform:scale(-1,-1);'] }; return Object.values(P).map(([a, tr]) => '<svg class="cn" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="' + a + ';' + tr + '--len:90"><path d="M1 30V9H8V1H34" stroke="url(#am)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>').join(''); }
+function enterDefi(instant) {
+  const h = $('#home'); if (['expon', 'rkon', 'tvon'].some(c => h.classList.contains(c))) return;
+  const open = () => { h.classList.remove('nmon'); h.classList.add('tvon'); $('#nm').classList.remove('out'); TV.open(); }, W = () => innerWidth;
+  Hub.mf = 1; Hub.tg = (w, hh) => ({ d: hh * .5, X: -hh * .55, Y: hh * .6 });
+  if (instant) { h.classList.remove('nmon'); h.classList.add('tvon'); Hub.start(); if (Hub.gm && Hub.gm.gv) Hub.gm.gv.mfocus = 1; Hub.cu = { d: innerHeight * .5, X: -innerHeight * .55, Y: innerHeight * .6 }; setTimeout(() => TV.open(), 500); return; }
+  $('#nm').classList.add('out'); setTimeout(open, 1500);
+}
+const goTab = t => { setNM(false); switchTab(t); };
+$('#nm-play').addEventListener('click', quickPlay);
+$('#nm-perso').addEventListener('click', () => { S.step = 0; goTab('play'); });
+$('#nm-set').addEventListener('click', () => { S.step = 0; goTab('play'); });
+$('#nm-exp').addEventListener('click', enterExplore);
+$('#nm-rank').addEventListener('click', enterRank);
+$('#nm-def').addEventListener('click', () => enterDefi());
+$('#nm-bell').addEventListener('click', () => $('#news-btn').click());
+$('#nm-prof').addEventListener('click', () => { setNM(false); switchTab('play'); openProg(); });
+$('#nm-back').addEventListener('click', leaveExplore);
+$('#ex-fold').addEventListener('click', () => { $('#pane-rev').classList.toggle('exfold'); exApply(); });
+$('#ex-flat').addEventListener('click', () => { if (!R.map) return; R.map.merc = !R.map.merc ? true : !MLGlobe.ok(); R.map.relayout(); exApply(); });
+addEventListener('resize', () => { if ($('#home').classList.contains('expon')) exApply(); });
+setNM(true);
+
 /* ============================================================
    Partie
    ============================================================ */
-const NEWS = { v: '2026-12-07t', date: '2 décembre 2026', t: 'Early access', items: [
+const NEWS = { v: '2026-12-07z', date: '2 décembre 2026', t: 'Early access', items: [
   ['Corrections', ['Les propositions d’autocomplétion cliquées sont maintenant toujours prises en compte, même si ce n’est pas la première', 'Points des petits pays plus gros et plus faciles à toucher', 'Abkhazie supprimée : elle fait partie de la Géorgie', 'Validation d’un pays ou d’une capitale de nouveau fiable', 'Points de la carte revenus à leur ancien aspect ; seul le petit pays interrogé a une zone de clic agrandie, comme pour les pays-îles'], ],
   ['Défi du jour', ['Nouveau bouton en haut du menu : un thème de géographie différent chaque jour (le Sahel, les Balkans, les fleuves de Sibérie…), le même pour tout le monde', 'Une seule tentative par jour ; après le défi, classement du jour (précision, puis rapidité) et classement général (moyenne de tous tes défis)', 'Sans compte, le classement reste flouté', 'Plus de 100 défis en rotation, soit plus de trois mois sans répétition', 'Le défi se joue sur une seule page : la carte à gauche (4/5), le classement à droite (1/5)', 'Avant de commencer, la carte est floutée sur la région ; un décompte de 3 secondes surligne ce qui sera interrogé', 'Toute la région reste cliquable (autres pays, fleuves, reliefs…), même ce qui n’est pas interrogé', 'En fin de défi : barre d’XP et bouton vers le classement', 'Une fois le défi fait, le bouton du menu devient « Classement du défi du jour »']],
   ['Icônes', ['Les émojis sont remplacés par des icônes dessinées aux couleurs du site']],
@@ -3259,7 +3741,7 @@ const NEWS = { v: '2026-12-07t', date: '2 décembre 2026', t: 'Early access', it
   ['Révision', ['La carte reste en Mercator', 'Bouton ⤢ : gros plan plein écran sur la sélection (régions et catégories)']],
   ['Compte', ['Progression synchronisée entre tes appareils (niveau, badges, série de jours, classement)', 'Photo de profil (visible aussi au classement)', 'Changer de pseudo', 'Changer de mot de passe', 'Sans photo, ton profil reçoit un drapeau tiré au hasard, qu’il garde ; clique sur ta photo pour importer une image ou choisir le drapeau de ton choix (recherche par pays), pseudo et mot de passe regroupés dans deux cartes']],
   ['Interface', ['Cloche des nouveautés', 'Les décors de la page d’accueil vont jusqu’au bord de l’écran', 'Textes inutiles retirés']],
-  ['Cartes', ['11 projections au choix, aperçu de la carte, contours des océans plus fins', 'Mers et océans redessinés : limites plus lisses qui suivent les côtes, sans chevauchement, et tous les océans (dont l’océan Austral) et les grandes mers du globe ajoutés', 'Grands lacs ajoutés à la catégorie Mers (Grands Lacs d’Amérique du Nord, Baïkal, Titicaca, Malawi, Tchad, mer Morte…)', 'Déserts, forêts et reliefs lissés, découpés sur les côtes et sans chevauchement', 'Fleuves : la liste suit désormais les 50 plus grands fleuves et rivières du monde (Columbia, Madeira et Tamise ajoutés, les cours d’eau plus secondaires retirés) et icône des fleuves simplifiée (goutte d’eau seule)', 'Nouvelle carte : le Globe terrestre, ouvert à tous depuis le menu — une vraie sphère 3D à faire tourner du doigt ou à la souris (avec inertie), zoom molette/pincement, fond d’étoiles qui défile derrière, atmosphère, noms des pays et capitales au choix ; touche un pays pour voir son nom et sa capitale', 'Nouvelle projection « Globe » (disponible dès le niveau 1) : la carte de jeu elle-même devient un globe à faire tourner — tous les modes fonctionnent dessus (pays, capitales, villes, fleuves, mers, reliefs…), la carte pivote vers la bonne réponse quand tu te trompes, fond étoilé qui défile ; le défi du jour reste sur une carte à plat', 'Globe plus fluide : pendant que tu fais tourner ou zoomes, la carte passe en rendu allégé (plus rapide, surtout sur iPad) puis se redessine en détail dès que tu relâches ; le globe d’exploration est lui aussi allégé ; correction d’un point fantôme (par exemple pour le désert de Gobi) qui apparaissait dans l’espace quand l’élément était de l’autre côté de la Terre', 'Globe : plus de points pour les éléments trouvés, seuls les pays se colorent selon la tentative ; la projection Globe est disponible dès le niveau 1 ; correction de l’eau qui prenait la couleur de la terre sous certains angles quand on tient la planète (aussi sur le globe du menu)', 'Globe du jeu : même rendu que le globe du menu (halo, relief, quadrillage), y compris pendant la rotation, et les fleuves trouvés restent affichés pendant le geste ; la rotation se termine plus vite avant que la carte ne se redessine ; saisie des capitales renforcée', 'Globe du jeu repensé façon Google Earth : la carte est un objet fixe, nord en haut, et c’est la caméra qui tourne autour (glisser pour tourner, molette ou pincer pour zoomer vers le point visé) ; les reliefs et points de l’autre face sont simplement cachés par la planète ; les points des petits pays gardent une taille fixe et ne bougent plus ; rendu en WebGL pour la fluidité', 'Globe réaliste : vraies images satellites de la NASA, éclairage du soleil avec face nocturne et lumières des villes, atmosphère lumineuse et reflets sur les océans ; entrée en scène depuis l’espace au début de chaque partie ; frontières et couleurs de jeu nettes à tout zoom ; qualité qui s’adapte toute seule à la puissance de l’appareil', 'Globe : imagerie satellite haute définition qui se raffine en direct pendant le zoom (tuiles NASA chargées à la volée, fondu sans à-coup entre les niveaux, repli sur l’image locale hors ligne) ; frontières toujours nettes ; quand tu rates un élément, le globe zoome automatiquement dessus ; sur tactile, la carte ne bouge plus à l’ouverture du clavier : seule la zone de saisie reste collée en bas, au-dessus du clavier', 'Globe : zoom maximum bien plus net grâce aux images satellites Sentinel-2 (≈10 m/pixel) chargées à la volée, zoom possible plus près ; frontières, points et couleurs de jeu redessinés en continu pendant le déplacement et le zoom, donc nets sans attendre', 'Listes revues : éléments trop secondaires retirés (petits canaux, forêts et déserts mineurs, doublons de reliefs)', 'Globe : nouvelle carte satellite MapLibre avec les vraies images Esri World Imagery chargées à la volée à chaque zoom (jusqu’au niveau des rues, bien plus net qu’avant), vraie sphère avec atmosphère, frontières et couleurs de jeu en vecteur toujours nettes ; le jeu fonctionne comme avant (clic, zoom automatique sur l’élément raté, étiquettes) ; si les tuiles Esri sont bloquées, repli automatique sur Sentinel-2 puis sur l’ancien globe', 'Globe plus proche de Google Earth : halo bleu lumineux autour de la planète, soleil avec jour, crépuscule et nuit qui s’estompent quand on zoome pour garder les pays lisibles, fond d’étoiles qui défile légèrement quand on tourne, entrée depuis l’espace plus lente, vols de caméra en arc (on s’éloigne puis on plonge) pour les longs trajets, étiquettes qui apparaissent en fondu', 'Globe : brume légère et couleurs satellite adoucies façon Google Earth, zoom maximum limité au niveau 5 ; correction du globe qui se bloquait quand on le faisait glisser', 'Globe : le jour et la nuit sont abandonnés (rendu pas assez beau) ; ciel étoilé plus réaliste avec étoiles de toutes tailles, Voie lactée et constellations, fond noir profond ; couleurs satellite plus naturelles ; relief ombré (montagnes avec volume) grâce aux données d’altitude AWS Terrarium', 'Globe : vrai ciel étoilé (catalogue d’environ 5 000 étoiles à leur vraie position, Voie lactée), halo bien collé à la planète, planète plus brumeuse et ombrée en bas à droite quand on dézoome, nuages réels récupérés (NASA) au début de la partie, zoom maximum au niveau 6', 'Globe : le ciel étoilé est maintenant une vraie seconde sphère qui tourne avec la planète (plus de bord ni de téléportation), carte satellite plus nette dès les premiers zooms, nuit en noir pur, nuages NASA réels rechargés au début de chaque partie, animation d’arrivée sur la planète rejouée à chaque partie', 'Globe : chargement anticipé des tuiles — toute la Terre aux premiers niveaux et la vue d’arrivée sont chargées avant l’animation d’entrée (la planète apparaît en fondu, plus de tuiles qui se dessinent en direct), puis, à chaque question, le jeu précharge discrètement les tuiles autour de l’élément (zooms 2 à 4), autour du suivant et le long du trajet entre les deux (zooms 0 à 3), en ralentissant pendant les déplacements pour ne pas gêner la fluidité', 'Globe : suivi de la caméra pour le chargement — les tuiles autour de la vue et dans la direction où tu te déplaces sont chargées d’avance, un fond satellite basse résolution reste toujours chargé sous la carte (plus de grandes zones vides pendant les déplacements), et la brume ainsi que le relief ombré s’affichent enfin au-dessus de l’imagerie','Globe : plus de relief ni d’ombres sur les mers et océans (uniquement sur les terres) ; surfaces des mers et océans retravaillées sur toutes les cartes : trous comblés, formes lissées, lignes parasites au milieu des surfaces supprimées, limites collées aux côtes des pays, une zone n’en chevauche plus une autre (les mers restent incluses dans leur océan)','Mers et océans, correctif : l’océan Arctique et l’océan Austral ne recouvrent plus la terre (cliquer sur une île ou une côte ne compte plus comme de l’eau), les mers polaires (Ross, Weddell, Amundsen…) s’arrêtent à la banquise et à la glace visibles sur le satellite, doublons et lignes parasites aux bords de la carte supprimés','Globe : plus de traits qui coupent les océans du pôle Nord au pôle Sud (couture de l’antiméridien) ni de disque de lignes aux pôles ; la brume et les nuages sont désormais chargés sur toute la planète dès le départ, donc plus de secteur sans brume de l’autre côté de la Terre','Globe : nuages retirés (ils créaient des secteurs et des lignes de séparation visibles selon l’angle) ; océan Austral, mer de Ross, mer de Weddell, mer d’Amundsen et mer de Bellingshausen redessinés avec des formes arrondies qui s’arrêtent à la glace de l’Antarctique','Globe : relief ombré recalculé par nos soins (plus de moitié de planète sombre ni de ligne de séparation au niveau de la ligne de changement de date), plus aucune couture visible entre les morceaux des mers','Antarctique : contour redessiné d’après l’image satellite (banquises et glaciers flottants compris) sur toutes les cartes ; l’océan Austral et les mers de Ross, de Weddell, d’Amundsen et de Bellingshausen s’arrêtent exactement sur cette côte','Globe : l’océan Austral fait maintenant tout le tour de l’Antarctique, sans coupure ni trou, collé à sa côte, et contient les mers de Ross, de Weddell, d’Amundsen et de Bellingshausen ; les grandes mers sont découpées en secteurs pour que le globe les dessine correctement, ce qui supprime les traits qui traversaient la planète du pôle Sud au pôle Nord', 'Frontières : les contours des pays reprennent leur tracé d’origine (États-Unis, Canada, Tchad, Chine… retrouvent leurs frontières entières) ; sur le globe, le relief ne laisse plus de fines lignes de pôle à pôle à la jonction des tuiles', 'Ciel : les étoiles fixes qui ne suivaient pas la rotation de la planète sont retirées (il reste le vrai ciel étoilé, qui tourne avec le globe) ; la Lune tourne maintenant lentement autour de la Terre (un tour en environ 2 min 40), passe derrière la planète et revient', 'Lune : désormais solide comme la planète (sphère éclairée, côté nuit sombre), à la vraie taille par rapport à la Terre (environ 27 %) et plus sombre ; texture issue des images satellites de la NASA (mission LRO) avec cratères ombragés, aux trois quarts de la distance du ciel étoilé', 'Lune : elle est maintenant beaucoup plus loin, tourne sur elle-même comme la vraie (la même face reste toujours tournée vers la Terre, la face cachée est à l’opposé et sombre), avec une texture sur toute sa surface, et son mouvement ne dépend ni de la Terre ni de la caméra', 'Lune : vrai modèle 3D, de taille et de distance fixes dans l’espace (plus petite qu’avant, à environ 4,2 rayons terrestres) ; elle est vue par la même caméra en perspective que la planète, donc elle grossit et s’éloigne quand tu zoomes ou dézoomes comme un vrai objet, et on la voit en entier quand on dézoome au maximum', 'Lune : quand elle passe derrière la Terre, elle s’estompe et se teinte de bleu dans le halo de l’atmosphère avant de disparaître, au lieu de couper net']],
+  ['Cartes', ['11 projections au choix, aperçu de la carte, contours des océans plus fins', 'Mers et océans redessinés : limites plus lisses qui suivent les côtes, sans chevauchement, et tous les océans (dont l’océan Austral) et les grandes mers du globe ajoutés', 'Grands lacs ajoutés à la catégorie Mers (Grands Lacs d’Amérique du Nord, Baïkal, Titicaca, Malawi, Tchad, mer Morte…)', 'Déserts, forêts et reliefs lissés, découpés sur les côtes et sans chevauchement', 'Fleuves : la liste suit désormais les 50 plus grands fleuves et rivières du monde (Columbia, Madeira et Tamise ajoutés, les cours d’eau plus secondaires retirés) et icône des fleuves simplifiée (goutte d’eau seule)', 'Nouvelle carte : le Globe terrestre, ouvert à tous depuis le menu — une vraie sphère 3D à faire tourner du doigt ou à la souris (avec inertie), zoom molette/pincement, fond d’étoiles qui défile derrière, atmosphère, noms des pays et capitales au choix ; touche un pays pour voir son nom et sa capitale', 'Nouvelle projection « Globe » (disponible dès le niveau 1) : la carte de jeu elle-même devient un globe à faire tourner — tous les modes fonctionnent dessus (pays, capitales, villes, fleuves, mers, reliefs…), la carte pivote vers la bonne réponse quand tu te trompes, fond étoilé qui défile ; le défi du jour reste sur une carte à plat', 'Globe plus fluide : pendant que tu fais tourner ou zoomes, la carte passe en rendu allégé (plus rapide, surtout sur iPad) puis se redessine en détail dès que tu relâches ; le globe d’exploration est lui aussi allégé ; correction d’un point fantôme (par exemple pour le désert de Gobi) qui apparaissait dans l’espace quand l’élément était de l’autre côté de la Terre', 'Globe : plus de points pour les éléments trouvés, seuls les pays se colorent selon la tentative ; la projection Globe est disponible dès le niveau 1 ; correction de l’eau qui prenait la couleur de la terre sous certains angles quand on tient la planète (aussi sur le globe du menu)', 'Globe du jeu : même rendu que le globe du menu (halo, relief, quadrillage), y compris pendant la rotation, et les fleuves trouvés restent affichés pendant le geste ; la rotation se termine plus vite avant que la carte ne se redessine ; saisie des capitales renforcée', 'Globe du jeu repensé façon Google Earth : la carte est un objet fixe, nord en haut, et c’est la caméra qui tourne autour (glisser pour tourner, molette ou pincer pour zoomer vers le point visé) ; les reliefs et points de l’autre face sont simplement cachés par la planète ; les points des petits pays gardent une taille fixe et ne bougent plus ; rendu en WebGL pour la fluidité', 'Globe réaliste : vraies images satellites de la NASA, éclairage du soleil avec face nocturne et lumières des villes, atmosphère lumineuse et reflets sur les océans ; entrée en scène depuis l’espace au début de chaque partie ; frontières et couleurs de jeu nettes à tout zoom ; qualité qui s’adapte toute seule à la puissance de l’appareil', 'Globe : imagerie satellite haute définition qui se raffine en direct pendant le zoom (tuiles NASA chargées à la volée, fondu sans à-coup entre les niveaux, repli sur l’image locale hors ligne) ; frontières toujours nettes ; quand tu rates un élément, le globe zoome automatiquement dessus ; sur tactile, la carte ne bouge plus à l’ouverture du clavier : seule la zone de saisie reste collée en bas, au-dessus du clavier', 'Globe : zoom maximum bien plus net grâce aux images satellites Sentinel-2 (≈10 m/pixel) chargées à la volée, zoom possible plus près ; frontières, points et couleurs de jeu redessinés en continu pendant le déplacement et le zoom, donc nets sans attendre', 'Listes revues : éléments trop secondaires retirés (petits canaux, forêts et déserts mineurs, doublons de reliefs)', 'Globe : nouvelle carte satellite MapLibre avec les vraies images Esri World Imagery chargées à la volée à chaque zoom (jusqu’au niveau des rues, bien plus net qu’avant), vraie sphère avec atmosphère, frontières et couleurs de jeu en vecteur toujours nettes ; le jeu fonctionne comme avant (clic, zoom automatique sur l’élément raté, étiquettes) ; si les tuiles Esri sont bloquées, repli automatique sur Sentinel-2 puis sur l’ancien globe', 'Globe plus proche de Google Earth : halo bleu lumineux autour de la planète, soleil avec jour, crépuscule et nuit qui s’estompent quand on zoome pour garder les pays lisibles, fond d’étoiles qui défile légèrement quand on tourne, entrée depuis l’espace plus lente, vols de caméra en arc (on s’éloigne puis on plonge) pour les longs trajets, étiquettes qui apparaissent en fondu', 'Globe : brume légère et couleurs satellite adoucies façon Google Earth, zoom maximum limité au niveau 5 ; correction du globe qui se bloquait quand on le faisait glisser', 'Globe : le jour et la nuit sont abandonnés (rendu pas assez beau) ; ciel étoilé plus réaliste avec étoiles de toutes tailles, Voie lactée et constellations, fond noir profond ; couleurs satellite plus naturelles ; relief ombré (montagnes avec volume) grâce aux données d’altitude AWS Terrarium', 'Globe : vrai ciel étoilé (catalogue d’environ 5 000 étoiles à leur vraie position, Voie lactée), halo bien collé à la planète, planète plus brumeuse et ombrée en bas à droite quand on dézoome, nuages réels récupérés (NASA) au début de la partie, zoom maximum au niveau 6', 'Globe : le ciel étoilé est maintenant une vraie seconde sphère qui tourne avec la planète (plus de bord ni de téléportation), carte satellite plus nette dès les premiers zooms, nuit en noir pur, nuages NASA réels rechargés au début de chaque partie, animation d’arrivée sur la planète rejouée à chaque partie', 'Globe : chargement anticipé des tuiles — toute la Terre aux premiers niveaux et la vue d’arrivée sont chargées avant l’animation d’entrée (la planète apparaît en fondu, plus de tuiles qui se dessinent en direct), puis, à chaque question, le jeu précharge discrètement les tuiles autour de l’élément (zooms 2 à 4), autour du suivant et le long du trajet entre les deux (zooms 0 à 3), en ralentissant pendant les déplacements pour ne pas gêner la fluidité', 'Globe : suivi de la caméra pour le chargement — les tuiles autour de la vue et dans la direction où tu te déplaces sont chargées d’avance, un fond satellite basse résolution reste toujours chargé sous la carte (plus de grandes zones vides pendant les déplacements), et la brume ainsi que le relief ombré s’affichent enfin au-dessus de l’imagerie','Globe : plus de relief ni d’ombres sur les mers et océans (uniquement sur les terres) ; surfaces des mers et océans retravaillées sur toutes les cartes : trous comblés, formes lissées, lignes parasites au milieu des surfaces supprimées, limites collées aux côtes des pays, une zone n’en chevauche plus une autre (les mers restent incluses dans leur océan)','Mers et océans, correctif : l’océan Arctique et l’océan Austral ne recouvrent plus la terre (cliquer sur une île ou une côte ne compte plus comme de l’eau), les mers polaires (Ross, Weddell, Amundsen…) s’arrêtent à la banquise et à la glace visibles sur le satellite, doublons et lignes parasites aux bords de la carte supprimés','Globe : plus de traits qui coupent les océans du pôle Nord au pôle Sud (couture de l’antiméridien) ni de disque de lignes aux pôles ; la brume et les nuages sont désormais chargés sur toute la planète dès le départ, donc plus de secteur sans brume de l’autre côté de la Terre','Globe : nuages retirés (ils créaient des secteurs et des lignes de séparation visibles selon l’angle) ; océan Austral, mer de Ross, mer de Weddell, mer d’Amundsen et mer de Bellingshausen redessinés avec des formes arrondies qui s’arrêtent à la glace de l’Antarctique','Globe : relief ombré recalculé par nos soins (plus de moitié de planète sombre ni de ligne de séparation au niveau de la ligne de changement de date), plus aucune couture visible entre les morceaux des mers','Antarctique : contour redessiné d’après l’image satellite (banquises et glaciers flottants compris) sur toutes les cartes ; l’océan Austral et les mers de Ross, de Weddell, d’Amundsen et de Bellingshausen s’arrêtent exactement sur cette côte','Globe : l’océan Austral fait maintenant tout le tour de l’Antarctique, sans coupure ni trou, collé à sa côte, et contient les mers de Ross, de Weddell, d’Amundsen et de Bellingshausen ; les grandes mers sont découpées en secteurs pour que le globe les dessine correctement, ce qui supprime les traits qui traversaient la planète du pôle Sud au pôle Nord', 'Frontières : les contours des pays reprennent leur tracé d’origine (États-Unis, Canada, Tchad, Chine… retrouvent leurs frontières entières) ; sur le globe, le relief ne laisse plus de fines lignes de pôle à pôle à la jonction des tuiles', 'Ciel : les étoiles fixes qui ne suivaient pas la rotation de la planète sont retirées (il reste le vrai ciel étoilé, qui tourne avec le globe) ; la Lune tourne maintenant lentement autour de la Terre (un tour en environ 2 min 40), passe derrière la planète et revient', 'Lune : désormais solide comme la planète (sphère éclairée, côté nuit sombre), à la vraie taille par rapport à la Terre (environ 27 %) et plus sombre ; texture issue des images satellites de la NASA (mission LRO) avec cratères ombragés, aux trois quarts de la distance du ciel étoilé', 'Lune : elle est maintenant beaucoup plus loin, tourne sur elle-même comme la vraie (la même face reste toujours tournée vers la Terre, la face cachée est à l’opposé et sombre), avec une texture sur toute sa surface, et son mouvement ne dépend ni de la Terre ni de la caméra', 'Lune : vrai modèle 3D, de taille et de distance fixes dans l’espace (plus petite qu’avant, à environ 4,2 rayons terrestres) ; elle est vue par la même caméra en perspective que la planète, donc elle grossit et s’éloigne quand tu zoomes ou dézoomes comme un vrai objet, et on la voit en entier quand on dézoome au maximum', 'Lune : quand elle passe derrière la Terre, elle s’estompe et se teinte de bleu dans le halo de l’atmosphère avant de disparaître, au lieu de couper net', 'Ciel : trois sphères d’étoiles supplémentaires (lointaines, moyennes, proches) tournent à des vitesses différentes et réagissent différemment au zoom, ce qui donne de la profondeur à l’espace', 'Menus : nouveau thème d’interface réaliste, futuriste et militaire — panneaux vitrés transparents laissant voir l’espace, cadres et boutons métalliques, accents cyan ; le menu principal montre la planète en 3D à gauche (même modèle que le jeu, avec la Lune et les étoiles) qui tourne seule pour en voir toutes les faces ; l’onglet Classement est maintenant toujours visible à côté de Jouer et Réviser, et ta progression se trouve sous la planète', 'Nouveau menu principal épuré : le titre Etceterra, la planète en grand dans le coin en bas à droite (elle tourne seule), un gros bouton Jouer qui lance une partie en un seul tap, et en bas Explorer, Défi du jour et Classement ; cloche, réglages et profil en haut à droite. Les boutons ont de fins angles métalliques, le contour complet n’apparaît qu’au clic, et au survol de Jouer les deux angles manquants se dessinent. Un bouton Menu permet de revenir à ce menu depuis les autres écrans', 'Explorer : au clic, les textes s’effacent et la planète glisse sur la gauche ; tu explores alors le globe en 3D comme en jeu (zoom, tuiles qui se chargent au fil du zoom) avec, fixé à droite, le panneau de recherche, des régions et des catégories (pays par défaut), repliable d’un clic pour ne garder que la carte ; un bouton permet de passer à la carte plate. Le bouton Menu fait revenir la planète à sa position de départ puis ouvre le menu principal', 'Défi du jour : un clic sur le bouton fait zoomer la caméra sur la face visible de la Lune ; un écran s’allume dessus avec la carte réaliste en projection de Mercator et « Aujourd’hui la Lune reflète… » suivi du thème ; « Lancer » démarre un compte à rebours de 3 secondes puis le défi plein écran, et à la fin le classement s’affiche sur l’écran, qui s’éteint à minuit pour laisser place au défi suivant', 'Classement : la planète se place dans le coin en bas à gauche et le classement s’affiche à droite (liste défilante, ton score et ta place) ; en choisissant une région, la planète recule et la région choisie s’illumine de sa couleur']],
   ['Avant', ['Repères géographiques, classement par région, corrections de frontières']]
 ] };
 /* Icônes dessinées pour le site : trait encre, une couleur propre à chacune. Les émojis du texte sont remplacés automatiquement. */
@@ -3911,7 +4393,7 @@ function endSequence(pct, nFirst, total, sum) {
   $('#endcats').innerHTML = cats.map(c => catChip(c, null, false, 'data-ec')).join('');
   $$('[data-ec]', $('#endcats')).forEach(b => b.addEventListener('click', () => endToggleCat(b.dataset.ec, b)));
   if (G.st.defi) { // fin de défi : seulement l'XP et le bouton du classement
-    const okb = fx.querySelector('.endok'); okb.onclick = () => { endTimers.forEach(clearTimeout); fx.hidden = true; fx.className = 'endfx'; Defi.playing = false; Defi.open(); };
+    const okb = fx.querySelector('.endok'); okb.onclick = () => { endTimers.forEach(clearTimeout); fx.hidden = true; fx.className = 'endfx'; Defi.playing = false; show('home'); enterDefi(true); };
     endTimers = [setTimeout(() => okb.classList.add('show'), sum ? (sum.L1 > sum.L0 ? 3700 : 2500) : 800)];
     return;
   }
@@ -4044,20 +4526,20 @@ const Defi = {
     if (!gmap.P || !$('#game').classList.contains('dfmode') || $('#game').classList.contains('dfplay')) return;
     if ($('#game').classList.contains('dfdone')) this.hl(); else { gmap.clearAll(); } this.fit(false);
   },
-  start() {
+  start(fast) {
     const k = this.cur(); if (this.done() || !k.items.length) return;
     const g = $('#game'); $('#df-go').disabled = true;
     g.classList.remove('dfpre'); g.classList.add('dfcd'); this.hl();
-    let n = 3; const cd = $('#df-cd'); cd.textContent = n;
+    let n = fast ? 1 : 3; const cd = $('#df-cd'); cd.textContent = fast ? '' : n;
     const iv = setInterval(() => {
       n--; if (n > 0) { cd.textContent = n; return; }
       clearInterval(iv); g.classList.remove('dfcd'); g.classList.add('dfplay'); gmap.clearAll();
       const d = Prof.load(); d.defi = d.defi || {}; d.defi[k.day] = [0, 0, 0, 1]; Prof.save(); this.playing = true; // départ : sans fin de partie, le défi compte pour 0
       startGame({ mode: 'defi', defi: true, dtitle: k.c.t, regions: [...new Set(k.items.flatMap(i => i.r))], cats: [...new Set(k.items.map(i => i.c))], spelling: 'soft', pmode: 'cc', cmode: 'tc', limit: 0, perso: false, size: k.items.length, src: 'smart', qcm: false, aid: false, survie: false, discover: false }, k.items);
-    }, 1000);
+    }, fast ? 250 : 1000);
   },
   async renderBoard() {
-    const box = $('#df-board'), on = Account.on(), dn = this.done(), sc = this.scope;
+    const box = $(this.bid || '#df-board'), on = Account.on(), dn = this.done(), sc = this.scope;
     const fake = ['Alex', 'Camille', 'Jules', 'Léa', 'Sam', 'Inès', 'Noa'].map((n, i) => '<div class="brow"><span class="rn">' + (i + 1) + '</span>' + avatar(n) + '<span class="bn">' + n + '</span><b class="bx">' + (98 - i * 4) + ' %</b></div>').join('');
     const head = '<div class="rkhead"><h3 class="h3">Classement</h3></div>';
     if (!on || !dn) {
@@ -4100,7 +4582,7 @@ function revList() {
 function initRevision() {
   if (!R.ready) {
     R.ready = true;
-    R.map = new GeoMap($('#rev-svg'), { pad: { t: 8, r: 8, b: 8, l: 8 } }); R.map.merc = true; // la révision reste en Mercator
+    R.map = new GeoMap($('#rev-svg'), { pad: { t: 8, r: 8, b: 8, l: 8 } }); R.map.explore = true; R.map.merc = !MLGlobe.ok(); R.map.padR = exPad(); // l’exploration se fait sur le globe (carte plate au choix)
     R.map.bindZoomButtons($('#rev-wrap'));
     const setFull = on => { $('#rev-wrap').classList.toggle('full', on); document.body.style.overflow = on ? 'hidden' : ''; $('#rev-full').textContent = on ? '✕' : '⤢'; $('#rev-full').setAttribute('aria-pressed', on); setTimeout(() => { R.map.relayout(); revFitRegions(false); }, 60); };
     $('#rev-full').addEventListener('click', () => setFull(!$('#rev-wrap').classList.contains('full')));
@@ -4114,6 +4596,7 @@ function initRevision() {
     $('#rev-q').addEventListener('keydown', e => { if (e.key === 'Enter') { const l = revList(); if (l.length) { e.preventDefault(); R.sel = l[0]; revDrawContext(); revSetCurrent(l[0]); revFocus(l[0]); } } });
     $$('[data-rr]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.rr; if (R.regions.has(id)) R.regions.delete(id); else R.regions.add(id); b.setAttribute('aria-pressed', R.regions.has(id)); revRefresh(true); }));
     $$('[data-rc]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.rc; if (R.cats.has(id)) R.cats.delete(id); else R.cats.add(id); b.setAttribute('aria-pressed', R.cats.has(id)); revRefresh(false); }));
+    R.cats.add('pays'); const pc = $('[data-rc="pays"]'); if (pc) pc.setAttribute('aria-pressed', 'true');
     requestAnimationFrame(() => { R.map.setRegions(ALLR); revRenderList(); });
   } else requestAnimationFrame(() => R.map.relayout());
 }
