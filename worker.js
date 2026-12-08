@@ -76,7 +76,7 @@ async function scoreOf(db, u, region, sea) {
   const mine = await db.prepare('SELECT score, ws, wk, a FROM scores WHERE user_id = ? AND region = ?').bind(u.id, region).first();
   const score = mine ? (sea ? (mine.wk === wk ? mine.ws : 0) : mine.score) : 0;
   if (!u.show_rank) return { name: u.display, score, rank: null, hidden: true };
-  if (!score && !sea) return { name: u.display, score: 0, rank: null, hidden: false };
+  if (!score) return { name: u.display, score: 0, rank: null, hidden: false };
   const r = sea
     ? await db.prepare('SELECT COUNT(*) AS c FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.wk = ? AND s.ws > ?').bind(region, wk, score).first()
     : await db.prepare('SELECT COUNT(*) AS c FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND (s.score > ? OR (s.score = ? AND s.a > ?))').bind(region, score, score, mine.a).first();
@@ -138,13 +138,12 @@ async function onRequest({ request, env, params }) {
       let region = url.searchParams.get('scope') || 'w'; if (!RIDS.includes(region)) region = 'w';
       const sea = url.searchParams.get('kind') !== 'm', wk = weekKey();
       const u = await auth(db, request);
-      const SC = 'CASE WHEN s.wk = ? THEN s.ws ELSE 0 END';
       const rs = sea
-        ? await db.prepare('SELECT x.display AS display, x.avatar AS av, x.level AS level, ' + SC + ' AS score, s.score AS mast, CASE WHEN s.wk = ? THEN s.wp ELSE 0 END AS p, CASE WHEN s.wk = ? THEN s.wn ELSE 0 END AS wn, CASE WHEN s.wk = ? THEN s.wd ELSE 0 END AS wd FROM users x LEFT JOIN scores s ON s.user_id = x.id AND s.region = ? WHERE x.show_rank = 1 ORDER BY score DESC, mast DESC, x.id ASC LIMIT ?').bind(wk, wk, wk, wk, region, TOP).all()
+        ? await db.prepare('SELECT x.display AS display, x.avatar AS av, x.level AS level, s.ws AS score, s.score AS mast, s.wp AS p, s.wn AS wn, s.wd AS wd FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.wk = ? AND s.ws > 0 ORDER BY s.ws DESC, s.score DESC, x.id ASC LIMIT ?').bind(region, wk, TOP).all()
         : await db.prepare('SELECT x.display AS display, x.avatar AS av, x.level AS level, s.score AS score, s.p AS p, s.g AS g, s.a AS a, s.t AS t FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.score > 0 ORDER BY s.score DESC, s.a DESC, x.id ASC LIMIT ?').bind(region, TOP).all();
       const rows = (rs.results || []).map((r, i) => ({ rank: i + 1, name: r.display, av: r.av || '', level: r.level, score: r.score || 0, mast: r.mast || 0, p: r.p || 0, g: r.g, a: r.a, t: r.t, wn: r.wn || 0, wd: r.wd || 0 }));
       const tot = sea
-        ? await db.prepare('SELECT COUNT(*) AS c FROM users WHERE show_rank = 1').first()
+        ? await db.prepare('SELECT COUNT(*) AS c FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.wk = ? AND s.ws > 0').bind(region, wk).first()
         : await db.prepare('SELECT COUNT(*) AS c FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.score > 0').bind(region).first();
       return json({ rows, total: tot.c, region, week: wk, me: u ? await scoreOf(db, u, region, sea) : null });
     }
