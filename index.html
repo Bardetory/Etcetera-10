@@ -2697,16 +2697,22 @@ class MLGlobe {
   w2ll(wx, wy) { return [wx / this.TW * 360 - 180, 90 - wy / this.TH * 180]; }
   ll2w(lon, lat) { return [(lon + 180) / 360 * this.TW, (90 - lat) / 180 * this.TH]; }
   show(on) { this.host.style.display = on ? 'block' : 'none'; if (on) { this.resize(); this.map.resize(); } }
+  flatMin() { try { return Math.max(.3, this.fitZ(90) - .03); } catch (e) { return .3; } }
   resize() {
     const h = this.h; if (this.w < 20 || h < 20) return; if (this.menu) { this.map.resize(); this.moved(); return; }
-    const pt = 120, pb = 104, ex = this.explore; this.pt = !ex && h > pt + pb + 200 ? pt : 0; this.pb = !ex && h > pt + pb + 200 ? pb : 0; const pr = ex ? Math.min(this.gm.padR || 0, this.w * .6) : 0;
+    const pt = 120, pb = 104, ex = this.explore; this.pt = !ex && h > pt + pb + 200 ? pt : 0; this.pb = !ex && h > pt + pb + 200 ? pb : 0; let pr = ex ? Math.min(this.gm.padR || 0, this.w * .6) : 0;
+    /* carte plate d'Explorer : la carte occupe la zone libre à gauche du panneau (un seul monde, entier, sans bande noire) */
+    if (ex && this.flat) { const fw = (this.gm.padR || 0) > 100 ? Math.max(300, innerWidth - this.gm.padR) : innerWidth; this.host.style.width = Math.round(fw) + 'px'; pr = 0; } else if (this.host.style.width) this.host.style.width = '';
     this.map.resize(); const pk = this.pt + ':' + this.pb + ':' + pr; if (pk !== this._pk) { this._pk = pk; this.map.setPadding({ top: this.pt, bottom: this.pb, left: 0, right: pr }); }
-    this.cx = pr ? (this.w - pr) / 2 : 0; this.cy = this.pt + (h - this.pt - this.pb) / 2; if (this.regs) this.setRegions(this.regs, true); this.moved();
+    this.cx = pr ? (this.w - pr) / 2 : 0; this.cy = this.pt + (h - this.pt - this.pb) / 2; if (this.regs) this.setRegions(this.regs, true);
+    if (!this.flat) this._ffl = false;
+    if (this.flat) { try { this.map.setMinZoom(this.flatMin()); if (ex && ((this._fpk !== undefined && this._fpk !== pk) || this._ffl !== true)) this.flyHome(this._ffl === true); this._fpk = pk; this._ffl = true; } catch (e) { } }
+    this.moved();
   }
   applyMode() { /* globe réaliste ↔ carte plate (Mercator) : même moteur, même couches ; le thème « Réaliste » garde les tuiles satellite à plat */
     if (!this.ready || !this.map.getLayer('landfill')) return; const m = this.map, f = this.flat, th = THEMES.find(t => t.id === Prof.load().theme) || THEMES[0], real = !f || !!th.real, key = f + ':' + th.id;
     if (this._mk === key) return; this._mk = key;
-    try { m.setProjection({ type: f ? 'mercator' : 'globe' }); m.setRenderWorldCopies(false); m.setMinZoom(f ? .3 : .6); } catch (e) { }
+    try { m.setProjection({ type: f ? 'mercator' : 'globe' }); m.setRenderWorldCopies(false); m.setMinZoom(f ? this.flatMin() : .6); } catch (e) { }
     this.host.classList.toggle('flat', f); this.host.style.backgroundColor = f && !real ? th.v.sea : '#030508';
     const vis = (id, on) => { if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
     m.setPaintProperty('bg', 'background-color', f && !real ? th.v.sea : '#0a1f3a');
@@ -2964,6 +2970,7 @@ class MLGlobe {
   fitZ(rho) {
     if (this.flat) { /* carte plate : rho = demi-étendue en degrés */
       const hu = Math.max(this.h - this.pt - this.pb, this.h * .5), wu = Math.max(this.w - (this.w - (this.cx ? this.cx * 2 : this.w)), this.w * .4), la = Math.min(75, Math.abs(this._fla || 0)), r = Math.max(rho, 4);
+      if (rho >= 85) return Math.max(.3, Math.min(6, Math.log2(wu * .97 / 512))); /* monde entier : on cale la largeur (un seul monde, jamais coupé sur les côtés) */
       const zx = Math.log2(wu * .96 * 180 / (r * 512)), zy = Math.log2(hu * .96 * 180 * Math.cos(la / this.DEG) / (r * 512)); return Math.max(.3, Math.min(6, Math.min(zx, zy)));
     }
     const hu = Math.max(this.h - this.pt - this.pb, this.h * .5), R = Math.min(this.w / 2, hu / 2) * .94, s = Math.max(.06, Math.sin(Math.min(rho, 90) / this.DEG));
@@ -3010,7 +3017,7 @@ class MLGlobe {
   stopFly() { try { this.map.stop(); } catch (e) { } }
   flyTo(lon, lat, z, animate = true, dur) {
     const doIt = () => {
-      z = Math.max(.6, Math.min(6, z)); lat = Math.max(-82, Math.min(82, lat));
+      z = Math.max(this.flat ? .3 : .6, Math.min(6, z)); lat = Math.max(-82, Math.min(82, lat));
       if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { this.map.jumpTo({ center: [lon, lat], zoom: z }); return; }
       const c = this.map.getCenter(); let dl = lon - c.lng; dl = ((dl + 540) % 360) - 180;
       const dist = Math.hypot(dl, lat - c.lat), du = dur || Math.min(1900, 650 + dist * 9 + Math.abs(z - this.map.getZoom()) * 90), ez = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -3857,7 +3864,7 @@ function exAcquire() { /* la planète du menu devient la carte d'exploration : m
 function exRelease() { /* retour au menu : on rend la planète à la rotation douce, depuis sa position exacte */
   const gm = R.map; if (!gm || gm !== Hub.gm || !gm.gv) return false; const gv = gm.gv, m = gv.map;
   try { gm.clearAll(); } catch (e) { } gm.smallSet = null; gm.svg.classList.remove('map'); gm.explore = false; gm.menu = true; gm.pad = { t: 0, r: 0, b: 0, l: 0 }; gm.padR = 0;
-  m.dragPan.disable(); m.scrollZoom.disable(); m.doubleClickZoom.disable(); m.touchZoomRotate.disable(); gv.host.style.pointerEvents = 'none';
+  m.dragPan.disable(); m.scrollZoom.disable(); m.doubleClickZoom.disable(); m.touchZoomRotate.disable(); gv.host.style.pointerEvents = 'none'; gv.host.style.width = '';
   try { for (const l of ['pts', 'dyn-fill', 'dyn-line']) m.setLayoutProperty(l, 'visibility', 'none'); } catch (e) { }
   const c = m.getCenter(), z = m.getZoom(); Hub.lon = c.lng; Hub.latc = c.lat; Hub.cu = { d: Math.pow(2, z) * 512 / (Math.PI * (Hub.kz || 1)), X: gv.cx || gv.w / 2, Y: gv.cy || gv.h / 2 }; Hub.pk = null;
   gm.svg.style.display = 'none'; Hub.tg = null; Hub.fc = null; Hub.rkId = null; Hub.rkA = null; Hub.start(); return true;
@@ -3866,7 +3873,7 @@ function exBindMap() {
   let gm = exAcquire();
   if (!gm) { if (R.map && R.map.svg && R.map.svg.id === 'rev-svg') gm = R.map; else { gm = new GeoMap($('#rev-svg'), { pad: { t: 8, r: 8, b: 8, l: 8 } }); gm.explore = true; gm.merc = !MLGlobe.ok(); } gm.padR = exPad(); }
   R.map = gm; gm.fixedL0 = 10; $('#rev-svg').style.display = gm.svg.id === 'rev-svg' ? '' : 'none';
-  gm.cb.relayout = () => { R.cands = null; revDrawContext(); if (R.sel) revFocus(R.sel, false); else { const a = !!R.softFit; R.softFit = false; revFitRegions(a); } };
+  gm.cb.relayout = () => { R.cands = null; revDrawContext(); if (R.sel) revFocus(R.sel, false); else { const a = !!R.softFit; R.softFit = false; const kc = R.keepCam; R.keepCam = false; if (kc && gm.gvOn && !gm.flat && !R.regions.size) return; revFitRegions(a); } };
   gm.cb.tap = revPick;
   $$('[data-z]', $('#rev-wrap')).forEach(b => b.onclick = () => { const z = b.dataset.z, g = R.map, cx = g.VW / 2, cy = g.VH / 2; if (z === 'home') g.home(); else g.zoomAt(cx, cy, z === 'in' ? 1.6 : 1 / 1.6); });
   R.sel = null; R.cands = null; $('#rev-info').hidden = true; R.softFit = !!gm.regions;
@@ -3875,7 +3882,7 @@ function exBindMap() {
 function exPanel(on) { let p = $('#ex-panel'); if (!p) { $('#home').insertAdjacentHTML('beforeend', '<div id="ex-panel" aria-hidden="true"></div>'); p = $('#ex-panel'); p.insertAdjacentHTML('beforeend', lbCorners()); } p.classList.toggle('fold', !on); }
 function enterExplore() {
   if ($('#home').classList.contains('expon')) return; const w = innerWidth, hh = innerHeight, pw = w <= 640 ? 0 : Math.min(400, w * .38) + 28;
-  $('#nm').classList.add('out'); Hub.tg = (W, H) => { const aw = W - pw; return { d: Math.min(H * .9, aw * .92), X: aw / 2, Y: H / 2 }; };
+  R.keepCam = true; $('#nm').classList.add('out'); Hub.tg = (W, H) => { const aw = W - pw; return { d: Math.min(H * .9, aw * .92), X: aw / 2, Y: H / 2 }; };
   setTimeout(() => {
     Hub.tg = null; const h = $('#home'); h.classList.remove('nmon'); h.classList.add('expon'); $('#nm').classList.remove('out'); exPanel(!$('#pane-rev').classList.contains('exfold')); switchTab('rev'); exApply(); renderStrip();
   }, 800);
@@ -3922,12 +3929,12 @@ setNM(true);
 /* ============================================================
    Partie
    ============================================================ */
-const NEWS = { v: '2026-12-08d', date: '2 décembre 2026', t: 'Early access', items: [
+const NEWS = { v: '2026-12-08e', date: '2 décembre 2026', t: 'Early access', items: [
   ['Corrections', ['Les propositions d’autocomplétion cliquées sont maintenant toujours prises en compte, même si ce n’est pas la première', 'Points des petits pays plus gros et plus faciles à toucher', 'Abkhazie supprimée : elle fait partie de la Géorgie', 'Validation d’un pays ou d’une capitale de nouveau fiable', 'Points de la carte revenus à leur ancien aspect ; seul le petit pays interrogé a une zone de clic agrandie, comme pour les pays-îles'], ],
   ['Défi du jour', ['Nouveau bouton en haut du menu : un thème de géographie différent chaque jour (le Sahel, les Balkans, les fleuves de Sibérie…), le même pour tout le monde', 'Une seule tentative par jour ; après le défi, classement du jour (précision, puis rapidité) et classement général (moyenne de tous tes défis)', 'Sans compte, le classement reste flouté', 'Plus de 100 défis en rotation, soit plus de trois mois sans répétition', 'Le défi se joue sur une seule page : la carte à gauche (4/5), le classement à droite (1/5)', 'Avant de commencer, la carte est floutée sur la région ; un décompte de 3 secondes surligne ce qui sera interrogé', 'Toute la région reste cliquable (autres pays, fleuves, reliefs…), même ce qui n’est pas interrogé', 'En fin de défi : barre d’XP et bouton vers le classement', 'Une fois le défi fait, le bouton du menu devient « Classement du défi du jour »']],
   ['Icônes', ['Les émojis sont remplacés par des icônes dessinées aux couleurs du site']],
   ['Jeu', ['Nouveau mode : le pays est coloré sur la carte, tu écris son nom', 'Complétion grisée du nom pendant la saisie (orthographe souple), comme Safari ou Google']],
-  ['Révision', ['Capitales et métropoles : points plus discrets, de couleurs différentes ; les capitales s’affichent aussi avec la catégorie Pays', 'Surbrillance d’un pays légèrement teintée de bleu pour mieux le distinguer', 'Déplacements du globe plus fluides (calculs allégés pendant l’animation)', 'Surbrillance d’un élément nettement plus discrète (liseré clair, remplissage à peine visible)', 'Catégorie Capitales : les points apparaissent sur le globe et sont cliquables', 'Bouton du panneau latéral redessiné, avec une petite animation', 'La carte reste en Mercator', 'Bouton ⤢ : gros plan plein écran sur la sélection (régions et catégories)']],
+  ['Révision', ['Carte plate dans Explorer : le monde entier reste visible et se recentre quand on ouvre ou replie le panneau, plus de bandeau noir', 'Entrée dans Explorer : la planète reste telle quelle (elle ne revient plus sur la France), comme au retour vers le menu', 'Capitales et métropoles : points plus discrets, de couleurs différentes ; les capitales s’affichent aussi avec la catégorie Pays', 'Surbrillance d’un pays légèrement teintée de bleu pour mieux le distinguer', 'Déplacements du globe plus fluides (calculs allégés pendant l’animation)', 'Surbrillance d’un élément nettement plus discrète (liseré clair, remplissage à peine visible)', 'Catégorie Capitales : les points apparaissent sur le globe et sont cliquables', 'Bouton du panneau latéral redessiné, avec une petite animation', 'La carte reste en Mercator', 'Bouton ⤢ : gros plan plein écran sur la sélection (régions et catégories)']],
   ['Classement', ['Classement par saison (remise à zéro chaque lundi) avec la maîtrise de chaque zone', 'Saison : score sur 1 000 = couverture (éléments justes sur 60) × précision × assiduité (jours joués sur 7), avec le temps restant avant la fin de la saison', 'Le n°1 de chaque zone devient le Maître de la région pour la semaine', 'Classement sur les critères d’avant (éléments acquis, précision, régularité), remis à zéro chaque lundi ; les joueurs à 0 point n’y apparaissent pas ;  ta maîtrise cumulée reste affichée pour suivre ta progression', 'Le premier d’une région est affiché avec une couronne, au centre de la région sur le globe quand elle est sélectionnée', 'Chargement : petit écran animé (globe filaire et Lune en orbite) à l’arrivée sur le site, et quand on change de carte', 'Cartes : seuls le Globe et la Carte plate (Mercator, avec l’Antarctique et la mer colorée) restent ; la carte plate utilise le même moteur que le globe', 'Nouveau thème de carte « Réaliste » (niveau 8) : l’imagerie satellite sur la carte plate', 'Bouton de changement de carte (mini-monde / mini-globe) en partie et en exploration, avec option pour le bloquer dans la personnalisation', 'Réviser : filtres discrets (le choix actif s’éclaircit au lieu de s’illuminer), boutons de régions et catégories de nouveau cliquables, le globe se cadre sur la région choisie', 'Réviser : le panneau latéral reprend le style du menu et du classement', 'Réviser : c’est la planète du menu principal qui devient la carte (elle se place au centre sans fondu ni chargement, les détails se chargent en zoomant)', 'Retour de partie : la planète retrouve sa place en bas à droite du menu, et la Lune ne tremble plus', 'Globe : la région s’illumine seulement une fois la planète tournée vers elle (plus de décalage)']],
   ['Compte', ['Progression synchronisée entre tes appareils (niveau, badges, série de jours, classement)', 'Photo de profil (visible aussi au classement)', 'Changer de pseudo', 'Changer de mot de passe', 'Sans photo, ton profil reçoit un drapeau tiré au hasard, qu’il garde ; clique sur ta photo pour importer une image ou choisir le drapeau de ton choix (recherche par pays), pseudo et mot de passe regroupés dans deux cartes']],
   ['Interface', ['Chargement d’entrée plus long : la planète est entièrement chargée avant d’apparaître', 'Écran de chargement à la fin d’une partie', 'Boutons + et − retirés (molette et pincement restent) ', 'Cartes plates : un seul monde affiché, plus de copies à gauche et à droite', 'Cloche des nouveautés', 'Les décors de la page d’accueil vont jusqu’au bord de l’écran', 'Textes inutiles retirés']],
