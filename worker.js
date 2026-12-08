@@ -71,12 +71,15 @@ const pub = u => ({ username: u.display, xp: u.xp, level: u.level, show: !!u.sho
 const AV_RE = /^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+|flag:[a-z]{2})$/;
 const ipOf = req => req.headers.get('cf-connecting-ip') || 'x';
 
-async function scoreOf(db, u, region) {
-  const mine = await db.prepare('SELECT score, m, p, g, a, t FROM scores WHERE user_id = ? AND region = ?').bind(u.id, region).first();
-  const score = mine ? mine.score : 0;
+async function scoreOf(db, u, region, sea) {
+  const wk = weekKey();
+  const mine = await db.prepare('SELECT score, ws, wk, a FROM scores WHERE user_id = ? AND region = ?').bind(u.id, region).first();
+  const score = mine ? (sea ? (mine.wk === wk ? mine.ws : 0) : mine.score) : 0;
   if (!u.show_rank) return { name: u.display, score, rank: null, hidden: true };
   if (!score) return { name: u.display, score: 0, rank: null, hidden: false };
-  const r = await db.prepare('SELECT COUNT(*) AS c FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND (s.score > ? OR (s.score = ? AND s.a > ?))').bind(region, score, score, mine.a).first();
+  const r = sea
+    ? await db.prepare('SELECT COUNT(*) AS c FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.wk = ? AND s.ws > ?').bind(region, wk, score).first()
+    : await db.prepare('SELECT COUNT(*) AS c FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND (s.score > ? OR (s.score = ? AND s.a > ?))').bind(region, score, score, mine.a).first();
   return { name: u.display, score, rank: r.c + 1, hidden: false };
 }
 
@@ -133,11 +136,20 @@ async function onRequest({ request, env, params }) {
     }
     if (route === 'leaderboard' && method === 'GET') {
       let region = url.searchParams.get('scope') || 'w'; if (!RIDS.includes(region)) region = 'w';
+      const sea = url.searchParams.get('kind') !== 'm', wk = weekKey();
       const u = await auth(db, request);
-      const rs = await db.prepare('SELECT x.display AS display, x.avatar AS av, x.level AS level, s.score AS score, s.p AS p, s.g AS g, s.a AS a, s.t AS t FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.score > 0 ORDER BY s.score DESC, s.a DESC, x.id ASC LIMIT ?').bind(region, TOP).all();
-      const rows = (rs.results || []).map((r, i) => ({ rank: i + 1, name: r.display, av: r.av || '', level: r.level, score: r.score, p: r.p, g: r.g, a: r.a, t: r.t }));
-      const tot = await db.prepare('SELECT COUNT(*) AS c FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.score > 0').bind(region).first();
-      return json({ rows, total: tot.c, region, me: u ? await scoreOf(db, u, region) : null });
+      const rs = sea
+        ? await db.prepare('SELECT x.display AS display, x.avatar AS av, x.level AS level, s.ws AS score, s.wp AS p, s.wn AS wn, s.wd AS wd FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.wk = ? AND s.ws > 0 ORDER BY s.ws DESC, s.wn DESC, x.id ASC LIMIT ?').bind(region, wk, TOP).all()
+        : await db.prepare('SELECT x.display AS display, x.avatar AS av, x.level AS level, s.score AS score, s.p AS p, s.g AS g, s.a AS a, s.t AS t FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.score > 0 ORDER BY s.score DESC, s.a DESC, x.id ASC LIMIT ?').bind(region, TOP).all();
+      const rows = (rs.results || []).map((r, i) => ({ rank: i + 1, name: r.display, av: r.av || '', level: r.level, score: r.score, p: r.p, g: r.g, a: r.a, t: r.t, wn: r.wn, wd: r.wd }));
+      const tot = sea
+        ? await db.prepare('SELECT COUNT(*) AS c FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.wk = ? AND s.ws > 0').bind(region, wk).first()
+        : await db.prepare('SELECT COUNT(*) AS c FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.score > 0').bind(region).first();
+      return json({ rows, total: tot.c, region, week: wk, me: u ? await scoreOf(db, u, region, sea) : null });
+    }
+    if (route === 'masters' && method === 'GET') { // titre de Maître de chaque zone pour la semaine
+      const rs = await db.prepare('SELECT region, display, ws FROM (SELECT s.region AS region, x.display AS display, s.ws AS ws, ROW_NUMBER() OVER (PARTITION BY s.region ORDER BY s.ws DESC, s.wn DESC, x.id ASC) AS n FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.wk = ? AND s.ws > 0) WHERE n = 1').bind(weekKey()).all();
+      return json({ week: weekKey(), masters: rs.results || [] });
     }
     // routes qui demandent d'être connecté
     const u = await auth(db, request);
@@ -158,8 +170,10 @@ async function onRequest({ request, env, params }) {
           const r = body.rk[id]; if (!r || typeof r !== 'object') continue;
           const t = Math.max(0, Math.min(2000, Math.floor(+r.t || 0))), a = Math.max(0, Math.min(t, Math.floor(+r.a || 0)));
           const m = clamp01(r.m), p = clamp01(r.p), g = clamp01(r.g);
-          st.push(db.prepare('INSERT INTO scores (user_id, region, score, m, p, g, a, t, upd) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(user_id, region) DO UPDATE SET score = excluded.score, m = excluded.m, p = excluded.p, g = excluded.g, a = excluded.a, t = excluded.t, upd = excluded.upd')
-            .bind(u.id, id, mastery(m, p, g), m, p, g, a, t, now()));
+          const wc = clamp01(r.wc), wp = clamp01(r.wp), wa = clamp01(r.wa), wn = Math.max(0, Math.min(2000, Math.floor(+r.wn || 0))), wd = Math.max(0, Math.min(7, Math.floor(+r.wd || 0)));
+          const okWk = r.wk === wk; /* seule la semaine en cours compte, calculée par le serveur */
+          st.push(db.prepare('INSERT INTO scores (user_id, region, score, m, p, g, a, t, upd, wk, ws, wp, wn, wd) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(user_id, region) DO UPDATE SET wk = excluded.wk, ws = excluded.ws, wp = excluded.wp, wn = excluded.wn, wd = excluded.wd, score = excluded.score, m = excluded.m, p = excluded.p, g = excluded.g, a = excluded.a, t = excluded.t, upd = excluded.upd')
+            .bind(u.id, id, mastery(m, p, g), m, p, g, a, t, now(), wk, okWk ? Math.round(1000 * wc * (.5 + .5 * wp) * (.6 + .4 * wa)) : 0, okWk ? wp : 0, okWk ? wn : 0, okWk ? wd : 0));
         }
         if (st.length) await db.batch(st);
       }
