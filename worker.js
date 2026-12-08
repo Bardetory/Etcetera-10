@@ -139,9 +139,9 @@ async function onRequest({ request, env, params }) {
       const sea = url.searchParams.get('kind') !== 'm', wk = weekKey();
       const u = await auth(db, request);
       const rs = sea
-        ? await db.prepare('SELECT x.display AS display, x.avatar AS av, x.level AS level, s.ws AS score, s.wp AS p, s.wn AS wn, s.wd AS wd FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.wk = ? AND s.ws > 0 ORDER BY s.ws DESC, s.wn DESC, x.id ASC LIMIT ?').bind(region, wk, TOP).all()
+        ? await db.prepare('SELECT x.display AS display, x.avatar AS av, x.level AS level, s.ws AS score, s.score AS mast, s.wp AS p, s.wn AS wn, s.wd AS wd FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.wk = ? AND s.ws > 0 ORDER BY s.ws DESC, s.wn DESC, x.id ASC LIMIT ?').bind(region, wk, TOP).all()
         : await db.prepare('SELECT x.display AS display, x.avatar AS av, x.level AS level, s.score AS score, s.p AS p, s.g AS g, s.a AS a, s.t AS t FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.score > 0 ORDER BY s.score DESC, s.a DESC, x.id ASC LIMIT ?').bind(region, TOP).all();
-      const rows = (rs.results || []).map((r, i) => ({ rank: i + 1, name: r.display, av: r.av || '', level: r.level, score: r.score, p: r.p, g: r.g, a: r.a, t: r.t, wn: r.wn, wd: r.wd }));
+      const rows = (rs.results || []).map((r, i) => ({ rank: i + 1, name: r.display, av: r.av || '', level: r.level, score: r.score, p: r.p, g: r.g, a: r.a, t: r.t, wn: r.wn, wd: r.wd, mast: r.mast }));
       const tot = sea
         ? await db.prepare('SELECT COUNT(*) AS c FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.wk = ? AND s.ws > 0').bind(region, wk).first()
         : await db.prepare('SELECT COUNT(*) AS c FROM scores s JOIN users x ON x.id = s.user_id WHERE x.show_rank = 1 AND s.region = ? AND s.score > 0').bind(region).first();
