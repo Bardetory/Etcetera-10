@@ -1015,6 +1015,65 @@ h1,h2,h3{letter-spacing:.02em;font-weight:700}
 #home.exout #tv{opacity:0;transition:opacity .4s}
 @media (max-width:640px){.tv-ui .tv-done{grid-template-columns:1fr;grid-template-rows:auto 1fr}.tv-frame{width:94vw}}
 /* TV-END */
+/* DEFI-DA — même direction artistique que le classement et Explorer : verre sombre, filets métalliques, mono petites capitales, accents ambre */
+.mlmoon{transition:opacity .7s ease}
+.tv-top{display:flex;align-items:center;justify-content:center;gap:18px;font:600 clamp(15px,2.1vw,26px) "Barlow Condensed",sans-serif;letter-spacing:.3em;white-space:nowrap;max-width:94vw;text-transform:uppercase;color:#dfe6ee;text-shadow:0 0 18px #000;opacity:0;transform:translateY(-8px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1),letter-spacing .8s cubic-bezier(.2,.7,.2,1);padding:0 4px}
+.tv-top span{color:#ffb347;overflow:hidden;text-overflow:ellipsis}
+.tv-top .tl{flex:0 1 clamp(30px,9vw,130px);height:1px;background:linear-gradient(90deg,transparent,#aeb8c3);transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.7,.2,1) .15s}
+.tv-top .tl.l{transform-origin:right}.tv-top .tl.r{transform-origin:left;background:linear-gradient(90deg,#aeb8c3,transparent)}
+#tv.on .tv-top{opacity:1;transform:none;transition-delay:.95s,.95s,.95s}
+#tv.on .tv-top .tl{transform:scaleX(1);transition-delay:1.1s}
+#tv.off .tv-top,#tv.launch .tv-top{opacity:0;transform:translateY(-8px);letter-spacing:.5em;transition:opacity .3s ease,transform .35s ease,letter-spacing .35s ease;transition-delay:0s}
+#tv.off .tv-top .tl,#tv.launch .tv-top .tl{transform:scaleX(0);transition:transform .3s ease;transition-delay:0s}
+#tv.launch .tv-frame{animation:crtoff .4s ease-in both}
+#tv-go{display:flex;align-items:center;gap:12px;position:relative;background:rgba(2,5,10,.55)!important;color:#ffb347!important;border:0!important;padding:16px 34px;font:600 15px "IBM Plex Mono",monospace;letter-spacing:.34em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px);transition:background .25s,letter-spacing .25s}
+#tv-go:hover{background:rgba(255,179,71,.12)!important;letter-spacing:.42em}
+#tv-go svg{color:#ffb347}
+.tv-frame{border-color:#8d98a5}
+.tv-ui .tv-sc{background:rgba(2,5,10,.55);backdrop-filter:blur(10px);border:0;border-top:1px solid #8d98a5;border-bottom:1px solid #8d98a5}
+.tv-ui .tv-sc small{font:400 10.5px "IBM Plex Mono",monospace;letter-spacing:.25em;text-transform:uppercase;color:#7f8a96;text-align:center;padding:0 10px}
+#tv-board{background:rgba(2,5,10,.55);backdrop-filter:blur(10px);border:0;border-top:1px solid #8d98a5;border-bottom:1px solid #8d98a5;padding:6px 10px;font-family:"IBM Plex Mono",monospace;scrollbar-width:thin;scrollbar-color:#3b4652 transparent}
+/* classement du défi (télé et colonne de la partie) : mêmes lignes que le classement */
+.df-side .board,#tv-board .board{display:flex;flex-direction:column;gap:0}
+.df-side .brow,#tv-board .brow{display:flex;align-items:center;gap:12px;padding:9px 6px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.07)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;clip-path:none!important}
+.df-side .brow.mine,#tv-board .brow.mine{background:linear-gradient(90deg,rgba(255,179,71,.12),transparent)!important;border-left:2px solid #ffb347!important}
+.df-side .brow .rn,#tv-board .brow .rn{width:30px;font:500 14px "IBM Plex Mono",monospace;color:#7f8a96;text-align:center}
+.df-side .brow:nth-child(1) .rn,#tv-board .brow:nth-child(1) .rn{color:#ffb347}
+.df-side .brow .bn,#tv-board .brow .bn{font:500 13px "IBM Plex Mono",monospace;color:#dfe6ee}
+.df-side .brow .bx,#tv-board .brow .bx{font:600 17px "Barlow Condensed",sans-serif;color:#dfe6ee;letter-spacing:.06em;min-width:56px}
+.df-side .brow:nth-child(1) .bx,.df-side .brow.mine .bx,#tv-board .brow:nth-child(1) .bx,#tv-board .brow.mine .bx{color:#ffb347}
+.df-side .brow .bx small,#tv-board .brow .bx small{font:400 10.5px "IBM Plex Mono",monospace;color:#6f7b88;letter-spacing:.04em}
+.df-side .small,#tv-board .small{color:#7f8a96;font:400 12px "IBM Plex Mono",monospace}
+.df-side .bsep,#tv-board .bsep{color:#5b6570;text-align:center;letter-spacing:.4em}
+.df-side .unlockbtn,#tv-board .unlockbtn{background:transparent!important;border:1px solid #ffb347!important;color:#ffb347!important;border-radius:0!important;clip-path:none!important;font:600 12px "IBM Plex Mono",monospace!important;letter-spacing:.06em;box-shadow:none!important}
+/* écran de partie du défi */
+#game.dfmode .df-side{background:rgba(2,5,10,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-left:1px solid #5b6570;font-family:"IBM Plex Mono",monospace}
+.df-side .rkhead h3,.df-side .h3{font:400 11px "IBM Plex Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:#7f8a96}
+.df-side .chips{border-bottom:1px solid rgba(255,255,255,.08);gap:4px}
+.df-side .chip{padding:3px 8px!important;font:500 10.5px "IBM Plex Mono",monospace!important;letter-spacing:.08em;text-transform:uppercase;background:transparent!important;border:0!important;border-bottom:1px solid transparent!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important;color:#7f8a96!important}
+.df-side .chip[aria-pressed="true"]{color:#ffb347!important;border-bottom-color:#ffb347!important}
+.df-back{background:transparent!important;border:1px solid #8d98a5!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important;color:#dfe6ee!important;font:500 12px "IBM Plex Mono",monospace!important;letter-spacing:.3em;text-transform:uppercase;padding:9px 18px}
+.df-back:hover{border-color:#ffb347!important;color:#ffb347!important}
+.df-kick{background:rgba(2,5,10,.6)!important;border:0!important;border-bottom:1px solid #ffb347!important;border-radius:0!important;color:#ffb347!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.3em!important;padding:8px 14px!important}
+.df-title{font-family:"Barlow Condensed",sans-serif!important;font-weight:600;letter-spacing:.2em!important;color:#dfe6ee!important;text-shadow:0 0 30px rgba(0,0,0,.8)!important}
+.df-mid .btn{background:rgba(2,5,10,.6)!important;border:1px solid #ffb347!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important;color:#ffb347!important;font:600 15px "IBM Plex Mono",monospace!important;letter-spacing:.3em;text-transform:uppercase}
+.df-mini{background:rgba(2,5,10,.6)!important;border:0!important;border-top:1px solid #8d98a5!important;border-bottom:1px solid #8d98a5!important;border-radius:0!important;box-shadow:none!important;font-family:"IBM Plex Mono",monospace;color:#dfe6ee}
+.df-mini b{font:600 22px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffb347}
+.df-cd{font-family:"Barlow Condensed",sans-serif!important;font-weight:600;color:#ffb347!important;text-shadow:0 0 40px rgba(255,179,71,.55)!important}
+#game.dfmode #g-map{display:none!important}
+
+#home.dfgo .mlmap,#home.dfgo .mlshade,#home.dfgo .mlmoon{opacity:0!important;transition:opacity .9s ease}
+#home.dfgo .mlhost::before{opacity:0}
+#home.dfgo.exout .mlmap,#home.dfgo.exout .mlshade{opacity:1!important}
+#home .mlmap,#home .mlshade{transition:opacity .9s ease}
+.tv-top{flex-wrap:nowrap}
+.tv-top span{overflow:visible!important;text-overflow:clip!important;white-space:normal;text-align:center;text-wrap:balance;min-width:0}
+.tv-top{white-space:normal!important}
+.tv-top .tl{min-width:0}
+#tv-rst{pointer-events:auto;position:absolute;right:18px;bottom:14px;background:transparent;border:1px dashed #5b6570;color:#7f8a96;font:400 10.5px "IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;padding:7px 12px;cursor:pointer}
+#tv-rst:hover{color:#ffb347;border-color:#ffb347}
+/* DEFI-DA-END */
+
 /* LB2-START — classement dans la DA du menu principal */
 #home.rkon #lb{display:block;overflow:visible;animation:none;opacity:1}
 #lb::before,#lb::after{content:"";position:absolute;left:14px;right:14px;height:1px;background:linear-gradient(90deg,#5b6570,#aeb8c3 50%,#5b6570);opacity:.55;z-index:2;pointer-events:none}
@@ -1632,7 +1691,7 @@ class GeoMap {
   relayout() {
     if (!this.regions) return;
     const flatW = !this.menu && currentProj() === 'merc';
-    const wantGV = this.menu ? MLGlobe.ok() : this.explore ? MLGlobe.ok() : (this.svg.id === 'g-svg' && !(G.st && G.st.defi) && (MLGlobe.ok() || (!flatW && GlobeView.ok())));
+    const wantGV = this.menu ? MLGlobe.ok() : this.explore ? MLGlobe.ok() : (this.svg.id === 'g-svg' && !window.DEFI_ON && !(G.st && G.st.defi) && (MLGlobe.ok() || (!flatW && GlobeView.ok())));
     this.flat = !!(wantGV && flatW && MLGlobe.ok());
     this.gvOn = wantGV; this.svg.style.display = wantGV ? 'none' : '';
     if (wantGV) { if (!this.gv) { try { this.gv = MLGlobe.ok() ? new MLGlobe(this) : new GlobeView(this); } catch (e) { document.querySelectorAll('.mlhost').forEach(n => n.remove()); MLGlobe._ok = false; this.gv = new GlobeView(this); } } this.gv.show(true); if (this.gv.applyMode) this.gv.applyMode(); } else if (this.gv) this.gv.show(false);
@@ -2724,7 +2783,7 @@ void main(){
   moonLoop() {
     if (this._ml) return; this._ml = true; const t0 = performance.now(), R = Math.PI / 180, INC = 23 * R, ORB = this.orb || 4.2; let box = null; this._t0 = t0;
     const tick = () => {
-      requestAnimationFrame(tick); const c = this.moon; if (!c || !this.ready || !this.host.isConnected || !this.host.offsetParent || this.flat) return;
+      requestAnimationFrame(tick); const c = this.moon; if (!c || !this.ready || !this.host.isConnected || !this.host.offsetParent || this.flat) return; c.style.opacity = window.MOONHIDE ? '0' : '1'; if (window.MOONHIDE && c.style.opacity === '0' && (this._mh = (this._mh || 0) + 1) > 60) { if (this._gl) { this._gl.clearColor(0, 0, 0, 0); this._gl.clear(this._gl.COLOR_BUFFER_BIT); } return; } if (!window.MOONHIDE) this._mh = 0;
       const gl = this._gl === undefined ? (this._gl = this.moonGLInit(c) || null) : this._gl, w = this.w, h = this.h, dpr = Math.min(devicePixelRatio || 1, 2), x = gl ? null : c.getContext('2d');
       if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); box = null; }
       if (gl) { gl.viewport(0, 0, c.width, c.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); } else { x.setTransform(dpr, 0, 0, dpr, 0, 0); if (box) x.clearRect(box[0], box[1], box[2], box[3]); box = null; }
@@ -3609,7 +3668,7 @@ function launchDaily() {
    Navigation
    ============================================================ */
 const screens = { home: $('#home'), game: $('#game'), result: $('#result'), globe: $('#globe') };
-function show(name) { for (const [k, el] of Object.entries(screens)) el.hidden = k !== name; if (name !== 'game') $('#game').classList.remove('dfmode', 'dfpre', 'dfplay', 'dfcd', 'dfdone'); window.scrollTo(0, 0); if (name === 'home') { setNM(true); } else Hub.stop(); }
+function show(name) { for (const [k, el] of Object.entries(screens)) el.hidden = k !== name; if (name !== 'game') window.DEFI_ON = false; if (name !== 'game') $('#game').classList.remove('dfmode', 'dfpre', 'dfplay', 'dfcd', 'dfdone'); window.scrollTo(0, 0); if (name === 'home') { setNM(true); } else Hub.stop(); }
 
 
 /* ============================================================
@@ -3915,7 +3974,7 @@ function switchTab(t) {
    Menu principal minimaliste
    ============================================================ */
 function setNM(on) {
-  const h = $('#home'); h.classList.toggle('nmon', on); h.classList.remove('expon', 'rkon', 'tvon'); Hub.mf = 0; window.scrollTo(0, 0);
+  const h = $('#home'); h.classList.toggle('nmon', on); h.classList.remove('expon', 'rkon', 'tvon', 'dfgo'); Hub.mf = 0; window.MOONHIDE = false; window.scrollTo(0, 0);
   if (on) { try { const st = Prof.streak(); $('#nm-pt').textContent = st.n + ' j'; } catch (e) { } try { Defi.paint(); } catch (e) { } Hub.start(); }
   else Hub.stop();
   renderStrip();
@@ -3978,7 +4037,7 @@ function enterExplore() {
   };
 }
 function leaveExplore() {
-  const h = $('#home'); if (h.classList.contains('tvon')) { TV.close(); Hub.mf = 0; Hub.tg = null; h.classList.add('exout'); setTimeout(() => { setNM(true); h.classList.remove('exout'); }, 900); return; }
+  const h = $('#home'); if (h.classList.contains('tvon')) { TV.close(); setTimeout(() => { Hub.mf = 0; Hub.tg = null; window.MOONHIDE = false; h.classList.add('exout'); setTimeout(() => { setNM(true); h.classList.remove('exout'); }, 900); }, 650); return; }
   if (h.classList.contains('rkon')) { Hub.tg = null; Hub.rkId = null; Hub.fc = null; h.classList.add('exout'); setTimeout(() => { setNM(true); h.classList.remove('exout'); renderWiz(false); }, 850); return; }
   if (!h.classList.contains('expon')) return setNM(true);
   h.classList.add('exout'); const okr = exRelease(); if (!okr && R.map && R.map.gvOn) R.map.gv.flyHome(true); setTimeout(() => { setNM(true); h.classList.remove('exout'); }, okr ? 500 : 850);
@@ -4007,27 +4066,28 @@ const TV = { day: null, img: null, tm: 0, draw() { // la planète, projetée en 
     if (this.img) return go(this.img); const im = new Image(); im.onload = () => { this.img = im; go(im); }; im.src = 'data:image/jpeg;base64,' + $('#earth-day').textContent.trim();
   },
   ui() {
-    const k = Defi.cur(), dn = Defi.done(), ui = $('#tv-ui'), tv = $('#tv'); this.day = k.day; $('#tv-top').innerHTML = 'Aujourd’hui la Lune reflète <b>' + esc(k.c.t) + '</b>';
+    const k = Defi.cur(), dn = Defi.done(), ui = $('#tv-ui'), tv = $('#tv'); this.day = k.day;
+    let rb = $('#tv-rst'); if (!rb) { rb = document.createElement('button'); rb.id = 'tv-rst'; rb.type = 'button'; rb.textContent = 'Réinitialiser mon défi (test)'; rb.addEventListener('click', () => { Defi.reset(); TV.ui(); }); tv.appendChild(rb); } $('#tv-top').innerHTML = '<i class="tl l"></i><span>' + esc(k.c.t) + '</span><i class="tl r"></i>';
     tv.classList.toggle('live', dn);
     if (!dn) { ui.innerHTML = '<span class="ob am"><button type="button" id="tv-go"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Lancer</span></button>' + cornersHTML() + '<div class="fr"></div></span>'; $('#tv-go').addEventListener('click', () => this.go()); return; }
     const e = Defi.mine(); ui.innerHTML = '<div class="tv-done"><div class="tv-sc"><b>' + (e[0] / 10).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %</b><small>' + esc(k.c.t) + '</small></div><div id="tv-board"></div></div>'; Defi.bid = '#tv-board'; $('#df-board').innerHTML = ''; Defi.renderBoard(); Defi.flush();
   },
-  go() {
-    const ui = $('#tv-ui'); let n = 3; ui.innerHTML = '<div class="tv-cd">3</div>'; $('#tv').classList.add('live');
-    const iv = setInterval(() => { n--; if (n > 0) { ui.innerHTML = '<div class="tv-cd">' + n + '</div>'; return; } clearInterval(iv); Defi.bid = null; Defi.open(); let tries = 0; const wait = () => { if (gmap.P && gmap.regions || ++tries > 120) Defi.start(true); else setTimeout(wait, 50); }; wait(); }, 1000);
+  go() { // la télé s'éteint, la carte nette apparaît directement avec le décompte
+    const tv = $('#tv'); tv.classList.add('live', 'launch'); $('#tv-ui').innerHTML = ''; Defi.bid = null; clearInterval(this.tm);
+    setTimeout(() => { Defi.open(true); let tries = 0; const wait = () => { if (gmap.P && gmap.regions || ++tries > 120) Defi.start(); else setTimeout(wait, 40); }; wait(); }, 380);
   },
   open(instant) {
-    this.draw(); this.ui(); const tv = $('#tv'); tv.classList.remove('off'); tv.classList.add('on'); clearInterval(this.tm);
+    this.draw(); this.ui(); const tv = $('#tv'); tv.classList.remove('off', 'launch'); tv.classList.add('on'); clearInterval(this.tm);
     this.tm = setInterval(() => { if (Defi.day() !== this.day) { tv.classList.remove('on'); tv.classList.add('off'); setTimeout(() => { if (!$('#home').classList.contains('tvon')) return; this.ui(); tv.classList.remove('off'); void tv.offsetWidth; tv.classList.add('on'); }, 1400); } }, 15000);
   },
-  close() { clearInterval(this.tm); const tv = $('#tv'); tv.classList.remove('on'); Defi.bid = null; }
+  close() { clearInterval(this.tm); const tv = $('#tv'); if (tv.classList.contains('on')) { tv.classList.remove('on'); tv.classList.add('off'); } Defi.bid = null; }
 };
 function cornersHTML() { const P = { tl: ['top:-3px;left:-3px', ''], tr: ['top:-3px;right:-3px', 'transform:scaleX(-1);'], bl: ['bottom:-3px;left:-3px', 'transform:scaleY(-1);'], br: ['bottom:-3px;right:-3px', 'transform:scale(-1,-1);'] }; return Object.values(P).map(([a, tr]) => '<svg class="cn" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="' + a + ';' + tr + '--len:90"><path d="M1 30V9H8V1H34" stroke="url(#am)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>').join(''); }
 function enterDefi(instant) {
   const h = $('#home'); if (['expon', 'rkon', 'tvon'].some(c => h.classList.contains(c))) return;
   const open = () => { h.classList.remove('nmon'); h.classList.add('tvon'); $('#nm').classList.remove('out'); TV.open(); }, W = () => innerWidth;
-  Hub.mf = 1; Hub.tg = (w, hh) => ({ d: hh * .5, X: -hh * .55, Y: hh * .6 });
-  if (instant) { h.classList.remove('nmon'); h.classList.add('tvon'); Hub.start(); if (Hub.gm && Hub.gm.gv) Hub.gm.gv.mfocus = 1; Hub.cu = { d: innerHeight * .5, X: -innerHeight * .55, Y: innerHeight * .6 }; setTimeout(() => TV.open(), 500); return; }
+  window.MOONHIDE = true; h.classList.add('dfgo'); Hub.mf = 0; Hub.tg = (w, hh) => ({ d: hh * .4, X: -w * .9, Y: hh * .5 });
+  if (instant) { h.classList.remove('nmon'); h.classList.add('tvon', 'dfgo'); Hub.start(); Hub.cu = { d: innerHeight * .4, X: -innerWidth * .9, Y: innerHeight * .5 }; setTimeout(() => TV.open(), 500); return; }
   $('#nm').classList.add('out'); setTimeout(open, 1500);
 }
 const goTab = t => { setNM(false); switchTab(t); };
@@ -4048,9 +4108,9 @@ setNM(true);
 /* ============================================================
    Partie
    ============================================================ */
-const NEWS = { v: '2026-12-09c', date: '2 décembre 2026', t: 'Early access', items: [
+const NEWS = { v: '2026-12-10b', date: '2 décembre 2026', t: 'Early access', items: [
   ['Corrections', ['Les propositions d’autocomplétion cliquées sont maintenant toujours prises en compte, même si ce n’est pas la première', 'Points des petits pays plus gros et plus faciles à toucher', 'Abkhazie supprimée : elle fait partie de la Géorgie', 'Validation d’un pays ou d’une capitale de nouveau fiable', 'Points de la carte revenus à leur ancien aspect ; seul le petit pays interrogé a une zone de clic agrandie, comme pour les pays-îles'], ],
-  ['Défi du jour', ['Défi du jour réactivé depuis le menu principal : la Lune se rapproche et s’affiche en gros plan avec l’écran du défi posé dessus (lancer, décompte, puis classement du jour une fois le défi fait)', 'Nouveau bouton en haut du menu : un thème de géographie différent chaque jour (le Sahel, les Balkans, les fleuves de Sibérie…), le même pour tout le monde', 'Une seule tentative par jour ; après le défi, classement du jour (précision, puis rapidité) et classement général (moyenne de tous tes défis)', 'Sans compte, le classement reste flouté', 'Plus de 100 défis en rotation, soit plus de trois mois sans répétition', 'Le défi se joue sur une seule page : la carte à gauche (4/5), le classement à droite (1/5)', 'Avant de commencer, la carte est floutée sur la région ; un décompte de 3 secondes surligne ce qui sera interrogé', 'Toute la région reste cliquable (autres pays, fleuves, reliefs…), même ce qui n’est pas interrogé', 'En fin de défi : barre d’XP et bouton vers le classement', 'Une fois le défi fait, le bouton du menu devient « Classement du défi du jour »']],
+  ['Défi du jour', ['Défi du jour : la planète n’est plus visible, le nom du thème s’affiche toujours en entier, et un bouton de test permet d’effacer son résultat du jour pour revivre le défi', 'Défi du jour : nouvelle apparition (la caméra glisse vers l’espace, la télé s’allume puis le nom du thème apparaît au-dessus), même style que le classement, carte plate uniquement (plus de globe), le flou disparaît dès le lancement et la carte arrive directement avec le décompte, la carte ne se replace plus quand on la déplace, et le menu éteint la télé avant de ramener la caméra', 'Défi du jour réactivé depuis le menu principal : la Lune se rapproche et s’affiche en gros plan avec l’écran du défi posé dessus (lancer, décompte, puis classement du jour une fois le défi fait)', 'Nouveau bouton en haut du menu : un thème de géographie différent chaque jour (le Sahel, les Balkans, les fleuves de Sibérie…), le même pour tout le monde', 'Une seule tentative par jour ; après le défi, classement du jour (précision, puis rapidité) et classement général (moyenne de tous tes défis)', 'Sans compte, le classement reste flouté', 'Plus de 100 défis en rotation, soit plus de trois mois sans répétition', 'Le défi se joue sur une seule page : la carte à gauche (4/5), le classement à droite (1/5)', 'Avant de commencer, la carte est floutée sur la région ; un décompte de 3 secondes surligne ce qui sera interrogé', 'Toute la région reste cliquable (autres pays, fleuves, reliefs…), même ce qui n’est pas interrogé', 'En fin de défi : barre d’XP et bouton vers le classement', 'Une fois le défi fait, le bouton du menu devient « Classement du défi du jour »']],
   ['Icônes', ['Les émojis sont remplacés par des icônes dessinées aux couleurs du site']],
   ['Jeu', ['Nouveau mode : le pays est coloré sur la carte, tu écris son nom', 'Complétion grisée du nom pendant la saisie (orthographe souple), comme Safari ou Google']],
   ['Révision', ['Explorer : le panneau latéral est toujours ouvert à l’arrivée, bouton de recentrage un peu plus à droite, et depuis le menu principal la planète continue sa rotation jusqu’à ce que vous la déplaciez', 'Carte plate dans Explorer : le monde entier reste visible et se recentre quand on ouvre ou replie le panneau, plus de bandeau noir', 'Entrée dans Explorer : la planète reste telle quelle (elle ne revient plus sur la France), comme au retour vers le menu', 'Capitales et métropoles : points plus discrets, de couleurs différentes ; les capitales s’affichent aussi avec la catégorie Pays', 'Surbrillance d’un pays légèrement teintée de bleu pour mieux le distinguer', 'Déplacements du globe plus fluides (calculs allégés pendant l’animation)', 'Surbrillance d’un élément nettement plus discrète (liseré clair, remplissage à peine visible)', 'Catégorie Capitales : les points apparaissent sur le globe et sont cliquables', 'Bouton du panneau latéral redessiné, avec une petite animation', 'La carte reste en Mercator', 'Bouton ⤢ : gros plan plein écran sur la sélection (régions et catégories)']],
@@ -4405,7 +4465,7 @@ const PTS = [100, 66, 33];
 const CLS = ['s3', 's2', 's1'];
 
 function startGame(st, only) {
-  G.st = st; G.limit = (st.limit || 0) * 60; G.pool = st.defi ? defiPool(only, st) : null; if (!st.defi) $('#game').classList.remove('dfmode', 'dfpre', 'dfplay', 'dfcd', 'dfdone');
+  G.st = st; G.limit = (st.limit || 0) * 60; G.pool = st.defi ? defiPool(only, st) : null; if (!st.defi) { window.DEFI_ON = false; $('#game').classList.remove('dfmode', 'dfpre', 'dfplay', 'dfcd', 'dfdone'); }
   G.scope = only ? only.slice() : st.daily ? dueList() : st.perso ? srcPick(st.src || 'smart', itemsFor(st.regions, st.cats), st.size === 0 ? 0 : (st.size || 20)) : itemsFor(st.regions, st.cats);
   gmap.smallSet = new Set(G.scope.filter(i => i.g.t === 'c').map(i => i.g.iso)); gmap.smallKey = null;
   G.cmodeEff = st.cats.includes('pays') ? 'tc' : (st.cmode || 'tc'); st.pmode = st.pmode || 'cc';
@@ -4831,6 +4891,9 @@ const Defi = {
   day: () => new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date()),
   cur() { const day = this.day(), [y, m, d] = day.split('-').map(Number), n = Math.floor(Date.UTC(y, m - 1, d) / 864e5), c = DEFIS[((n % DEFIS.length) + DEFIS.length) % DEFIS.length]; return { day, n, c, items: c.ids.map(i => BYID.get(i)).filter(Boolean) }; },
   mine() { const d = Prof.load(); return d.defi && d.defi[this.day()] || null; },
+  rst() { try { return localStorage.getItem('ec_defi_rst') === this.day(); } catch (e) { return false; } },
+  reset() { /* test : efface le résultat du jour (ici, sur cet appareil) pour revivre le défi comme un joueur qui ne l'a pas encore fait */
+    const d = Prof.load(), day = this.day(); if (d.defi) delete d.defi[day]; Prof.save(); try { localStorage.setItem('ec_defi_rst', day); } catch (e) { } this.playing = false; this.paint(); },
   done() { return !!this.mine(); },
   paint() {
     const b = $('#df-btn'); if (b) { const dn = this.done(); b.className = 'dfbtn' + (dn ? ' done' : ''); b.innerHTML = (dn ? ICO_OK : ICO_DEFI) + '<span>' + (dn ? 'Classement du défi du jour' : 'Complète le défi du jour') + '</span>'; }
@@ -4847,15 +4910,16 @@ const Defi = {
     if (!Account.on()) { this.paint(); return; }
     try {
       const day = this.day(), d = Prof.load(); d.defi = d.defi || {}; const e = d.defi[day];
+      if (!e && this.rst()) { this.paint(); return; }
       if (!e) { const j = await Account.api('defi/status'); if (j.done) { d.defi[day] = [j.acc, j.secs, 1, 0]; Prof.save(); } }
       else if (!e[2] && !(e[3] && this.playing)) { const j = await Account.api('defi/submit', { day, acc: e[0], secs: e[1] }); d.defi[day] = [j.acc, j.secs, 1, 0]; Prof.save(); }
     } catch (er) { }
     this.paint();
   },
-  open() { // un seul écran : carte à gauche, classement à droite
-    const k = this.cur(), dn = this.done(), g = $('#game');
+  open(direct) { // un seul écran : carte à gauche, classement à droite ; direct = depuis la télé : pas de flou, le décompte démarre aussitôt
+    window.DEFI_ON = true; const k = this.cur(), dn = this.done(), g = $('#game');
     clearInterval(G.timer); G.timer = null; resetEnd(); G.ended = false; G.cur = null; G.learn = false; G.locked = true; G.done = new Map(); G.pool = null; this.playing = false;
-    show('game'); g.classList.remove('dfplay', 'dfcd'); g.classList.add('dfmode'); g.classList.toggle('dfpre', !dn); g.classList.toggle('dfdone', dn);
+    show('game'); g.classList.remove('dfplay', 'dfcd'); g.classList.add('dfmode'); g.classList.toggle('dfpre', !dn && !direct); g.classList.toggle('dfdone', dn);
     const dt = new Date(k.day + 'T12:00:00'); $('#df-kick').textContent = 'Défi du ' + dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
     $('#df-title').textContent = k.c.t;
     const e = this.mine(); $('#df-mini').innerHTML = dn ? '<b>' + esc(k.c.t) + '</b><span>Ton score : ' + (e[0] / 10).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %' + (e[1] ? ' · ' + fmtTime(e[1]) : '') + '</span>' : '';
