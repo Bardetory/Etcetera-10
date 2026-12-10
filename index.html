@@ -4001,6 +4001,35 @@ function renderLb() {
   $$('[data-sc]', b).forEach(x => { const id = x.dataset.sc; x.innerHTML = '<i class="rd" style="background:' + (id === 'w' ? '#dfe6ee' : RCOL[id]) + '"></i>' + LBSHORT[id]; x.addEventListener('click', () => { Hub.setScope(id); $('#lb-sc').textContent = LBSHORT[id]; x.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }); });
   const j = $('#rk-join', b); if (j) { const n = j.cloneNode(true); j.replaceWith(n); n.addEventListener('click', () => { setNM(false); rk.mode = 'register'; switchTab('rank'); }); }
 }
+const TV = { day: null, img: null, tm: 0, draw() { // la planète, projetée en Mercator, sur l'écran
+    const cv = $('#tv-map'), c = cv.getContext('2d'), W = cv.width, H = cv.height, go = im => { const sw = im.naturalWidth, sh = im.naturalHeight, y0 = Math.log(Math.tan(Math.PI / 4 + 78 * Math.PI / 360)), y1 = Math.log(Math.tan(Math.PI / 4 - 60 * Math.PI / 360));
+      for (let y = 0; y < H; y++) { const my = y0 + (y1 - y0) * (y + .5) / H, lat = (2 * Math.atan(Math.exp(my)) - Math.PI / 2) * 180 / Math.PI; c.drawImage(im, 0, Math.max(0, Math.min(sh - 1, (90 - lat) / 180 * sh)), sw, 1, 0, y, W, 1); } };
+    if (this.img) return go(this.img); const im = new Image(); im.onload = () => { this.img = im; go(im); }; im.src = 'data:image/jpeg;base64,' + $('#earth-day').textContent.trim();
+  },
+  ui() {
+    const k = Defi.cur(), dn = Defi.done(), ui = $('#tv-ui'), tv = $('#tv'); this.day = k.day; $('#tv-top').innerHTML = 'Aujourd’hui la Lune reflète <b>' + esc(k.c.t) + '</b>';
+    tv.classList.toggle('live', dn);
+    if (!dn) { ui.innerHTML = '<span class="ob am"><button type="button" id="tv-go"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Lancer</span></button>' + cornersHTML() + '<div class="fr"></div></span>'; $('#tv-go').addEventListener('click', () => this.go()); return; }
+    const e = Defi.mine(); ui.innerHTML = '<div class="tv-done"><div class="tv-sc"><b>' + (e[0] / 10).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %</b><small>' + esc(k.c.t) + '</small></div><div id="tv-board"></div></div>'; Defi.bid = '#tv-board'; $('#df-board').innerHTML = ''; Defi.renderBoard(); Defi.flush();
+  },
+  go() {
+    const ui = $('#tv-ui'); let n = 3; ui.innerHTML = '<div class="tv-cd">3</div>'; $('#tv').classList.add('live');
+    const iv = setInterval(() => { n--; if (n > 0) { ui.innerHTML = '<div class="tv-cd">' + n + '</div>'; return; } clearInterval(iv); Defi.bid = null; Defi.open(); let tries = 0; const wait = () => { if (gmap.P && gmap.regions || ++tries > 120) Defi.start(true); else setTimeout(wait, 50); }; wait(); }, 1000);
+  },
+  open(instant) {
+    this.draw(); this.ui(); const tv = $('#tv'); tv.classList.remove('off'); tv.classList.add('on'); clearInterval(this.tm);
+    this.tm = setInterval(() => { if (Defi.day() !== this.day) { tv.classList.remove('on'); tv.classList.add('off'); setTimeout(() => { if (!$('#home').classList.contains('tvon')) return; this.ui(); tv.classList.remove('off'); void tv.offsetWidth; tv.classList.add('on'); }, 1400); } }, 15000);
+  },
+  close() { clearInterval(this.tm); const tv = $('#tv'); tv.classList.remove('on'); Defi.bid = null; }
+};
+function cornersHTML() { const P = { tl: ['top:-3px;left:-3px', ''], tr: ['top:-3px;right:-3px', 'transform:scaleX(-1);'], bl: ['bottom:-3px;left:-3px', 'transform:scaleY(-1);'], br: ['bottom:-3px;right:-3px', 'transform:scale(-1,-1);'] }; return Object.values(P).map(([a, tr]) => '<svg class="cn" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="' + a + ';' + tr + '--len:90"><path d="M1 30V9H8V1H34" stroke="url(#am)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>').join(''); }
+function enterDefi(instant) {
+  const h = $('#home'); if (['expon', 'rkon', 'tvon'].some(c => h.classList.contains(c))) return;
+  const open = () => { h.classList.remove('nmon'); h.classList.add('tvon'); $('#nm').classList.remove('out'); TV.open(); }, W = () => innerWidth;
+  Hub.mf = 1; Hub.tg = (w, hh) => ({ d: hh * .5, X: -hh * .55, Y: hh * .6 });
+  if (instant) { h.classList.remove('nmon'); h.classList.add('tvon'); Hub.start(); if (Hub.gm && Hub.gm.gv) Hub.gm.gv.mfocus = 1; Hub.cu = { d: innerHeight * .5, X: -innerHeight * .55, Y: innerHeight * .6 }; setTimeout(() => TV.open(), 500); return; }
+  $('#nm').classList.add('out'); setTimeout(open, 1500);
+}
 const goTab = t => { setNM(false); switchTab(t); };
 $('#nm-play').addEventListener('click', quickPlay);
 $('#nm-perso').addEventListener('click', () => { S.step = 0; goTab('play'); });
@@ -4019,9 +4048,9 @@ setNM(true);
 /* ============================================================
    Partie
    ============================================================ */
-const NEWS = { v: '2026-12-09b', date: '2 décembre 2026', t: 'Early access', items: [
+const NEWS = { v: '2026-12-09c', date: '2 décembre 2026', t: 'Early access', items: [
   ['Corrections', ['Les propositions d’autocomplétion cliquées sont maintenant toujours prises en compte, même si ce n’est pas la première', 'Points des petits pays plus gros et plus faciles à toucher', 'Abkhazie supprimée : elle fait partie de la Géorgie', 'Validation d’un pays ou d’une capitale de nouveau fiable', 'Points de la carte revenus à leur ancien aspect ; seul le petit pays interrogé a une zone de clic agrandie, comme pour les pays-îles'], ],
-  ['Défi du jour', ['Nouveau bouton en haut du menu : un thème de géographie différent chaque jour (le Sahel, les Balkans, les fleuves de Sibérie…), le même pour tout le monde', 'Une seule tentative par jour ; après le défi, classement du jour (précision, puis rapidité) et classement général (moyenne de tous tes défis)', 'Sans compte, le classement reste flouté', 'Plus de 100 défis en rotation, soit plus de trois mois sans répétition', 'Le défi se joue sur une seule page : la carte à gauche (4/5), le classement à droite (1/5)', 'Avant de commencer, la carte est floutée sur la région ; un décompte de 3 secondes surligne ce qui sera interrogé', 'Toute la région reste cliquable (autres pays, fleuves, reliefs…), même ce qui n’est pas interrogé', 'En fin de défi : barre d’XP et bouton vers le classement', 'Une fois le défi fait, le bouton du menu devient « Classement du défi du jour »']],
+  ['Défi du jour', ['Défi du jour réactivé depuis le menu principal : la Lune se rapproche et s’affiche en gros plan avec l’écran du défi posé dessus (lancer, décompte, puis classement du jour une fois le défi fait)', 'Nouveau bouton en haut du menu : un thème de géographie différent chaque jour (le Sahel, les Balkans, les fleuves de Sibérie…), le même pour tout le monde', 'Une seule tentative par jour ; après le défi, classement du jour (précision, puis rapidité) et classement général (moyenne de tous tes défis)', 'Sans compte, le classement reste flouté', 'Plus de 100 défis en rotation, soit plus de trois mois sans répétition', 'Le défi se joue sur une seule page : la carte à gauche (4/5), le classement à droite (1/5)', 'Avant de commencer, la carte est floutée sur la région ; un décompte de 3 secondes surligne ce qui sera interrogé', 'Toute la région reste cliquable (autres pays, fleuves, reliefs…), même ce qui n’est pas interrogé', 'En fin de défi : barre d’XP et bouton vers le classement', 'Une fois le défi fait, le bouton du menu devient « Classement du défi du jour »']],
   ['Icônes', ['Les émojis sont remplacés par des icônes dessinées aux couleurs du site']],
   ['Jeu', ['Nouveau mode : le pays est coloré sur la carte, tu écris son nom', 'Complétion grisée du nom pendant la saisie (orthographe souple), comme Safari ou Google']],
   ['Révision', ['Explorer : le panneau latéral est toujours ouvert à l’arrivée, bouton de recentrage un peu plus à droite, et depuis le menu principal la planète continue sa rotation jusqu’à ce que vous la déplaciez', 'Carte plate dans Explorer : le monde entier reste visible et se recentre quand on ouvre ou replie le panneau, plus de bandeau noir', 'Entrée dans Explorer : la planète reste telle quelle (elle ne revient plus sur la France), comme au retour vers le menu', 'Capitales et métropoles : points plus discrets, de couleurs différentes ; les capitales s’affichent aussi avec la catégorie Pays', 'Surbrillance d’un pays légèrement teintée de bleu pour mieux le distinguer', 'Déplacements du globe plus fluides (calculs allégés pendant l’animation)', 'Surbrillance d’un élément nettement plus discrète (liseré clair, remplissage à peine visible)', 'Catégorie Capitales : les points apparaissent sur le globe et sont cliquables', 'Bouton du panneau latéral redessiné, avec une petite animation', 'La carte reste en Mercator', 'Bouton ⤢ : gros plan plein écran sur la sélection (régions et catégories)']],
