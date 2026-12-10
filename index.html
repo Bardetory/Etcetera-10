@@ -1081,6 +1081,44 @@ h1,h2,h3{letter-spacing:.02em;font-weight:700}
 .df-ttl{display:none}
 #game.dfframe .df-ttl{display:block;position:absolute;z-index:3;left:0;right:0;top:calc(var(--fy) - 62px);text-align:center;font:600 clamp(15px,2.1vw,26px) "Barlow Condensed",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#ffb347;text-shadow:0 0 18px #000;text-wrap:balance;padding:0 5vw;animation:dffade 1s ease both}
 @media (max-width:700px){#game.dfframe .stage{inset:0;width:auto;height:auto;border:0;box-shadow:none}#game.dfframe .df-ttl{display:none}}
+
+/* DEFI-OVL : la télé est l'écran de jeu */
+#home.tvon #tv{display:none!important}
+#game.dfframe{background:transparent!important}
+#game.dfframe .stage{right:auto!important;animation:none}
+#game.dfframe.tvon .stage{animation:crton 1.2s cubic-bezier(.3,.7,.2,1) backwards}
+#game.dfframe.tvoff .stage{animation:crtoff .8s cubic-bezier(.5,0,.8,.4) forwards}
+#game.dfframe.tvoff .df-ttl,#game.dfframe.tvoff .df-menu{opacity:0;transition:opacity .4s}
+#game.dfframe .df-ttl{top:22px!important}
+#game.dfframe .df-top,#game.dfframe .df-kick,#game.dfframe .df-title,#game.dfframe .df-mini{display:none!important}
+#game.dfframe.dfdone .df-intro,#game.dfframe.dfres .df-intro{display:none}
+#game.dfres .hud,#game.dfres .bottom,#game.dfres #g-zoom{display:none}
+.mlhost{transition:filter 1s ease}
+#game.dfpre .mlhost,#game.dfres .mlhost{filter:blur(7px)}
+#game.dfframe #b-labels,#game.dfframe #b-quit,#game.dfframe .pill.count{display:none!important}
+#game.dfframe .bottom{align-items:flex-start;padding:0 0 12px 12px}
+#game.dfframe .bottom .ans{align-self:center}
+#game.dfframe .ctl{justify-content:flex-start}
+#game.dfframe #b-skip{background:rgba(2,5,10,.55)!important;border:1px solid #8d98a5!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important;color:#dfe6ee!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.2em;text-transform:uppercase;padding:8px 14px!important}
+#game.dfframe #b-skip:hover{border-color:#ffb347!important;color:#ffb347!important}
+.df-menu{display:none;position:absolute;z-index:8;left:max(16px,env(safe-area-inset-left,0px));top:max(16px,env(safe-area-inset-top,0px));background:rgba(2,5,10,.6);border:1px solid #8d98a5;color:#dfe6ee;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase;padding:9px 14px;cursor:pointer;border-radius:0}
+.df-menu:hover{border-color:#ffb347;color:#ffb347}
+#game.dfframe:not(.dfplay):not(.dfcd):not(.tvoff) .df-menu{display:block}
+.df-rst{top:auto;bottom:max(14px,env(safe-area-inset-bottom,0px));left:auto;right:16px;font-size:10px;letter-spacing:.1em;opacity:.55}
+.df-res{position:absolute;z-index:6;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-family:"IBM Plex Mono",monospace;color:#dfe6ee;animation:dffade .9s ease both}
+.df-res:not([hidden]){display:flex}
+.df-res:not([hidden]){background:rgba(2,5,10,.58)}
+.df-res small{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#7f8a96;padding:0 24px;text-wrap:balance}
+.df-pct{display:flex;align-items:baseline;gap:8px;font-family:"Barlow Condensed",sans-serif;font-weight:600;color:#ffb347;text-shadow:0 0 40px rgba(255,179,71,.45)}
+.df-pct b{font-size:clamp(70px,13vw,150px);line-height:1;letter-spacing:.04em;min-width:1ch;font-variant-numeric:tabular-nums}
+.df-pct span{font-size:clamp(26px,4vw,48px)}
+.df-bar{width:min(320px,62%);height:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.df-bar i{display:block;height:100%;width:0;background:#ffb347;box-shadow:0 0 12px rgba(255,179,71,.7);transition:width 1.8s cubic-bezier(.2,.8,.2,1)}
+#game.dfframe.dfdone .df-side{display:flex;left:calc(var(--fx) + var(--fw) * .66667);right:auto;top:var(--fy);bottom:auto;width:calc(var(--fw) / 3);height:var(--fh);z-index:7;padding:14px 12px;overflow:auto;border-left:1px solid #5b6570;background:rgba(2,5,10,.82);animation:dffade .8s ease both}
+@media (max-width:700px){#game.dfframe.dfdone .df-side{left:0;top:48%;width:100%;height:52%}.df-res{left:0;top:0;width:100%;height:100%}}
+body:has(#game.dfframe:not([hidden])) #nm-back-w{display:none!important}
+.df-side .unlockbtn{white-space:normal!important;width:100%!important;box-sizing:border-box;text-align:center}
+/* DEFI-OVL-END */
 /* DEFI-DA-END */
 
 /* LB2-START — classement dans la DA du menu principal */
@@ -1366,7 +1404,10 @@ return maplibregl$1;
    </div>
   </div>
  </div>
- <aside class="df-side" id="df-side"><div id="df-board"></div><button class="btn df-back" id="df-back" type="button">Menu</button></aside>
+ <aside class="df-side" id="df-side"><div id="df-board"></div></aside>
+ <div class="df-res" id="df-res" hidden></div>
+ <button class="df-menu" id="df-menu" type="button">‹ Menu</button>
+ <button class="df-menu df-rst" id="df-rst" type="button">Réinitialiser mon défi (test)</button>
 </section>
 
 <!-- ======== GLOBE ======== -->
@@ -1697,11 +1738,11 @@ class GeoMap {
   get H() { return this.gvOn ? 2048 : this.svg.clientHeight; }
   get VW() { return this.gvOn ? this.gv.w : this.W; }
   get VH() { return this.gvOn ? this.gv.h : this.H; }
-  setRegions(ids) { this.regions = ids; this.gvIntro = true; this.relayout(); }
+  setRegions(ids) { this.regions = ids; this.gvIntro = !window.DEFI_KEEP; this.relayout(); }
   relayout() {
     if (!this.regions) return;
-    const flatW = !this.menu && currentProj() === 'merc';
-    const wantGV = this.menu ? MLGlobe.ok() : this.explore ? MLGlobe.ok() : (this.svg.id === 'g-svg' && !window.DEFI_ON && !(G.st && G.st.defi) && (MLGlobe.ok() || (!flatW && GlobeView.ok())));
+    const flatW = !this.menu && (currentProj() === 'merc' || !!window.DEFI_ON);
+    const wantGV = this.menu ? MLGlobe.ok() : this.explore ? MLGlobe.ok() : (this.svg.id === 'g-svg' && (MLGlobe.ok() || (!flatW && GlobeView.ok())));
     this.flat = !!(wantGV && flatW && MLGlobe.ok());
     this.gvOn = wantGV; this.svg.style.display = wantGV ? 'none' : '';
     if (wantGV) { if (!this.gv) { try { this.gv = MLGlobe.ok() ? new MLGlobe(this) : new GlobeView(this); } catch (e) { document.querySelectorAll('.mlhost').forEach(n => n.remove()); MLGlobe._ok = false; this.gv = new GlobeView(this); } } this.gv.show(true); if (this.gv.applyMode) this.gv.applyMode(); } else if (this.gv) this.gv.show(false);
@@ -1715,7 +1756,7 @@ class GeoMap {
     this.cache = new Map();
     this.buildBase();
     this.applyT();
-    if (this.gvOn) { this.vp.setAttribute('transform', 'translate(0,0) scale(1)'); this.gv.setRegions(this.regions, !!(this.explore && typeof R !== 'undefined' && R.keepCam)); if (this.gvIntro) { this.gvIntro = false; if (this.explore) this.gv.flyHome(false); else this.gv.intro(); } }
+    if (this.gvOn) { this.vp.setAttribute('transform', 'translate(0,0) scale(1)'); this.gv.setRegions(this.regions, !!((this.explore && typeof R !== 'undefined' && R.keepCam) || window.DEFI_KEEP)); if (this.gvIntro) { this.gvIntro = false; if (this.explore || window.DEFI_ON) this.gv.flyHome(false); else this.gv.intro(); } }
     if (this.cb.relayout) this.cb.relayout();
   }
   /* ---- globe : rotation par reprojection ---- */
@@ -2001,7 +2042,7 @@ class GeoMap {
   }
   fitRegions(ids) { return this.P && this.P.globe ? this.fitT(this.regionBox(ids), 70, 2.4, 1) : this.fitT(this.regionBox(ids), 70, 40, 1); }
   fitBox(b, margin = 40, maxK = 40, animate = true) { if (this.gvOn) return this.gv.flyBox(b, animate); this.tween(this.fitT(b, margin, maxK), animate); }
-  home(animate = true) { if (this.gvOn) return this.gv.flyHome(animate); this.tween({ ...(this.T0 || { k: 1, x: 0, y: 0 }) }, animate); }
+  home(animate = true) { if (window.DEFI_ON && $('#game').classList.contains('dfplay')) return Defi.fit(animate, 700); if (this.gvOn) return this.gv.flyHome(animate); this.tween({ ...(this.T0 || { k: 1, x: 0, y: 0 }) }, animate); }
   cancelTween() { cancelAnimationFrame(this.raf); if (this.gvOn) this.gv.stopFly(); }
   tween(to, animate, dur0) {
     cancelAnimationFrame(this.raf);
@@ -2834,7 +2875,7 @@ void main(){
   flatMin() { try { return Math.max(.3, this.fitZ(90) - .03); } catch (e) { return .3; } }
   resize() {
     const h = this.h; if (this.w < 20 || h < 20) return; if (this.menu) { this.mapResize(); this.moved(); return; }
-    const pt = 120, pb = 104, ex = this.explore; this.pt = !ex && h > pt + pb + 200 ? pt : 0; this.pb = !ex && h > pt + pb + 200 ? pb : 0; let pr = ex ? Math.min(this.gm.padR || 0, this.w * .6) : 0;
+    const pt = 120, pb = 104, ex = this.explore; this.pt = !ex && h > pt + pb + 200 ? pt : 0; this.pb = !ex && h > pt + pb + 200 ? pb : 0; let pr = ex ? Math.min(this.gm.padR || 0, this.w * .6) : (this.gm.defiPR || 0);
     /* carte plate d'Explorer : la carte occupe la zone libre à gauche du panneau (un seul monde, entier, sans bande noire) */
     if (ex && this.flat) { const fw = (this.gm.padR || 0) > 100 ? Math.max(300, innerWidth - this.gm.padR) : innerWidth; this.host.style.width = Math.round(fw) + 'px'; pr = 0; } else if (this.host.style.width) this.host.style.width = '';
     this.mapResize(); const pk = this.pt + ':' + this.pb + ':' + pr; if (pk !== this._pk) { this._pk = pk; this.map.setPadding({ top: this.pt, bottom: this.pb, left: 0, right: pr }); }
@@ -3170,10 +3211,10 @@ void main(){
     if (this.ready) doIt(); else this.pend = doIt;
   }
   flyHome(animate = true) { this.flyTo(this.home.lon, this.home.lat, this.home.z, animate); }
-  flyBox(b, animate = true) {
+  flyBox(b, animate = true, dur) {
     const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, [lo, la] = this.w2ll(cx, cy);
     const rho = Math.max((b[3] - b[1]) / 2 * 180 / this.TH, (b[2] - b[0]) / 2 * 360 / this.TW * Math.cos(la / this.DEG)) * 1.35 + .8;
-    this._fla = la; this.flyTo(lo, la, this.fitZ(rho), animate);
+    this._fla = la; this.flyTo(lo, la, this.fitZ(rho), animate, dur);
   }
   flyItem(it, force) {
     const b = this.gm.itemBox(it), [lo, la] = this.w2ll((b[0] + b[2]) / 2, (b[1] + b[3]) / 2);
@@ -3565,7 +3606,7 @@ function loseLife(it) { // mode Survie : retourne true si la partie est perdue
   if (!G.surv) return false;
   G.lives = Math.max(0, G.lives - 1); updateHud();
   if (G.lives > 0) return false;
-  if (!G.done.has(it.id)) { G.done.set(it.id, { s: 0, p: 0, tries: Math.max(G.tries, 1) }); Prof.answer(it, -1); Prog.update(it, 'fail'); }
+  if (!G.done.has(it.id)) { G.done.set(it.id, { s: 0, p: 0, tries: Math.max(G.tries, 1) }); PA(it, -1); PU(it, 'fail'); }
   G.locked = true; setMsg('Plus de vies…', 'bad'); updateHud();
   setTimeout(() => finishGame('survie'), 800); return true;
 }
@@ -3678,7 +3719,7 @@ function launchDaily() {
    Navigation
    ============================================================ */
 const screens = { home: $('#home'), game: $('#game'), result: $('#result'), globe: $('#globe') };
-function show(name) { for (const [k, el] of Object.entries(screens)) el.hidden = k !== name; if (name !== 'game') window.DEFI_ON = false; if (name !== 'game') $('#game').classList.remove('dfmode', 'dfpre', 'dfplay', 'dfcd', 'dfdone', 'dfframe'); window.scrollTo(0, 0); if (name === 'home') { setNM(true); } else { $('#home').classList.remove('dfgo'); Hub.stop(); } }
+function show(name) { for (const [k, el] of Object.entries(screens)) el.hidden = k !== name; if (name !== 'game') { window.DEFI_ON = false; window.DEFI_OVL = false; window.DEFI_KEEP = false; } if (name !== 'game') $('#game').classList.remove('dfmode', 'dfpre', 'dfplay', 'dfcd', 'dfdone', 'dfframe'); window.scrollTo(0, 0); if (name === 'home') { setNM(true); } else { $('#home').classList.remove('dfgo'); Hub.stop(); } }
 
 
 /* ============================================================
@@ -3847,7 +3888,7 @@ function renderWiz(animate = true) {
       (saved && saved.regions && saved.regions.length && saved.cats ? '<div class="resume"><span><b style="color:var(--ink)">Dernière partie</b><br>' + esc(describe(saved)) + '</span><button class="btn pri" id="w-resume" type="button">Relancer</button></div>' : '') +
       '<details class="prog" id="progd"' + (S.progOpen ? ' open' : '') + '><summary>Ma progression</summary><div id="pane-prog"></div></details>' + boardCardHTML();
     $('#m-play').addEventListener('click', () => { S.perso = false; go(1); });
-    $('#df-btn').addEventListener('click', () => Defi.open()); Globe.btn(); Defi.paint(); Defi.flush();
+    $('#df-btn').addEventListener('click', () => { setNM(true); setTimeout(() => enterDefi(), 300); }); Globe.btn(); Defi.paint(); Defi.flush();
     $('#m-perso').addEventListener('click', () => { S.perso = true; go(1); });
     const pd = $('#progd'); pd.addEventListener('toggle', () => { S.progOpen = pd.open; }); renderProg(); bindBoard(w);
     $('#m-rev').addEventListener('click', () => switchTab('rev'));
@@ -4047,7 +4088,7 @@ function enterExplore() {
   };
 }
 function leaveExplore() {
-  const h = $('#home'); if (h.classList.contains('tvon')) { TV.close(); Hub.paused = false; setTimeout(() => { Hub.mf = 0; Hub.tg = null; window.MOONHIDE = false; h.classList.add('exout'); setTimeout(() => { setNM(true); h.classList.remove('exout'); }, 1500); }, 950); return; }
+  const h = $('#home'); if (h.classList.contains('tvon')) { TV.close(); Defi.hideFrame(); Hub.paused = false; setTimeout(() => { Hub.mf = 0; Hub.tg = null; window.MOONHIDE = false; h.classList.add('exout'); setTimeout(() => { setNM(true); h.classList.remove('exout'); }, 1500); }, 950); return; }
   if (h.classList.contains('rkon')) { Hub.tg = null; Hub.rkId = null; Hub.fc = null; h.classList.add('exout'); setTimeout(() => { setNM(true); h.classList.remove('exout'); renderWiz(false); }, 850); return; }
   if (!h.classList.contains('expon')) return setNM(true);
   h.classList.add('exout'); const okr = exRelease(); if (!okr && R.map && R.map.gvOn) R.map.gv.flyHome(true); setTimeout(() => { setNM(true); h.classList.remove('exout'); }, okr ? 500 : 850);
@@ -4095,9 +4136,9 @@ const TV = { day: null, img: null, tm: 0, draw() { // la planète, projetée en 
 function cornersHTML() { const P = { tl: ['top:-3px;left:-3px', ''], tr: ['top:-3px;right:-3px', 'transform:scaleX(-1);'], bl: ['bottom:-3px;left:-3px', 'transform:scaleY(-1);'], br: ['bottom:-3px;right:-3px', 'transform:scale(-1,-1);'] }; return Object.values(P).map(([a, tr]) => '<svg class="cn" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="' + a + ';' + tr + '--len:90"><path d="M1 30V9H8V1H34" stroke="url(#am)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>').join(''); }
 function enterDefi(instant) {
   const h = $('#home'); if (['expon', 'rkon', 'tvon'].some(c => h.classList.contains(c))) return;
-  const open = () => { h.classList.remove('nmon'); h.classList.add('tvon'); $('#nm').classList.remove('out'); TV.open(); }, W = () => innerWidth;
+  const open = () => { h.classList.remove('nmon'); h.classList.add('tvon'); $('#nm').classList.remove('out'); Defi.openFrame(); }, W = () => innerWidth;
   window.MOONHIDE = true; Hub.tgRate = 2.2; h.classList.add('dfgo'); Hub.mf = 0; Hub.tg = (w, hh) => ({ d: hh * .4, X: -w * .9, Y: hh * .5 });
-  if (instant) { h.classList.remove('nmon'); h.classList.add('tvon', 'dfgo'); Hub.start(); Hub.cu = { d: innerHeight * .4, X: -innerWidth * .9, Y: innerHeight * .5 }; setTimeout(() => TV.open(), 500); return; }
+  if (instant) { h.classList.remove('nmon'); h.classList.add('tvon', 'dfgo'); Hub.start(); Hub.cu = { d: innerHeight * .4, X: -innerWidth * .9, Y: innerHeight * .5 }; setTimeout(() => Defi.openFrame(), 500); return; }
   $('#nm').classList.add('out'); setTimeout(open, 2700);
 }
 const goTab = t => { setNM(false); switchTab(t); };
@@ -4118,9 +4159,9 @@ setNM(true);
 /* ============================================================
    Partie
    ============================================================ */
-const NEWS = { v: '2026-12-10d', date: '2 décembre 2026', t: 'Early access', items: [
+const NEWS = { v: '2026-12-10e', date: '2 décembre 2026', t: 'Early access', items: [
   ['Corrections', ['Les propositions d’autocomplétion cliquées sont maintenant toujours prises en compte, même si ce n’est pas la première', 'Points des petits pays plus gros et plus faciles à toucher', 'Abkhazie supprimée : elle fait partie de la Géorgie', 'Validation d’un pays ou d’une capitale de nouveau fiable', 'Points de la carte revenus à leur ancien aspect ; seul le petit pays interrogé a une zone de clic agrandie, comme pour les pays-îles'], ],
-  ['Défi du jour', ['Défi du jour : le décompte 3-2-1 se déroule sur la carte nette (vue d’ensemble) puis, sur la dernière seconde, la carte zoome en douceur sur la région interrogée, le tout sur l’écran de la télé', 'Défi du jour : la partie se joue maintenant directement dans l’écran de la télé (même cadre, même carte), le classement n’apparaît qu’à la fin, la fin de partie est celle du jeu normal (score, message, XP, récap) avec un bouton vers le classement, et les animations d’entrée et de sortie sont ralenties pour plus de fluidité', 'Défi du jour : la planète n’est plus visible, le nom du thème s’affiche toujours en entier, et un bouton de test permet d’effacer son résultat du jour pour revivre le défi', 'Défi du jour : nouvelle apparition (la caméra glisse vers l’espace, la télé s’allume puis le nom du thème apparaît au-dessus), même style que le classement, carte plate uniquement (plus de globe), le flou disparaît dès le lancement et la carte arrive directement avec le décompte, la carte ne se replace plus quand on la déplace, et le menu éteint la télé avant de ramener la caméra', 'Défi du jour réactivé depuis le menu principal : la Lune se rapproche et s’affiche en gros plan avec l’écran du défi posé dessus (lancer, décompte, puis classement du jour une fois le défi fait)', 'Nouveau bouton en haut du menu : un thème de géographie différent chaque jour (le Sahel, les Balkans, les fleuves de Sibérie…), le même pour tout le monde', 'Une seule tentative par jour ; après le défi, classement du jour (précision, puis rapidité) et classement général (moyenne de tous tes défis)', 'Sans compte, le classement reste flouté', 'Plus de 100 défis en rotation, soit plus de trois mois sans répétition', 'Le défi se joue sur une seule page : la carte à gauche (4/5), le classement à droite (1/5)', 'Avant de commencer, la carte est floutée sur la région ; un décompte de 3 secondes surligne ce qui sera interrogé', 'Toute la région reste cliquable (autres pays, fleuves, reliefs…), même ce qui n’est pas interrogé', 'En fin de défi : barre d’XP et bouton vers le classement', 'Une fois le défi fait, le bouton du menu devient « Classement du défi du jour »']],
+  ['Défi du jour', ['Défi du jour : à part du reste (aucun XP ni progression), une seule fenêtre de fin avec ton taux de réussite animé puis le bouton « Voir le classement » (classement sur le tiers droit, région interrogée à gauche) ; le reste de la journée, le défi rouvre directement cette fenêtre', 'Défi du jour : la carte plate choisie dans les paramètres est utilisée (floutée avant le défi, nette pendant), titre remonté, écran toujours entièrement visible', 'Défi du jour : interface minimale — plus d’Étiquettes, de pourcentage ni de Terminer ; « Passer » en bas à gauche de la télé', 'Défi du jour : le décompte 3-2-1 se déroule sur la carte nette (vue d’ensemble) puis, sur la dernière seconde, la carte zoome en douceur sur la région interrogée, le tout sur l’écran de la télé', 'Défi du jour : la partie se joue maintenant directement dans l’écran de la télé (même cadre, même carte), le classement n’apparaît qu’à la fin, la fin de partie est celle du jeu normal (score, message, XP, récap) avec un bouton vers le classement, et les animations d’entrée et de sortie sont ralenties pour plus de fluidité', 'Défi du jour : la planète n’est plus visible, le nom du thème s’affiche toujours en entier, et un bouton de test permet d’effacer son résultat du jour pour revivre le défi', 'Défi du jour : nouvelle apparition (la caméra glisse vers l’espace, la télé s’allume puis le nom du thème apparaît au-dessus), même style que le classement, carte plate uniquement (plus de globe), le flou disparaît dès le lancement et la carte arrive directement avec le décompte, la carte ne se replace plus quand on la déplace, et le menu éteint la télé avant de ramener la caméra', 'Défi du jour réactivé depuis le menu principal : la Lune se rapproche et s’affiche en gros plan avec l’écran du défi posé dessus (lancer, décompte, puis classement du jour une fois le défi fait)', 'Nouveau bouton en haut du menu : un thème de géographie différent chaque jour (le Sahel, les Balkans, les fleuves de Sibérie…), le même pour tout le monde', 'Une seule tentative par jour ; après le défi, classement du jour (précision, puis rapidité) et classement général (moyenne de tous tes défis)', 'Sans compte, le classement reste flouté', 'Plus de 100 défis en rotation, soit plus de trois mois sans répétition', 'Le défi se joue sur une seule page : la carte à gauche (4/5), le classement à droite (1/5)', 'Avant de commencer, la carte est floutée sur la région ; un décompte de 3 secondes surligne ce qui sera interrogé', 'Toute la région reste cliquable (autres pays, fleuves, reliefs…), même ce qui n’est pas interrogé', 'En fin de défi : barre d’XP et bouton vers le classement', 'Une fois le défi fait, le bouton du menu devient « Classement du défi du jour »']],
   ['Icônes', ['Les émojis sont remplacés par des icônes dessinées aux couleurs du site']],
   ['Jeu', ['Nouveau mode : le pays est coloré sur la carte, tu écris son nom', 'Complétion grisée du nom pendant la saisie (orthographe souple), comme Safari ou Google']],
   ['Révision', ['Explorer : le panneau latéral est toujours ouvert à l’arrivée, bouton de recentrage un peu plus à droite, et depuis le menu principal la planète continue sa rotation jusqu’à ce que vous la déplaciez', 'Carte plate dans Explorer : le monde entier reste visible et se recentre quand on ouvre ou replie le panneau, plus de bandeau noir', 'Entrée dans Explorer : la planète reste telle quelle (elle ne revient plus sur la France), comme au retour vers le menu', 'Capitales et métropoles : points plus discrets, de couleurs différentes ; les capitales s’affichent aussi avec la catégorie Pays', 'Surbrillance d’un pays légèrement teintée de bleu pour mieux le distinguer', 'Déplacements du globe plus fluides (calculs allégés pendant l’animation)', 'Surbrillance d’un élément nettement plus discrète (liseré clair, remplissage à peine visible)', 'Catégorie Capitales : les points apparaissent sur le globe et sont cliquables', 'Bouton du panneau latéral redessiné, avec une petite animation', 'La carte reste en Mercator', 'Bouton ⤢ : gros plan plein écran sur la sélection (régions et catégories)']],
@@ -4475,17 +4516,18 @@ const PTS = [100, 66, 33];
 const CLS = ['s3', 's2', 's1'];
 
 function startGame(st, only) {
-  G.st = st; G.limit = (st.limit || 0) * 60; G.pool = st.defi ? defiPool(only, st) : null; if (!st.defi) { window.DEFI_ON = false; $('#game').classList.remove('dfmode', 'dfpre', 'dfplay', 'dfcd', 'dfdone', 'dfframe'); }
+  G.st = st; G.limit = (st.limit || 0) * 60; G.pool = st.defi ? defiPool(only, st) : null; if (!st.defi) { window.DEFI_ON = false; window.DEFI_OVL = false; window.DEFI_KEEP = false; $('#game').classList.remove('dfmode', 'dfpre', 'dfplay', 'dfcd', 'dfdone', 'dfframe'); }
   G.scope = only ? only.slice() : st.daily ? dueList() : st.perso ? srcPick(st.src || 'smart', itemsFor(st.regions, st.cats), st.size === 0 ? 0 : (st.size || 20)) : itemsFor(st.regions, st.cats);
   gmap.smallSet = new Set(G.scope.filter(i => i.g.t === 'c').map(i => i.g.iso)); gmap.smallKey = null;
   G.cmodeEff = st.cats.includes('pays') ? 'tc' : (st.cmode || 'tc'); st.pmode = st.pmode || 'cc';
   if (!G.scope.length) return;
   resetEnd(); G.xp = 0; G.xp0 = Prof.load().xp; G.disc = new Set(); G.surv = !!st.survie && Prof.survieOk(); G.lives = G.surv ? 3 : 0; gmap.cancelTween(); leaveLearn(); G.done = new Map(); G.queue = shuffle(G.scope.map(i => i.id)); G.cur = null; G.locked = false; G.labelsOn = false; G.ended = false; G.learn = false; G.zonesOnly = G.scope.every(i => i.g.t === 'a');
   $('#b-labels').setAttribute('aria-pressed', 'false');
-  show('game');
+  if (!(st.defi && window.DEFI_OVL)) show('game');
   setMsg(null); hideReveal(); hidePop(); $('#ans').hidden = true; $('#sugg').hidden = true;
   $('#timer-l').hidden = !G.limit;
   requestAnimationFrame(() => {
+    if (st.defi) window.DEFI_KEEP = true;
     gmap.cb.relayout = redrawGame; gmap.cb.moved = hidePop; const keepT = st.defi && gmap.T && gmap.P && !gmap.gvOn ? { ...gmap.T } : null;
     gmap.setRegions(st.regions); if (keepT) { gmap.T = keepT; gmap.applyT(); }
     G.t0 = performance.now(); clearInterval(G.timer);
@@ -4671,12 +4713,14 @@ function later(fn, ms) { // ne s'exécute que si la même question est encore en
   const cur = G.cur;
   setTimeout(() => { if (!G.ended && G.cur === cur) fn(); }, ms);
 }
+function PA(...a) { return G.st && G.st.defi ? 0 : Prof.answer(...a); } // le défi du jour est à part : ni XP ni progression
+function PU(...a) { if (!(G.st && G.st.defi)) Prog.update(...a); }
 function award(ok, info) {
   const c = G.cur, it = c.it;
   if (ok) {
     const p = PTS[G.tries], cls = CLS[G.tries]; G.locked = true;
-    G.xp += Prof.answer(it, G.tries, performance.now() - (G.qT || 0));
-    G.done.set(it.id, { s: 3 - G.tries, p, tries: G.tries + 1 }); Prog.update(it, G.tries === 0 ? 'first' : 'retry');
+    G.xp += PA(it, G.tries, performance.now() - (G.qT || 0));
+    G.done.set(it.id, { s: 3 - G.tries, p, tries: G.tries + 1 }); PU(it, G.tries === 0 ? 'first' : 'retry');
     gmap.clearGroup(gmap.gCand); gmap.gCat.innerHTML = '';
     gmap.clearFx(); gmap.flashFound(it, cls);
     addDone(it, cls); renderKeep();
@@ -4687,7 +4731,7 @@ function award(ok, info) {
     G.tries++;
     if (loseLife(it)) return;
     if (G.tries >= 3) {
-      Prof.answer(it, -1); G.done.set(it.id, { s: 0, p: 0, tries: 3 }); Prog.update(it, 'fail');
+      PA(it, -1); G.done.set(it.id, { s: 0, p: 0, tries: 3 }); PU(it, 'fail');
       enterLearn(false); updateHud();
     } else { const ht = G.st.aid ? hintText(it, G.tries) : ''; setMsg((info || 'Raté') + ' · essai ' + (G.tries + 1) + '/3' + (ht ? ' · Indice : ' + ht : ''), 'bad'); }
   }
@@ -4770,7 +4814,7 @@ $('#ans').addEventListener('submit', e => {
 $('#b-skip').addEventListener('click', () => {
   const c = G.cur; if (!c || G.locked || G.ended) return;
   if (G.surv && loseLife(c.it)) return;
-  Prof.answer(c.it, -1); G.done.set(c.it.id, { s: 0, p: 0, tries: G.tries, skipped: true }); Prog.update(c.it, 'fail');
+  PA(c.it, -1); G.done.set(c.it.id, { s: 0, p: 0, tries: G.tries, skipped: true }); PU(c.it, 'fail');
   enterLearn(false); updateHud();
 });
 $('#b-quit').addEventListener('click', () => finishGame('quit'));
@@ -4832,7 +4876,7 @@ function endToggleCat(c, btn) {
 $('#end-recap').addEventListener('click', () => show('result'));
 $('#end-rank').addEventListener('click', () => { Defi.playing = false; show('home'); enterDefi(true); });
 function finishGame(reason) {
-  if (G.ended) return; G.ended = true; Loader.run(() => true, 1300, 3000, 0);
+  if (G.ended) return; G.ended = true; if (G.st && G.st.defi) return Defi.end(reason); Loader.run(() => true, 1300, 3000, 0);
   clearInterval(G.timer); G.timer = null; hideReveal(); hidePop();
   const el = (performance.now() - G.t0) / 1000, secs = G.limit ? Math.min(el, G.limit) : el, total = G.scope.length;
   const grp = { bad: [], mid: [], ok: [], na: [] }; let pts = 0;
@@ -4922,18 +4966,45 @@ const Defi = {
     } catch (er) { }
     this.paint();
   },
-  open(direct) { // un seul écran : carte à gauche, classement à droite ; direct = depuis la télé : pas de flou, le décompte démarre aussitôt
-    window.DEFI_ON = true; const k = this.cur(), dn = this.done(), g = $('#game');
-    clearInterval(G.timer); G.timer = null; resetEnd(); G.ended = false; G.cur = null; G.learn = false; G.locked = true; G.done = new Map(); G.pool = null; this.playing = false;
-    show('game'); g.classList.remove('dfplay', 'dfcd'); g.classList.add('dfmode'); g.classList.toggle('dfpre', !dn && !direct); g.classList.toggle('dfdone', dn);
-    if (direct && TV.rect && !dn) { const r = TV.rect; g.style.setProperty('--fx', r.l + 'px'); g.style.setProperty('--fy', r.t + 'px'); g.style.setProperty('--fw', r.w + 'px'); g.style.setProperty('--fh', r.h + 'px'); g.classList.add('dfframe'); $('#df-ttl').textContent = k.c.t; }
-    const dt = new Date(k.day + 'T12:00:00'); $('#df-kick').textContent = 'Défi du ' + dt.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-    $('#df-title').textContent = k.c.t;
-    const e = this.mine(); $('#df-mini').innerHTML = dn ? '<b>' + esc(k.c.t) + '</b><span>Ton score : ' + (e[0] / 10).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %' + (e[1] ? ' · ' + fmtTime(e[1]) : '') + '</span>' : '';
-    $('#df-go').hidden = dn; $('#df-go').disabled = false;
+  layout() { // cadre « vieille télé » : jamais plus grand que l'écran, titre remonté en haut
+    const g = $('#game'), vw = innerWidth, vh = innerHeight, top = vh < 520 ? 50 : 76, fw = Math.max(260, Math.min(vw * .92, 1020, (vh - top - 28) * 1.7595)), fh = fw / 1.7595;
+    g.style.setProperty('--fx', Math.round((vw - fw) / 2) + 'px'); g.style.setProperty('--fy', top + 'px'); g.style.setProperty('--fw', Math.round(fw) + 'px'); g.style.setProperty('--fh', Math.round(fh) + 'px');
+    if (gmap.gv && gmap.gvOn) { try { gmap.gv._pk = null; gmap.gv.resize(); } catch (e) { } }
+  },
+  openFrame() { // la télé EST l'écran de jeu : la carte plate du joueur, floutée tant que le défi n'est pas lancé
+    window.DEFI_ON = true; window.DEFI_OVL = true; window.DEFI_KEEP = false; const k = this.cur(), dn = this.done(), g = $('#game');
+    clearInterval(G.timer); G.timer = null; resetEnd(); G.ended = false; G.cur = null; G.learn = false; G.locked = true; G.done = new Map(); G.pool = null; this.playing = false; this.bid = null; gmap.defiPR = 0;
+    this.layout(); screens.game.hidden = false; $('#df-res').hidden = true; $('#df-side').style.display = '';
+    g.classList.remove('dfplay', 'dfcd', 'dfdone', 'dfres', 'dfpre', 'tvoff', 'tvon'); g.classList.add('dfmode', 'dfframe', dn ? 'dfres' : 'dfpre'); void g.offsetWidth; g.classList.add('tvon');
+    $('#df-ttl').textContent = k.c.t; $('#df-go').hidden = dn; $('#df-go').disabled = false; $('#df-go').textContent = 'Lancer';
     gmap.cancelTween(); gmap.cb.relayout = () => this.draw(); gmap.cb.moved = hidePop;
-    requestAnimationFrame(() => { gmap.setRegions([...new Set(k.items.flatMap(i => i.r))]); });
-    this.renderBoard(); this.flush();
+    clearTimeout(this._hp); this._hp = setTimeout(() => { if (window.DEFI_OVL) Hub.paused = true; }, 1400);
+    requestAnimationFrame(() => { gmap.setRegions(ALLR.slice()); if (dn) this.showRes(true); });
+    this.flush();
+  },
+  hideFrame() { // la télé s'éteint
+    const g = $('#game'); if (!window.DEFI_OVL) return; clearInterval(G.timer); G.timer = null; G.ended = true; this.playing = false; g.classList.remove('tvon'); g.classList.add('tvoff'); $('#df-res').hidden = true;
+    setTimeout(() => { screens.game.hidden = true; g.classList.remove('dfmode', 'dfframe', 'dfpre', 'dfcd', 'dfplay', 'dfdone', 'dfres', 'tvoff'); window.DEFI_ON = false; window.DEFI_OVL = false; window.DEFI_KEEP = false; gmap.defiPR = 0; try { gmap.clearAll(); } catch (e) { } }, 850);
+  },
+  showRes(first) { // une seule fenêtre : taux de réussite animé, puis le bouton vers le classement
+    const k = this.cur(), e = this.mine(), g = $('#game'), r = $('#df-res'), v = e ? e[0] / 10 : 0;
+    g.classList.remove('dfpre', 'dfcd', 'dfplay', 'dfdone'); g.classList.add('dfres'); gmap.defiPR = 0; try { gmap.clearAll(); } catch (er) { }
+    r.hidden = false; r.innerHTML = '<small>' + esc(k.c.t) + '</small><div class="df-pct"><b id="df-pct">0</b><span>%</span></div><div class="df-bar"><i id="df-bari"></i></div><span class="ob am" id="df-rkw"><button type="button" id="df-rk"><span>Voir le classement</span></button>' + cornersHTML() + '</span>';
+    $('#df-rk').addEventListener('click', () => this.showRank());
+    const el = $('#df-pct'), run = () => { const t0 = performance.now(), st = n => { const u = Math.min(1, (n - t0) / 1800), x = v * (1 - Math.pow(1 - u, 3)); if (!el.isConnected) return; el.textContent = x.toLocaleString('fr-FR', { maximumFractionDigits: u < 1 ? 0 : 1 }); if (u < 1) requestAnimationFrame(st); }; const b = $('#df-bari'); if (b) b.style.width = v + '%'; requestAnimationFrame(st); };
+    setTimeout(run, first ? 1300 : 250);
+  },
+  showRank() { // classement sur le tiers droit, la région interrogée à gauche
+    const g = $('#game'), st = $('#stage'); $('#df-res').hidden = true; g.classList.remove('dfres'); g.classList.add('dfdone');
+    gmap.defiPR = innerWidth > 700 ? Math.round(st.clientWidth / 3) : 0; this.bid = null; this.renderBoard(); this.flush();
+    if (gmap.gv && gmap.gvOn) { gmap.gv._pk = null; gmap.gv.resize(); } this.hl(); setTimeout(() => this.fit(true, 1000), 60);
+  },
+  end() { // fin de partie du défi : aucun XP, juste le résultat
+    clearInterval(G.timer); G.timer = null; hideReveal(); hidePop(); setMsg(null);
+    const el = (performance.now() - G.t0) / 1000, total = G.scope.length || 1; let pts = 0; for (const it of G.scope) { const d = G.done.get(it.id); if (d) pts += d.p; }
+    this.record(Math.round(pts / total * 10), el); this.playing = false; G.cur = null; $('#ans').hidden = true; $('#sugg').hidden = true;
+    gmap.cb.relayout = () => this.draw(); try { gmap.gCat.innerHTML = ''; gmap.clearGroup(gmap.gCand); gmap.clearWrong(); gmap.clearFx(); } catch (e) { }
+    this.showRes(); this.flush();
   },
   hl() { // surligne tout ce qui va être interrogé
     const m = gmap, items = this.cur().items;
@@ -4945,24 +5016,22 @@ const Defi = {
     const bx = items.map(it => m.itemBox(it)), med = v => { const q = v.slice().sort((p, r) => p - r); return q[q.length >> 1] || 0; }, mw = Math.max(med(bx.map(x => x[2] - x[0])), 1), mh = Math.max(med(bx.map(x => x[3] - x[1])), 1); // les très grands pays (ex. Russie) ne doivent pas dézoomer toute la région
     let b = [1e9, 1e9, -1e9, -1e9]; for (const x of bx) { if (bx.length > 3 && (x[2] - x[0] > mw * 2.6 || x[3] - x[1] > mh * 2.6)) continue; b = [Math.min(b[0], x[0]), Math.min(b[1], x[1]), Math.max(b[2], x[2]), Math.max(b[3], x[3])]; }
     if (b[0] > b[2]) for (const x of bx) b = [Math.min(b[0], x[0]), Math.min(b[1], x[1]), Math.max(b[2], x[2]), Math.max(b[3], x[3])];
-    if (b[0] < b[2]) m.tween(m.fitT(b, 40, 14, 1), anim, dur);
+    if (b[0] < b[2]) { if (m.gvOn) m.gv.flyBox(b, anim, dur); else m.tween(m.fitT(b, 40, 14, 1), anim, dur); }
   },
-  draw() { // carte du défi hors partie : en surbrillance une fois le défi terminé, floutée avant
-    if (!gmap.P || !$('#game').classList.contains('dfmode') || $('#game').classList.contains('dfplay')) return;
-    if ($('#game').classList.contains('dfdone')) this.hl(); else { gmap.clearAll(); } if (!$('#game').classList.contains('dfframe') || $('#game').classList.contains('dfdone')) this.fit(false);
+  draw() { // carte du défi hors partie
+    const g = $('#game'); if (!gmap.P || !g.classList.contains('dfmode') || g.classList.contains('dfplay') || g.classList.contains('dfcd')) return;
+    if (g.classList.contains('dfdone')) { this.hl(); this.fit(false); } else gmap.clearAll();
   },
-  start(fast) {
+  start() {
     const k = this.cur(); if (this.done() || !k.items.length) return;
-    const g = $('#game'); $('#df-go').disabled = true;
-    g.classList.remove('dfpre'); g.classList.add('dfcd'); this.hl();
-    const framed = g.classList.contains('dfframe'); if (framed && !fast) { try { gmap.tween(gmap.fitRegions(ALLR), false); } catch (e) { } } // vue d'ensemble pendant le décompte
-    let n = fast ? 1 : 3; const cd = $('#df-cd'); cd.textContent = fast ? '' : n;
+    const g = $('#game'); $('#df-go').disabled = true; g.classList.remove('dfpre'); g.classList.add('dfcd'); this.hl();
+    let n = 3; const cd = $('#df-cd'); cd.textContent = n;
     const iv = setInterval(() => {
-      n--; if (n > 0) { cd.textContent = n; if (n === 1 && framed) this.fit(true, 1000); return; } // dernière seconde : zoom fluide sur la région interrogée
+      n--; if (n > 0) { cd.textContent = n; if (n === 1) this.fit(true, 1000); return; } // dernière seconde : zoom fluide sur la région interrogée
       clearInterval(iv); g.classList.remove('dfcd'); g.classList.add('dfplay'); gmap.clearAll();
       const d = Prof.load(); d.defi = d.defi || {}; d.defi[k.day] = [0, 0, 0, 1]; Prof.save(); this.playing = true; // départ : sans fin de partie, le défi compte pour 0
       startGame({ mode: 'defi', defi: true, dtitle: k.c.t, regions: [...new Set(k.items.flatMap(i => i.r))], cats: [...new Set(k.items.map(i => i.c))], spelling: 'soft', pmode: 'cc', cmode: 'tc', limit: 0, perso: false, size: k.items.length, src: 'smart', qcm: false, aid: false, survie: false, discover: false }, k.items);
-    }, fast ? 250 : 1000);
+    }, 1000);
   },
   async renderBoard() {
     const box = $(this.bid || '#df-board'), on = Account.on(), dn = this.done(), sc = this.scope;
@@ -4987,7 +5056,9 @@ const Defi = {
     } catch (er) { const r = $('#df-rows'); if (r) r.innerHTML = '<p class="small">' + esc(er.message) + '</p>'; }
   }
 };
-$('#df-go').addEventListener('click', () => Defi.start());$('#df-back').addEventListener('click', () => { show('home'); switchTab('play'); S.step = 0; renderWiz(); });
+$('#df-go').addEventListener('click', () => Defi.start());$('#df-menu').addEventListener('click', () => leaveExplore());
+$('#df-rst').addEventListener('click', () => { Defi.reset(); Defi.openFrame(); });
+addEventListener('resize', () => { if (window.DEFI_OVL) Defi.layout(); });
 
 /* ============================================================
    Mode « Réviser »
