@@ -1230,6 +1230,22 @@ body:has(#game.dfframe:not(.tvoff):not([hidden])) #nm{opacity:0!important;pointe
 #game.dfframe.dfdone .df-side{left:auto;right:0;top:0;width:33.333%;height:100%;animation:none}
 @media (max-width:700px){#game.dfframe.dfdone .df-side{left:0;right:auto;top:48%;width:100%;height:52%}}
 .df-side .unlockbtn,.df-side .locked .btn{clip-path:none!important;width:calc(100% - 8px)!important;white-space:normal!important;box-sizing:border-box;margin:0 4px;text-align:center}
+
+/* PERF-CSS : plus aucun flou d'arrière-plan sur WebGL (très coûteux) ; fonds légèrement plus denses pour garder le même rendu */
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.v2-in{background:rgba(2,5,10,.74)}
+#lb .lb-in{background:rgba(2,5,10,.7)}
+.tv-ui .tv-sc,#tv-board{background:rgba(2,5,10,.72)}
+#game.dfdone .df-side{background:rgba(2,5,10,.88)}
+#ex-panel{background:rgba(3,6,12,.9)}
+#home.flatmap #nm-back-w,#home.flatmap .ex-ctl{background:rgba(3,6,12,.85)}
+.pill{background:rgba(6,12,22,.86)!important}
+html.lowfx .hg-sc,html.lowfx .tv-scan,html.lowfx #game.dfframe .stage::after{display:none}
+html.lowfx .mlhost::before{display:none}
+html.lowfx *{box-shadow:none!important}
+html.lowfx2 .mlmoon{display:none}
+@media (prefers-reduced-motion:reduce){html .mlmoon{display:none}}
+/* PERF-CSS-END */
 /* DEFI-OVL-END */
 /* DEFI-DA-END */
 
@@ -2765,7 +2781,7 @@ class MLGlobe {
       container: hv, style: { version: 8, projection: { type: 'globe' }, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#0a1f3a' } }],
         sky: { 'sky-color': '#1f5fc4', 'horizon-color': '#8fcaff', 'fog-color': '#bfe0ff', 'sky-horizon-blend': 0, 'horizon-fog-blend': 0, 'fog-ground-blend': 0, 'atmosphere-blend': 0 } },
       center: [10, 20], zoom: 1.6, minZoom: .6, maxZoom: 6, maxPitch: 0, pitchWithRotate: false, dragRotate: false, keyboard: false, doubleClickZoom: true, renderWorldCopies: false,
-      attributionControl: false, fadeDuration: 100, canvasContextAttributes: { antialias: true }, cancelPendingTileRequestsWhileZooming: true, maxTileCacheSize: 420
+      attributionControl: false, fadeDuration: 100, canvasContextAttributes: { antialias: (devicePixelRatio || 1) < 1.5, powerPreference: 'high-performance' }, pixelRatio: (window.PERF && PERF.lv >= 1) ? 1 : Math.min(devicePixelRatio || 1, 1.5), cancelPendingTileRequestsWhileZooming: true, maxTileCacheSize: 420
     });
     map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '' }), 'bottom-left');
     map.touchZoomRotate.disableRotation();
@@ -2810,7 +2826,7 @@ class MLGlobe {
     const a = (m.lng + 180) * R, ph = -m.lat * R, F = [Math.cos(ph) * Math.cos(a), Math.cos(ph) * Math.sin(a), Math.sin(ph)], U = [-Math.sin(ph) * Math.cos(a), -Math.sin(ph) * Math.sin(a), Math.cos(ph)], Rt = [F[1] * U[2] - F[2] * U[1], F[2] * U[0] - F[0] * U[2], F[0] * U[1] - F[1] * U[0]];
     const sc = Math.max((this.limb || 200) * 1.25, Math.hypot(w, h) / 2 / 1.6), cosMax = Math.cos(Math.min(3.14, Math.hypot(w, h) / sc)), cx = this.cx || w / 2, cy = this.cy || h / 2;
     const P = v => { const z = v[0] * F[0] + v[1] * F[1] + v[2] * F[2], th = Math.acos(Math.max(-1, Math.min(1, z))), sn = Math.sqrt(Math.max(1e-9, 1 - z * z)), px = v[0] * Rt[0] + v[1] * Rt[1] + v[2] * Rt[2], py = v[0] * U[0] + v[1] * U[1] + v[2] * U[2]; return [cx + px / sn * th * sc, cy - py / sn * th * sc, th]; };
-    const dpr = Math.min(devicePixelRatio || 1, 2); if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); } x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5); if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); } x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
     const k = .25, mx = mc.getContext('2d'); if (mc.width !== Math.round(w * k)) { mc.width = Math.round(w * k); mc.height = Math.round(h * k); } mx.setTransform(k, 0, 0, k, 0, 0); mx.clearRect(0, 0, w, h);
     const al = [.02, .022, .03, .042, .06]; let lastK = -1;
     for (const [lv, ring] of D.mw) { let ok = false; mx.beginPath(); let started = false, prev = null; for (let qi = 0; qi < ring.length; qi += 2) { const v = ring[qi], p = P(v); if (p[2] > 2.5) { started = false; continue; } if (!started) { mx.moveTo(p[0], p[1]); started = true; } else mx.lineTo(p[0], p[1]); ok = true; } if (ok) { mx.fillStyle = 'rgba(195,210,245,' + al[lv] + ')'; mx.fill(); } }
@@ -2947,7 +2963,7 @@ void main(){
     if (this._ml) return; this._ml = true; const t0 = performance.now(), R = Math.PI / 180, INC = 23 * R, ORB = this.orb || 4.2; let box = null; this._t0 = t0;
     const tick = () => {
       requestAnimationFrame(tick); const c = this.moon; if (!c || !this.ready || !this.host.isConnected || !this.host.offsetParent || this.flat) return; c.style.opacity = window.MOONHIDE ? '0' : '1'; if (window.MOONHIDE && c.style.opacity === '0' && (this._mh = (this._mh || 0) + 1) > 60) { if (this._gl) { this._gl.clearColor(0, 0, 0, 0); this._gl.clear(this._gl.COLOR_BUFFER_BIT); } return; } if (!window.MOONHIDE) this._mh = 0;
-      const gl = this._gl === undefined ? (this._gl = this.moonGLInit(c) || null) : this._gl, w = this.w, h = this.h, dpr = Math.min(devicePixelRatio || 1, 2), x = gl ? null : c.getContext('2d');
+      const gl = this._gl === undefined ? (this._gl = this.moonGLInit(c) || null) : this._gl, w = this.w, h = this.h, dpr = Math.min(devicePixelRatio || 1, window.__QMOON || 1), x = gl ? null : c.getContext('2d');
       if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); box = null; }
       if (gl) { gl.viewport(0, 0, c.width, c.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); } else { x.setTransform(dpr, 0, 0, dpr, 0, 0); if (box) x.clearRect(box[0], box[1], box[2], box[3]); box = null; }
       const mp = this.map, ctr = mp.getCenter(), lo = ctr.lng * R, la = ctr.lat * R, bg = (mp.getBearing ? mp.getBearing() : 0) * R, limb = this.limb || 0; if (limb < 20) return;
@@ -3842,6 +3858,25 @@ function show0(name) { for (const [k, el] of Object.entries(screens)) el.hidden 
 /* ============================================================
    Globe du menu : la planète (même modèle 3D, Lune, étoiles que le jeu) tourne seule à gauche
    ============================================================ */
+/* ---- régulateur de fluidité : mesure la durée des images de la planète et allège les effets si l'appareil peine (sans changer la DA) ---- */
+var PERF = {
+  lv: 0, n: 0, sum: 0, hold: 0,
+  init() { let v = 0; try { v = +localStorage.getItem('ec_perf') || 0; } catch (e) { } this.apply(v, null); },
+  apply(v, gv) {
+    this.lv = v; const d = document.documentElement; d.classList.toggle('lowfx', v >= 1); d.classList.toggle('lowfx2', v >= 2);
+    window.__QMOON = v >= 2 ? .6 : 1; window.MOONSLOW = v >= 2;
+    if (gv && gv.map && gv.map.setPixelRatio) { try { gv.map.setPixelRatio(v >= 1 ? 1 : Math.min(devicePixelRatio || 1, 1.5)); } catch (e) { } }
+    try { localStorage.setItem('ec_perf', String(v)); } catch (e) { }
+  },
+  sample(dt, gv) {
+    if (document.hidden || dt >= .1) { this.n = 0; this.sum = 0; return; }
+    if (this.hold > 0) { this.hold--; return; }
+    this.sum += dt; if (++this.n < 90) return;
+    const avg = this.sum / this.n; this.n = 0; this.sum = 0;
+    if (avg > .034 && this.lv < 2) { this.apply(this.lv + 1, gv); this.hold = 120; }
+  }
+};
+PERF.init();
 const Hub = {
   gm: null, on: false, raf: 0, lon: -25, last: 0, fail: false, ro: 0,
   init() {
@@ -3855,7 +3890,7 @@ const Hub = {
   start() {
     this.init(); if (!this.gm || this.on) return; this.on = true; this.last = performance.now();
     const tick = t => {
-      if (!this.on) return; this.raf = requestAnimationFrame(tick); if (this.paused) { this.last = t; return; } const gv = this.gm.gv, dt = Math.min(.1, (t - this.last) / 1000); this.last = t; if (!gv || !gv.ready || !gv.host.offsetParent) return;
+      if (!this.on) return; this.raf = requestAnimationFrame(tick); if (this.paused) { this.last = t; return; } const gv = this.gm.gv, dt = Math.min(.1, (t - this.last) / 1000); this.last = t; if (!gv || !gv.ready || !gv.host.offsetParent) return; PERF.sample(dt, gv);
       this.spd = (this.spd == null ? 1 : this.spd) + ((this.tg ? 0 : 1) - (this.spd == null ? 1 : this.spd)) * (1 - Math.exp(-dt * 4)); if (!this.fc) this.lon += dt * 4 * this.spd; else { let dl = this.fc.lon - this.lon; dl = ((dl + 540) % 360) - 180; this.lon += dl * (1 - Math.exp(-dt * 3)); } const la0 = 17 + 11 * Math.sin(t / 11000); if (this.latc == null) this.latc = la0; this.latc += ((this.fc ? this.fc.lat : la0) - this.latc) * (1 - Math.exp(-dt * 3)); const lat = this.latc, w = gv.host.clientWidth || 800, hh = gv.host.clientHeight || 600, cl = (this.lon = this.lon % 360) > 180 ? this.lon - 360 : this.lon,
         port = w < hh * .9, tg = this.tg, ex = tg ? tg(w, hh) : null, d0 = port ? Math.min(w * 1.15, hh * .62) : Math.min(hh * 1.12, w * .78), X0 = w * (port ? .66 : .7), Y0 = hh * (port ? .74 : .68), kk = 1 - Math.exp(-dt * (this.tgRate || 5));
       if (!this.cu) this.cu = { d: d0, X: X0, Y: Y0 }; const T0 = ex || { d: d0, X: X0, Y: Y0 }; for (const q of ['d', 'X', 'Y']) this.cu[q] += (T0[q] - this.cu[q]) * kk;
@@ -4274,11 +4309,12 @@ setNM(true);
 /* ============================================================
    Partie
    ============================================================ */
-const NEWS = { v: '2026-12-17a', date: '17 décembre 2026', t: 'Version 2', items: [
+const NEWS = { v: '2026-12-17b', date: '17 décembre 2026', t: 'Version 2', items: [
   ['Compte', ['Nouveau bouton dans ton compte pour revenir à l’ancienne version, et la rechanger à tout moment', 'Le bouton de changement de version est présent avec ou sans compte', 'Le compte a sa propre page, uniquement le compte (profil, mot de passe, classement, synchronisation)']],
   ['Statistiques', ['Nouvelle page dédiée à ta progression : niveau, série, objectif du jour, catégories, maîtrise par région, badges', 'Nouvelle direction artistique, dans l’esprit du classement', 'La planète tourne en fond derrière les pages ; un clic à côté ramène au menu (corrigé)']],
   ['Menu', ['Écran de chargement de la planète quand on clique sur Menu depuis l’écran de résultats (plus à la fin de la partie)']],
   ['Défi du jour', ['La télé affiche progressivement son contenu en s’ouvrant (et le retire en se fermant) ; le défi du jour s’ouvre directement sur le menu principal : la télé s’allume et la planète continue de tourner derrière (plus d’animation de caméra)']],
+  ['Performances', ['Fluidité retravaillée : résolution de la planète adaptée à l’écran, flous d’arrière-plan supprimés, et réglage automatique qui allège les effets si l’appareil peine (même design)']],
   ['Design', ['Menu Jouer / Personnaliser, boutons, cartes de jeu, écran de fin et résultats : même direction artistique que le reste (traits fins métalliques, police mono, accents ambre)', 'La progression n’est plus dans le menu Jouer : elle a sa page Statistiques']],
  ] };
 /* Icônes dessinées pour le site : trait encre, une couleur propre à chacune. Les émojis du texte sont remplacés automatiquement. */
