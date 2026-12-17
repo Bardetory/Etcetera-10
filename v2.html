@@ -1062,10 +1062,10 @@ h1,h2,h3{letter-spacing:.02em;font-weight:700}
 .df-cd{font-family:"Barlow Condensed",sans-serif!important;font-weight:600;color:#ffb347!important;text-shadow:0 0 40px rgba(255,179,71,.55)!important}
 #game.dfmode #g-map{display:none!important}
 
-#home.dfgo .mlhost{transform:translate3d(-105vw,0,0)!important;transition:transform 3.4s cubic-bezier(.45,0,.2,1);will-change:transform}
+#home.dfgo .mlhost{transform:translate3d(-150vw,-34vh,0) scale(.3)!important;transition:transform 3.8s cubic-bezier(.6,0,.25,1);will-change:transform}
 #home.dfgo.dfinst .mlhost{transition:none}
 #home.dfgo .mlmoon{opacity:0!important;transition:opacity .9s ease}
-#home.dfgo.exout .mlhost{transform:none!important;transition:transform 1.8s cubic-bezier(.45,0,.2,1)}
+#home.dfgo.exout .mlhost{transform:none!important;transition:transform 2.4s cubic-bezier(.3,0,.2,1)}
 
 .tv-top{flex-wrap:nowrap}
 .tv-top span{overflow:visible!important;text-overflow:clip!important;white-space:normal;text-align:center;text-wrap:balance;min-width:0}
@@ -3823,7 +3823,7 @@ function launchDaily() {
    Navigation
    ============================================================ */
 const screens = { home: $('#home'), game: $('#game'), result: $('#result'), globe: $('#globe') };
-function show(name) { const _pv = (Object.entries(screens).find(([k, el]) => !el.hidden) || [])[0]; show0(name); if (name === 'home' && _pv === 'game') Loader.run(() => { if (!MLGlobe.ok() || Hub.fail) return true; const g = Hub.gm && Hub.gm.gv; return !!(g && g.ready && g.map.loaded() && g.map.areTilesLoaded()); }, 1800, 12000, 700); }
+function show(name) { const _pv = (Object.entries(screens).find(([k, el]) => !el.hidden) || [])[0]; show0(name); if (name === 'home' && _pv === 'result') Loader.run(() => { if (!MLGlobe.ok() || Hub.fail) return true; const g = Hub.gm && Hub.gm.gv; return !!(g && g.ready && g.map.loaded() && g.map.areTilesLoaded()); }, 1800, 12000, 700); }
 function show0(name) { for (const [k, el] of Object.entries(screens)) el.hidden = k !== name; if (name !== 'game') { window.DEFI_ON = false; window.DEFI_OVL = false; window.DEFI_KEEP = false; } if (name !== 'game') $('#game').classList.remove('dfmode', 'dfpre', 'dfplay', 'dfcd', 'dfdone', 'dfframe'); window.scrollTo(0, 0); if (name === 'home') { setNM(true); } else { $('#home').classList.remove('dfgo'); Hub.stop(); } }
 
 
@@ -4244,7 +4244,7 @@ function enterDefi(instant) {
   const open = () => { h.classList.remove('nmon'); h.classList.add('tvon'); $('#nm').classList.remove('out'); Defi.openFrame(); }, W = () => innerWidth;
   window.MOONHIDE = true; Hub.mf = 0; if (instant) h.classList.add('dfinst'); h.classList.add('dfgo');
   if (instant) { h.classList.remove('nmon'); h.classList.add('tvon', 'dfgo'); Hub.start(); setTimeout(() => Defi.openFrame(), 500); return; }
-  $('#nm').classList.add('out'); setTimeout(open, 3300);
+  $('#nm').classList.add('out'); setTimeout(open, 3900);
 }
 const goTab = t => { setNM(false); switchTab(t); };
 $('#nm-play').addEventListener('click', quickPlay);
@@ -4267,7 +4267,8 @@ setNM(true);
 const NEWS = { v: '2026-12-17a', date: '17 décembre 2026', t: 'Version 2', items: [
   ['Compte', ['Nouveau bouton dans ton compte pour revenir à l’ancienne version, et la rechanger à tout moment', 'Le bouton de changement de version est présent avec ou sans compte', 'Le compte a sa propre page, uniquement le compte (profil, mot de passe, classement, synchronisation)']],
   ['Statistiques', ['Nouvelle page dédiée à ta progression : niveau, série, objectif du jour, catégories, maîtrise par région, badges', 'Nouvelle direction artistique, dans l’esprit du classement', 'La planète tourne en fond derrière les pages ; un clic à côté ramène au menu (corrigé)']],
-  ['Menu', ['Écran de chargement de la planète quand on revient d’une partie au menu']],
+  ['Menu', ['Écran de chargement de la planète quand on clique sur Menu depuis l’écran de résultats (plus à la fin de la partie)']],
+  ['Défi du jour', ['Nouvelle animation d’entrée : la planète s’éloigne en rapetissant vers le fond de l’espace, plus lente, puis la télé s’allume']],
   ['Design', ['Menu Jouer / Personnaliser, boutons, cartes de jeu, écran de fin et résultats : même direction artistique que le reste (traits fins métalliques, police mono, accents ambre)', 'La progression n’est plus dans le menu Jouer : elle a sa page Statistiques']],
  ] };
 /* Icônes dessinées pour le site : trait encre, une couleur propre à chacune. Les émojis du texte sont remplacés automatiquement. */
@@ -5030,7 +5031,7 @@ function endToggleCat(c, btn) {
 $('#end-recap').addEventListener('click', () => show('result'));
 $('#end-rank').addEventListener('click', () => { Defi.playing = false; show('home'); enterDefi(true); });
 function finishGame(reason) {
-  if (G.ended) return; G.ended = true; if (G.st && G.st.defi) return Defi.end(reason); Loader.run(() => true, 1300, 3000, 0);
+  if (G.ended) return; G.ended = true; if (G.st && G.st.defi) return Defi.end(reason);
   clearInterval(G.timer); G.timer = null; hideReveal(); hidePop();
   const el = (performance.now() - G.t0) / 1000, secs = G.limit ? Math.min(el, G.limit) : el, total = G.scope.length;
   const grp = { bad: [], mid: [], ok: [], na: [] }; let pts = 0;
