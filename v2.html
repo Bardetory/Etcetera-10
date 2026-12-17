@@ -1121,7 +1121,7 @@ body:has(#game.dfframe:not([hidden])) #nm-back-w{display:none!important}
 .df-side .unlockbtn{white-space:normal!important;width:100%!important;box-sizing:border-box;text-align:center}
 
 /* V2P : panneaux Statistiques / Compte (DA du classement) */
-#v2p{position:fixed;inset:0;z-index:30;background:rgba(2,5,10,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:"IBM Plex Mono",ui-monospace,monospace;color:#dfe6ee;opacity:0;transition:opacity .35s}
+#v2p{position:fixed;inset:0;z-index:30;background:rgba(2,5,10,.12);font-family:"IBM Plex Mono",ui-monospace,monospace;color:#dfe6ee;opacity:0;transition:opacity .35s}
 #v2p.on{opacity:1}#v2p[hidden]{display:none}
 .v2-back{position:absolute;z-index:3;left:max(16px,env(safe-area-inset-left,0px));top:max(16px,env(safe-area-inset-top,0px));background:rgba(2,5,10,.6);border:1px solid #8d98a5;color:#dfe6ee;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase;padding:9px 14px;cursor:pointer;border-radius:0}
 .v2-back:hover{border-color:#ffb347;color:#ffb347}
@@ -1129,7 +1129,7 @@ body:has(#game.dfframe:not([hidden])) #nm-back-w{display:none!important}
 .v2-frame::before,.v2-frame::after{content:"";position:absolute;left:14px;right:14px;height:1px;background:linear-gradient(90deg,#5b6570,#aeb8c3 50%,#5b6570);opacity:.55;z-index:2;pointer-events:none}
 .v2-frame::before{top:0}.v2-frame::after{bottom:0}
 .v2-frame .cn{position:absolute;z-index:3;pointer-events:none;overflow:visible}.v2-frame .cn path{stroke-dasharray:90;stroke-dashoffset:0}
-.v2-in{position:absolute;inset:0;overflow:auto;padding:22px 26px 20px;background:rgba(2,5,10,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);scrollbar-width:thin;scrollbar-color:#3b4652 transparent}
+.v2-in{position:absolute;inset:0;overflow:auto;padding:22px 26px 20px;background:rgba(2,5,10,.58);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);scrollbar-width:thin;scrollbar-color:#3b4652 transparent}
 #v2p section{padding:18px 0;border-top:1px solid rgba(255,255,255,.08)}
 #v2p section:first-of-type{border-top:0;padding-top:6px}
 #v2p h3,#v2p h4,#v2p summary,#v2p .h3{margin:0 0 12px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:#7f8a96;display:flex;align-items:baseline;gap:10px}
@@ -1188,6 +1188,8 @@ body:has(#game.dfframe:not([hidden])) #nm-back-w{display:none!important}
 #v2p .seg button[aria-pressed=true],#v2p .thm[aria-pressed=true]{border-color:#ffb347!important;color:#ffb347!important}
 #v2p .thms,#v2p .seg{display:flex;flex-wrap:wrap;gap:8px}
 #v2p .sheet{z-index:40}
+#nm{transition:opacity .35s}
+body:has(#v2p:not([hidden])) #nm{opacity:0!important;pointer-events:none!important}
 /* DEFI-OVL-END */
 /* DEFI-DA-END */
 
@@ -3793,7 +3795,8 @@ function launchDaily() {
    Navigation
    ============================================================ */
 const screens = { home: $('#home'), game: $('#game'), result: $('#result'), globe: $('#globe') };
-function show(name) { for (const [k, el] of Object.entries(screens)) el.hidden = k !== name; if (name !== 'game') { window.DEFI_ON = false; window.DEFI_OVL = false; window.DEFI_KEEP = false; } if (name !== 'game') $('#game').classList.remove('dfmode', 'dfpre', 'dfplay', 'dfcd', 'dfdone', 'dfframe'); window.scrollTo(0, 0); if (name === 'home') { setNM(true); } else { $('#home').classList.remove('dfgo'); Hub.stop(); } }
+function show(name) { const _pv = (Object.entries(screens).find(([k, el]) => !el.hidden) || [])[0]; show0(name); if (name === 'home' && _pv === 'game') Loader.run(() => { if (!MLGlobe.ok() || Hub.fail) return true; const g = Hub.gm && Hub.gm.gv; return !!(g && g.ready && g.map.loaded() && g.map.areTilesLoaded()); }, 1800, 12000, 700); }
+function show0(name) { for (const [k, el] of Object.entries(screens)) el.hidden = k !== name; if (name !== 'game') { window.DEFI_ON = false; window.DEFI_OVL = false; window.DEFI_KEEP = false; } if (name !== 'game') $('#game').classList.remove('dfmode', 'dfpre', 'dfplay', 'dfcd', 'dfdone', 'dfframe'); window.scrollTo(0, 0); if (name === 'home') { setNM(true); } else { $('#home').classList.remove('dfgo'); Hub.stop(); } }
 
 
 /* ============================================================
@@ -4235,7 +4238,8 @@ setNM(true);
    ============================================================ */
 const NEWS = { v: '2026-12-17a', date: '17 décembre 2026', t: 'Version 2', items: [
   ['Compte', ['Nouveau bouton dans ton compte pour revenir à l’ancienne version, et la rechanger à tout moment', 'Le bouton de changement de version est présent avec ou sans compte', 'Le compte a sa propre page, uniquement le compte (profil, mot de passe, classement, synchronisation)']],
-  ['Statistiques', ['Nouvelle page dédiée à ta progression : niveau, série, objectif du jour, catégories, maîtrise par région, badges', 'Nouvelle direction artistique, dans l’esprit du classement']],
+  ['Statistiques', ['Nouvelle page dédiée à ta progression : niveau, série, objectif du jour, catégories, maîtrise par région, badges', 'Nouvelle direction artistique, dans l’esprit du classement', 'La planète tourne en fond derrière les pages ; un clic à côté ramène au menu']],
+  ['Menu', ['Écran de chargement de la planète quand on revient d’une partie au menu']],
  ] };
 /* Icônes dessinées pour le site : trait encre, une couleur propre à chacune. Les émojis du texte sont remplacés automatiquement. */
 /* ============================================================
@@ -4540,6 +4544,7 @@ const V2P = {
     if ($('#v2p')) return;
     document.body.insertAdjacentHTML('beforeend', '<div id="v2p" hidden><button class="v2-back" id="v2-back" type="button">‹ Menu</button><div class="v2-frame"><div class="v2-in"><div class="lb-h"><span id="v2-sub"></span><b id="v2-ttl"></b></div><div id="v2-body"></div></div>' + lbCorners() + '</div></div>');
     $('#v2-back').addEventListener('click', () => this.close());
+    $('#v2p').addEventListener('click', e => { if (!e.target.closest('.v2-frame,.v2-back,.sheet')) this.close(); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && this.kind && !$('#rk-sheet') && $('#news').hidden) this.close(); });
   },
   open(kind) {
