@@ -2,6 +2,7 @@
 <html lang="fr"><head>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content">
 <meta charset="utf-8">
+<script>(function(){try{var q=new URLSearchParams(location.search).get('ui');if(q==='new'||q==='old')localStorage.setItem('ec_ui',q);if(localStorage.getItem('ec_ui')!=='new'&&location.protocol!=='file:'){location.replace('/'+location.hash);}}catch(e){}})();</script>
 <title>Etcetera /10</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1118,6 +1119,75 @@ h1,h2,h3{letter-spacing:.02em;font-weight:700}
 @media (max-width:700px){#game.dfframe.dfdone .df-side{left:0;top:48%;width:100%;height:52%}.df-res{left:0;top:0;width:100%;height:100%}}
 body:has(#game.dfframe:not([hidden])) #nm-back-w{display:none!important}
 .df-side .unlockbtn{white-space:normal!important;width:100%!important;box-sizing:border-box;text-align:center}
+
+/* V2P : panneaux Statistiques / Compte (DA du classement) */
+#v2p{position:fixed;inset:0;z-index:30;background:rgba(2,5,10,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:"IBM Plex Mono",ui-monospace,monospace;color:#dfe6ee;opacity:0;transition:opacity .35s}
+#v2p.on{opacity:1}#v2p[hidden]{display:none}
+.v2-back{position:absolute;z-index:3;left:max(16px,env(safe-area-inset-left,0px));top:max(16px,env(safe-area-inset-top,0px));background:rgba(2,5,10,.6);border:1px solid #8d98a5;color:#dfe6ee;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase;padding:9px 14px;cursor:pointer;border-radius:0}
+.v2-back:hover{border-color:#ffb347;color:#ffb347}
+.v2-frame{position:absolute;left:50%;transform:translateX(-50%);top:66px;bottom:16px;width:min(900px,calc(100vw - 24px))}
+.v2-frame::before,.v2-frame::after{content:"";position:absolute;left:14px;right:14px;height:1px;background:linear-gradient(90deg,#5b6570,#aeb8c3 50%,#5b6570);opacity:.55;z-index:2;pointer-events:none}
+.v2-frame::before{top:0}.v2-frame::after{bottom:0}
+.v2-frame .cn{position:absolute;z-index:3;pointer-events:none;overflow:visible}.v2-frame .cn path{stroke-dasharray:90;stroke-dashoffset:0}
+.v2-in{position:absolute;inset:0;overflow:auto;padding:22px 26px 20px;background:rgba(2,5,10,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);scrollbar-width:thin;scrollbar-color:#3b4652 transparent}
+#v2p section{padding:18px 0;border-top:1px solid rgba(255,255,255,.08)}
+#v2p section:first-of-type{border-top:0;padding-top:6px}
+#v2p h3,#v2p h4,#v2p summary,#v2p .h3{margin:0 0 12px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:#7f8a96;display:flex;align-items:baseline;gap:10px}
+#v2p h3 small{color:#ffb347;letter-spacing:.1em}
+#v2p small,#v2p .small{font-size:11px;color:#7f8a96;letter-spacing:.04em;line-height:1.5}
+.s-lvl{display:flex;gap:24px;align-items:center}
+.s-big{display:flex;flex-direction:column;align-items:center;min-width:92px}
+.s-big b{font:600 76px/1 "Barlow Condensed",sans-serif;color:#ffb347;text-shadow:0 0 30px rgba(255,179,71,.35)}
+.s-big small{letter-spacing:.3em;text-transform:uppercase}
+.s-xp{flex:1;display:grid;gap:8px}.s-t{font:600 22px "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.sbar{height:3px;background:rgba(255,255,255,.1);display:flex;overflow:hidden}.sbar i{display:block;height:100%}
+.sbar.xp i{background:#ffb347;box-shadow:0 0 10px rgba(255,179,71,.6)}
+.s-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.s-kpi div{border:1px solid rgba(255,255,255,.1);padding:12px 14px;display:grid;gap:4px}
+.s-kpi b{font:600 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em}.s-kpi b i{font-style:normal;font-size:18px;color:#7f8a96}
+.s-kpi small{letter-spacing:.2em;text-transform:uppercase;font-size:10px}
+.s-chips{display:flex;flex-wrap:wrap;gap:8px}.s-chips span{border:1px solid rgba(255,255,255,.14);padding:5px 10px;font-size:11px;letter-spacing:.06em}
+.s-leg{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7f8a96}
+.s-leg i{display:inline-block;width:8px;height:8px;margin-right:6px}
+.srow{display:grid;grid-template-columns:150px 1fr 70px;gap:14px;align-items:center;padding:7px 0;font-size:12px;letter-spacing:.04em}
+.srow small{text-align:right}
+.s-note{margin:0 0 12px;font-size:11px;color:#7f8a96}
+.s-reg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.s-r{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:8px;padding:12px 14px;border:1px solid rgba(255,255,255,.1);transition:border-color .2s}
+.s-r:hover:not(.lock){border-color:#ffb347}.s-r.lock{opacity:.4;cursor:default}
+.s-rt{display:flex;align-items:center;gap:8px;font-size:12px}.s-rt i{width:7px;height:7px;border-radius:50%}.s-rt b{font-weight:500;letter-spacing:.06em;flex:1}.s-rt em{font-style:normal;color:#ffb347;letter-spacing:.1em}
+.s-bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.s-bdg div{border:1px solid rgba(255,255,255,.08);padding:12px;display:grid;gap:4px;justify-items:start;opacity:.38;filter:grayscale(1)}
+.s-bdg div.on{opacity:1;filter:none;border-color:rgba(255,179,71,.5)}
+.s-bdg b{font-weight:500;font-size:12px;letter-spacing:.06em}.s-bdg small{font-size:10px}
+@media (max-width:640px){.s-lvl{flex-direction:column;align-items:flex-start}.srow{grid-template-columns:110px 1fr 54px;gap:8px}.s-kpi{grid-template-columns:1fr}}
+/* compte : on restyle l'existant */
+#v2p #pane-rank{display:flex;flex-direction:column;gap:0}
+#v2p #rk-back{display:none}#v2p #pane-rank>div:first-child:has(#rk-back){display:none}
+#v2p .card{background:transparent!important;border:0!important;border-top:1px solid rgba(255,255,255,.08)!important;box-shadow:none!important;clip-path:none!important;border-radius:0!important;padding:18px 0!important;margin:0!important}
+#v2p .card::before,#v2p .card::after{display:none!important}
+#v2p .card:first-child{border-top:0!important}
+#v2p .ti{display:none}
+#v2p .acgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media (max-width:640px){#v2p .acgrid{grid-template-columns:1fr}}
+#v2p .actile{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+#v2p label{display:grid;gap:6px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#7f8a96;margin-bottom:10px}
+#v2p input:not([type=checkbox]):not([type=file]),#v2p textarea{background:rgba(255,255,255,.04)!important;border:1px solid #3b4652!important;border-radius:0!important;color:#dfe6ee!important;font:400 13px "IBM Plex Mono",monospace!important;letter-spacing:.04em;padding:10px 12px!important;box-shadow:none!important;text-transform:none}
+#v2p input:focus,#v2p textarea:focus{outline:0;border-color:#ffb347!important}
+#v2p .btn{background:transparent!important;border:1px solid #8d98a5!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important;color:#dfe6ee!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.18em;text-transform:uppercase;padding:9px 14px!important;cursor:pointer}
+#v2p .btn:hover{border-color:#ffb347!important;color:#ffb347!important}
+#v2p .btn.pri{border-color:#ffb347!important;color:#ffb347!important}
+#v2p .pio{display:flex;flex-wrap:wrap;gap:10px}
+#v2p .chk{display:flex;grid-auto-flow:column;align-items:center;gap:10px;text-transform:none;letter-spacing:.04em;font-size:12px;color:#dfe6ee}
+#v2p .rkmsg{margin:10px 0 0;font-size:11px;color:#7f8a96}#v2p .rkmsg.err{color:#e0524a}
+#v2p .rklinks a{color:#ffb347}
+#v2p .reccode{font:600 24px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:#ffb347;padding:12px 0}
+#v2p summary{cursor:pointer;margin:0;list-style:none}#v2p summary::-webkit-details-marker{display:none}
+#v2p details[open] summary{margin-bottom:14px}
+#v2p .prefrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;font-size:12px}
+#v2p .seg button,#v2p .thm{background:transparent!important;border:1px solid #3b4652!important;border-radius:0!important;color:#cfd7e0!important;font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.1em;padding:7px 11px!important;cursor:pointer;box-shadow:none!important}
+#v2p .seg button[aria-pressed=true],#v2p .thm[aria-pressed=true]{border-color:#ffb347!important;color:#ffb347!important}
+#v2p .thms,#v2p .seg{display:flex;flex-wrap:wrap;gap:8px}
+#v2p .sheet{z-index:40}
 /* DEFI-OVL-END */
 /* DEFI-DA-END */
 
@@ -3262,7 +3332,7 @@ const Account = {
     renderStrip(); try { Defi.flush(); } catch (e) { }
     if (this.on() && !this.load().av && !this._ft) { this._ft = 1; try { const j = await this.api('profile', { avatar: randFlag() }); const s2 = this.load(); s2.av = j.user.av || ''; this.save(); renderStrip(); if (!$('#pane-rank').hidden) renderRank(); } catch (e) { } }
   },
-  refreshViews() { try { renderStrip(); if ($('#pane-prog')) renderProg(); if (!$('#pane-rank').hidden) renderRank(); } catch (e) { } },
+  refreshViews() { try { renderStrip(); if ($('#pane-prog')) renderProg(); if (!$('#pane-rank').hidden) renderRank(); if (V2P.kind === 'stats') renderStats(); } catch (e) { } },
   async logout() { try { await this.api('logout', {}); } catch (e) { } this.load().token = ''; this.save(); }
 };
 /* ---- score de maîtrise : acquis × précision × régularité (0 à 1000), par région et pour le monde ---- */
@@ -3338,8 +3408,12 @@ function renderRank() {
       '<div class="sheetsub"><span></span>ou choisis le drapeau d’un pays<span></span></div><input class="srch" id="rk-fq" type="search" placeholder="Rechercher un pays…" autocomplete="off" aria-label="Rechercher un drapeau">' +
       '<div class="flgrid">' + fl.map(x => '<button type="button" class="flb' + (st.av === 'flag:' + x.c ? ' on' : '') + '" data-fl="' + x.c + '" data-q="' + esc(fold(x.n)) + '" title="' + esc(x.n) + '"><img alt="" loading="lazy" src="' + flagURL(x.c) + '"><small>' + esc(x.n) + '</small></button>').join('') + '</div></div></div>';
   }
+  h += '<div class="card v2ver"><h3 class="h3">Version du site</h3><p class="small">Tu utilises la nouvelle version. Tu peux revenir à l’ancienne à tout moment, ta progression et ton compte sont conservés.</p><div class="pio"><button class="btn" id="rk-ui" type="button">Revenir à l’ancienne version</button></div></div>';
+  h += '<details class="card v2pref" id="v2-prefd"' + (rk.prefOpen ? ' open' : '') + '><summary>Préférences et sauvegarde</summary><div id="v2-pref"></div></details>';
   p.innerHTML = h;
-  $('#rk-back').addEventListener('click', () => { S.step = 0; switchTab('play'); renderWiz(false); });
+  $('#rk-back').addEventListener('click', () => V2P.close());
+  $('#rk-ui').addEventListener('click', () => { try { localStorage.setItem('ec_ui', 'old'); } catch (e) { } location.href = '/'; });
+  prefInto($('#v2-pref')); $('#v2-prefd').addEventListener('toggle', e => { rk.prefOpen = e.target.open; });
   const cp = $('#rk-copy'); if (cp) cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(rk.rec); cp.textContent = 'Copié ✓'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#rk-code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } });
   const ok = $('#rk-ok'); if (ok) ok.addEventListener('click', () => { rk.rec = null; renderRank(); });
   $$('[data-m]', p).forEach(a => a.addEventListener('click', e => { e.preventDefault(); rk.mode = a.dataset.m; renderRank(); }));
@@ -3388,7 +3462,7 @@ function meHTML() {
 }
 function bindBoard(w) {
   if (Account.on()) { $$('[data-sc]', w).forEach(b => b.addEventListener('click', () => { rk.scope = b.dataset.sc; $$('[data-sc]', w).forEach(x => x.setAttribute('aria-pressed', x === b)); loadBoard(); })); loadBoard(); }
-  else { const j = $('#rk-join', w); if (j) j.addEventListener('click', () => { rk.mode = 'register'; switchTab('rank'); }); }
+  else { const j = $('#rk-join', w); if (j) j.addEventListener('click', () => { rk.mode = 'register'; V2P.open('acct'); }); }
 }
 async function rkSubmit() {
   const m = rk.mode, msg = (t, bad) => { const e = $('#rk-msg'); e.textContent = t; e.classList.toggle('err', !!bad); }, btn = $('#rk-go'), u = $('#rk-u').value.trim(), pw = $('#rk-p').value;
@@ -4109,7 +4183,7 @@ function renderLb() {
   $('#wiz').innerHTML = ''; const b = $('#lb-body'); b.innerHTML = '<div class="lb-h"><span>Classement</span><b id="lb-sc">' + LBSHORT[rk.scope || 'w'] + '</b></div>' + boardCardHTML(); bindBoard(b);
   $$('#lb .cn').forEach(x => x.remove()); $('#lb').insertAdjacentHTML('beforeend', lbCorners());
   $$('[data-sc]', b).forEach(x => { const id = x.dataset.sc; x.innerHTML = '<i class="rd" style="background:' + (id === 'w' ? '#dfe6ee' : RCOL[id]) + '"></i>' + LBSHORT[id]; x.addEventListener('click', () => { Hub.setScope(id); $('#lb-sc').textContent = LBSHORT[id]; x.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }); });
-  const j = $('#rk-join', b); if (j) { const n = j.cloneNode(true); j.replaceWith(n); n.addEventListener('click', () => { setNM(false); rk.mode = 'register'; switchTab('rank'); }); }
+  const j = $('#rk-join', b); if (j) { const n = j.cloneNode(true); j.replaceWith(n); n.addEventListener('click', () => { rk.mode = 'register'; V2P.open('acct'); }); }
 }
 const TV = { day: null, img: null, tm: 0, draw() { // la planète, projetée en Mercator, sur l'écran
     const cv = $('#tv-map'), c = cv.getContext('2d'), W = cv.width, H = cv.height, go = im => { const sw = im.naturalWidth, sh = im.naturalHeight, y0 = Math.log(Math.tan(Math.PI / 4 + 78 * Math.PI / 360)), y1 = Math.log(Math.tan(Math.PI / 4 - 60 * Math.PI / 360));
@@ -4144,12 +4218,12 @@ function enterDefi(instant) {
 const goTab = t => { setNM(false); switchTab(t); };
 $('#nm-play').addEventListener('click', quickPlay);
 $('#nm-perso').addEventListener('click', () => { S.step = 0; goTab('play'); });
-$('#nm-stat').addEventListener('click', () => { setNM(false); switchTab('play'); openProg(); });
+$('#nm-stat').addEventListener('click', () => V2P.open('stats'));
 $('#nm-exp').addEventListener('click', enterExplore);
 $('#nm-rank').addEventListener('click', enterRank);
 $('#nm-def').addEventListener('click', () => enterDefi());
 $('#nm-bell').addEventListener('click', () => $('#news-btn').click());
-$('#nm-prof').addEventListener('click', () => { setNM(false); switchTab('rank'); });
+$('#nm-prof').addEventListener('click', () => V2P.open('acct'));
 $('#nm-back').addEventListener('click', leaveExplore);
 $('#ex-fold').addEventListener('click', () => { $('#pane-rev').classList.toggle('exfold'); exPanel(!$('#pane-rev').classList.contains('exfold')); exApply(); });
 $('#ex-flat').addEventListener('click', toggleMap);
@@ -4159,8 +4233,9 @@ setNM(true);
 /* ============================================================
    Partie
    ============================================================ */
-const NEWS = { v: '2026-12-16a', date: '16 décembre 2026', t: 'Version 2', items: [
-  ['Menu', ['La cloche des nouveautés s’ouvre de nouveau depuis le menu', 'Nouveau bouton Statistiques : ton apprentissage et ta progression', 'Le bouton de droite ouvre maintenant ton compte']],
+const NEWS = { v: '2026-12-17a', date: '17 décembre 2026', t: 'Version 2', items: [
+  ['Compte', ['Nouveau bouton dans ton compte pour revenir à l’ancienne version, et la rechanger à tout moment', 'Le bouton de changement de version est présent avec ou sans compte', 'Le compte a sa propre page, uniquement le compte (profil, mot de passe, classement, synchronisation)']],
+  ['Statistiques', ['Nouvelle page dédiée à ta progression : niveau, série, objectif du jour, catégories, maîtrise par région, badges', 'Nouvelle direction artistique, dans l’esprit du classement']],
  ] };
 /* Icônes dessinées pour le site : trait encre, une couleur propre à chacune. Les émojis du texte sont remplacés automatiquement. */
 /* ============================================================
@@ -4441,6 +4516,60 @@ function initNews() {
   $('#news-x').addEventListener('click', close); ov.addEventListener('click', e => { if (e.target === ov) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 }
+/* ============ V2 : panneaux Statistiques et Compte ============ */
+function prefHTML(d) { return '<div class="card"><h3 class="h3">Personnalisation</h3>' +
+'<div class="prefrow"><span>Thème de la carte</span><div class="thms">' + THEMES.map(t => { const ok = Prof.themeOk(t); return '<button type="button" class="thm" data-th="' + t.id + '" aria-pressed="' + (d.theme === t.id) + '"' + (ok ? '' : ' disabled') + ' style="--l:' + t.v.land + ';--s:' + t.v.sea + ';--b:' + t.v.border + '"><i></i>' + esc(t.n) + (ok ? '' : ' <small>🔒 niv. ' + t.lvl + '</small>') + '</button>'; }).join('') + '</div></div>' +
+    '<div class="prefrow"><span>Carte</span><div class="seg"><button type="button" data-pj="globe" aria-pressed="' + (Prof.currentProj() === 'globe') + '">Globe</button><button type="button" data-pj="merc" aria-pressed="' + (Prof.currentProj() === 'merc') + '">Carte plate</button></div></div>' +
+    '<div class="prefrow"><span>Bouton de changement de carte en partie</span><div class="seg"><button type="button" data-flk="0" aria-pressed="' + !d.flatLock + '">Affiché</button><button type="button" data-flk="1" aria-pressed="' + !!d.flatLock + '">Bloqué</button></div></div>' + projPreview() +
+    '<div class="prefrow"><span>Objectif quotidien</span><div class="seg">' + [10, 20, 40, 60].map(g => '<button type="button" data-goal="' + g + '" aria-pressed="' + (d.goal === g) + '">' + g + '</button>').join('') + '</div><small class="small">éléments par jour</small></div>' +
+    '</div>' +
+    '<div class="card"><h3 class="h3">Sauvegarde</h3><p class="small">Tout est enregistré dans ce navigateur, sur cet appareil. Pour continuer sur un autre appareil, copie ta progression (éléments, XP, badges, préréglages) puis colle-la là-bas.</p>' +
+    '<div class="pio"><button class="btn" id="p-exp" type="button">Copier ma progression</button><button class="btn" id="p-imp" type="button">Coller une progression</button><button class="btn" id="p-reset" type="button">Tout effacer</button></div><div id="p-io" hidden style="margin-top:10px"></div></div>'; }
+function prefInto(w) {
+  if (!w) return; const d = Prof.load(); w.innerHTML = prefHTML(d);
+  const again = () => { renderRank(); };
+  $$('[data-th]', w).forEach(b => b.addEventListener('click', () => { d.theme = b.dataset.th; d.setT = Date.now(); Prof.save(); Prof.applyTheme(); again(); }));
+  $$('[data-pj]', w).forEach(b => b.addEventListener('click', () => { if (Prof.currentProj() === b.dataset.pj) return; d.proj = b.dataset.pj; d.setT = Date.now(); Prof.save(); applyProj(true); again(); }));
+  $$('[data-flk]', w).forEach(b => b.addEventListener('click', () => { d.flatLock = b.dataset.flk === '1'; d.setT = Date.now(); Prof.save(); setMapBtns(); again(); }));
+  $$('[data-goal]', w).forEach(b => b.addEventListener('click', () => { d.goal = +b.dataset.goal; d.setT = Date.now(); Prof.save(); again(); }));
+  const old = window.renderProg; bindData(w);
+}
+const V2P = {
+  kind: null, home: null,
+  mount() {
+    if ($('#v2p')) return;
+    document.body.insertAdjacentHTML('beforeend', '<div id="v2p" hidden><button class="v2-back" id="v2-back" type="button">‹ Menu</button><div class="v2-frame"><div class="v2-in"><div class="lb-h"><span id="v2-sub"></span><b id="v2-ttl"></b></div><div id="v2-body"></div></div>' + lbCorners() + '</div></div>');
+    $('#v2-back').addEventListener('click', () => this.close());
+    addEventListener('keydown', e => { if (e.key === 'Escape' && this.kind && !$('#rk-sheet') && $('#news').hidden) this.close(); });
+  },
+  open(kind) {
+    this.mount(); this.kind = kind; const v = $('#v2p'), b = $('#v2-body');
+    if (this.home == null) this.home = $('#pane-rank').parentNode;
+    v.hidden = false; $('#v2-ttl').textContent = kind === 'stats' ? 'Statistiques' : 'Compte'; $('#v2-sub').textContent = kind === 'stats' ? 'Ma progression' : 'Mon profil';
+    v.className = 'v2-' + kind; $('.v2-in', v).scrollTop = 0;
+    if (kind === 'stats') { this.release(); renderStats(); }
+    else { const r = $('#pane-rank'); b.innerHTML = ''; b.appendChild(r); r.hidden = false; r.style.display = 'flex'; renderRank(); }
+    requestAnimationFrame(() => v.classList.add('on'));
+  },
+  release() { const r = $('#pane-rank'); if (this.home && r.parentNode !== this.home) { this.home.appendChild(r); r.hidden = true; r.style.display = 'none'; } },
+  close() { const v = $('#v2p'); if (!v) return; this.kind = null; v.classList.remove('on'); v.hidden = true; this.release(); }
+};
+function statBar(c, tot) { const k = { ok: '#ffb347', mid: '#cfd7e0', bad: '#c8614f', new: '#2b343d' }; return '<div class="sbar">' + ['ok', 'mid', 'bad', 'new'].map(x => c[x] ? '<i style="width:' + (c[x] / tot * 100) + '%;background:' + k[x] + '"></i>' : '').join('') + '</div>'; }
+function renderStats() {
+  const b = $('#v2-body'); if (!b) return;
+  Prof.rollDay(); const d = Prof.load(), x = Prof.xpInfo(), st = Prof.streak(), rs = Prof.regStats(), unl = Prof.allUnlocks().filter(u => u[0] > x.L && !d.free).slice(0, 4), got = BADGES.filter(g => d.badges[g[0]]).length;
+  const cats = GCATS.map(c => { const l = ITEMS.filter(i => i.c === c.id), k = Prog.counts(l); return '<div class="srow"><span>' + CEMO[c.id] + ' ' + esc(c.n) + '</span>' + statBar(k, l.length) + '<small>' + k.ok + ' / ' + l.length + '</small></div>'; }).join('');
+  b.innerHTML =
+    '<section class="s-lvl"><div class="s-big"><b>' + x.L + '</b><small>niveau</small></div><div class="s-xp"><div class="s-t">' + esc(titleOf(x.L)) + '</div><div class="sbar xp"><i style="width:' + x.pct.toFixed(1) + '%"></i></div><small>' + x.cur + ' / ' + x.need + ' XP · ' + x.xp.toLocaleString('fr-FR') + ' XP au total</small></div></section>' +
+    '<section class="s-kpi"><div><b>' + st.n + '</b><small>jour' + (st.n > 1 ? 's' : '') + ' d’affilée</small></div><div><b>' + Math.min(d.today.n, d.goal) + '<i> / ' + d.goal + '</i></b><small>objectif du jour</small></div><div><b>' + got + '<i> / ' + BADGES.length + '</i></b><small>badges</small></div></section>' +
+    (unl.length ? '<section><h3>Prochains déblocages</h3><div class="s-chips">' + unl.map(u => '<span>niv. ' + u[0] + ' · ' + esc(u[1]) + '</span>').join('') + '</div></section>' : '') +
+    '<section><h3>Apprentissage par catégorie</h3><div class="s-leg"><span><i style="background:#ffb347"></i>Acquis</span><span><i style="background:#cfd7e0"></i>En cours</span><span><i style="background:#c8614f"></i>À revoir</span><span><i style="background:#2b343d"></i>Jamais vu</span></div>' + cats + '</section>' +
+    '<section><h3>Maîtrise par région</h3><p class="s-note">★ à 30 %, ★★ à 60 %, ★★★ à 90 % de maîtrise. Touche une région pour t’y entraîner.</p><div class="s-reg">' +
+    rs.map(o => { const ok = Prof.regionOk(o.r); return '<button type="button" class="s-r' + (ok ? '' : ' lock') + '" data-go="' + o.r + '"' + (ok ? '' : ' disabled') + '><span class="s-rt"><i style="background:' + RCOL[o.r] + '"></i><b>' + esc(REG[o.r].n) + '</b><em>' + starsStr(o.stars) + '</em></span><div class="sbar"><i style="width:' + Math.round(o.p * 100) + '%;background:' + RCOL[o.r] + '"></i></div><small>' + (ok ? Math.round(o.p * 100) + ' % · ' + o.a + ' / ' + o.n + ' acquis' : 'verrouillé') + '</small></button>'; }).join('') + '</div></section>' +
+    '<section><h3>Badges <small>' + got + ' / ' + BADGES.length + '</small></h3><div class="s-bdg">' + BADGES.map(g => '<div class="' + (d.badges[g[0]] ? 'on' : '') + '" title="' + esc(g[3]) + '"><span>' + g[1] + '</span><b>' + esc(g[2]) + '</b><small>' + esc(g[3]) + '</small></div>').join('') + '</div></section>';
+  $$('[data-go]', b).forEach(x2 => x2.addEventListener('click', () => { S.regions = new Set([x2.dataset.go]); S.perso = true; S.step = 2; V2P.close(); setNM(false); switchTab('play'); renderWiz(); }));
+}
+
 initNews();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Account.on() && Date.now() - (Account.load().last || 0) > 15000 && !(G && G.cur && !G.ended)) Account.sync(); });
 setInterval(() => { if (!document.hidden && Account.on() && !(G && G.cur && !G.ended)) Account.sync(); }, 120000);
@@ -5030,7 +5159,7 @@ const Defi = {
     const head = '<div class="rkhead"><h3 class="h3">Classement</h3></div>';
     if (!on || !dn) {
       box.innerHTML = head + '<div class="locked"><div class="board blur" aria-hidden="true" inert>' + fake + '</div>' + (!on ? '<button class="btn pri unlockbtn" id="df-join" type="button">Crée-toi un compte</button>' : '<div class="unlockbtn unlocktxt">Termine le défi pour voir le classement</div>') + '</div>';
-      const j = $('#df-join'); if (j) j.addEventListener('click', () => { show('home'); rk.mode = 'register'; switchTab('rank'); });
+      const j = $('#df-join'); if (j) j.addEventListener('click', () => { show('home'); rk.mode = 'register'; V2P.open('acct'); });
       return;
     }
     box.innerHTML = head + '<div class="chips"><button type="button" class="chip" data-dsc="day" aria-pressed="' + (sc === 'day') + '">Jour</button><button type="button" class="chip" data-dsc="all" aria-pressed="' + (sc === 'all') + '">Général</button></div><div id="df-rows" class="board" style="margin-top:10px"><p class="small">Chargement…</p></div>';
