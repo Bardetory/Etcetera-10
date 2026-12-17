@@ -1219,6 +1219,17 @@ button.btn.pri,button.btn.primary,.dfbtn:not(.glbtn):not(.done),#ans .btn,#ans b
 #wiz :not(svg):not(svg *){clip-path:none!important;border-radius:0!important;box-shadow:none!important}
 #wiz .btn,#wiz button{text-shadow:none!important}
 body:has(#game.dfframe:not(.tvoff):not([hidden])) #nm{opacity:0!important;pointer-events:none!important}
+/* TV : le contenu s'affiche progressivement avec l'ouverture, se retire avec la fermeture */
+@keyframes tvopen{0%{clip-path:inset(49.7% 50% 49.7% 50%);filter:brightness(5)}38%{clip-path:inset(49.7% 0 49.7% 0);filter:brightness(3)}100%{clip-path:inset(-120px);filter:none}}
+@keyframes tvclose{0%{clip-path:inset(-120px);filter:none}55%{clip-path:inset(49.7% 0 49.7% 0);filter:brightness(4)}100%{clip-path:inset(49.7% 50% 49.7% 50%);filter:brightness(5)}}
+#game.dfframe.tvon .stage{animation:tvopen 1.5s cubic-bezier(.3,.7,.2,1) backwards}
+#game.dfframe.tvoff .stage{animation:tvclose .9s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes ttlin{0%,45%{opacity:0}100%{opacity:1}}
+#game.dfframe.tvon .df-ttl{animation:ttlin 1.6s ease backwards}
+#stage .df-res{left:0;top:0;width:100%;height:100%;animation:none}
+#game.dfframe.dfdone .df-side{left:auto;right:0;top:0;width:33.333%;height:100%;animation:none}
+@media (max-width:700px){#game.dfframe.dfdone .df-side{left:0;right:auto;top:48%;width:100%;height:52%}}
+.df-side .unlockbtn,.df-side .locked .btn{clip-path:none!important;width:calc(100% - 8px)!important;white-space:normal!important;box-sizing:border-box;margin:0 4px;text-align:center}
 /* DEFI-OVL-END */
 /* DEFI-DA-END */
 
@@ -4267,7 +4278,7 @@ const NEWS = { v: '2026-12-17a', date: '17 décembre 2026', t: 'Version 2', item
   ['Compte', ['Nouveau bouton dans ton compte pour revenir à l’ancienne version, et la rechanger à tout moment', 'Le bouton de changement de version est présent avec ou sans compte', 'Le compte a sa propre page, uniquement le compte (profil, mot de passe, classement, synchronisation)']],
   ['Statistiques', ['Nouvelle page dédiée à ta progression : niveau, série, objectif du jour, catégories, maîtrise par région, badges', 'Nouvelle direction artistique, dans l’esprit du classement', 'La planète tourne en fond derrière les pages ; un clic à côté ramène au menu (corrigé)']],
   ['Menu', ['Écran de chargement de la planète quand on clique sur Menu depuis l’écran de résultats (plus à la fin de la partie)']],
-  ['Défi du jour', ['Le défi du jour s’ouvre directement sur le menu principal : la télé s’allume et la planète continue de tourner derrière (plus d’animation de caméra)']],
+  ['Défi du jour', ['La télé affiche progressivement son contenu en s’ouvrant (et le retire en se fermant) ; le défi du jour s’ouvre directement sur le menu principal : la télé s’allume et la planète continue de tourner derrière (plus d’animation de caméra)']],
   ['Design', ['Menu Jouer / Personnaliser, boutons, cartes de jeu, écran de fin et résultats : même direction artistique que le reste (traits fins métalliques, police mono, accents ambre)', 'La progression n’est plus dans le menu Jouer : elle a sa page Statistiques']],
  ] };
 /* Icônes dessinées pour le site : trait encre, une couleur propre à chacune. Les émojis du texte sont remplacés automatiquement. */
@@ -5210,7 +5221,8 @@ const Defi = {
     } catch (er) { const r = $('#df-rows'); if (r) r.innerHTML = '<p class="small">' + esc(er.message) + '</p>'; }
   }
 };
-$('#df-go').addEventListener('click', () => Defi.start());$('#df-menu').addEventListener('click', () => Defi.hideFrame());
+$('#df-go').addEventListener('click', () => Defi.start());$('#stage').append($('#df-res'), $('#df-side'));
+$('#df-menu').addEventListener('click', () => Defi.hideFrame());
 $('#df-rst').addEventListener('click', () => { Defi.reset(); Defi.openFrame(); });
 addEventListener('resize', () => { if (window.DEFI_OVL) Defi.layout(); });
 
