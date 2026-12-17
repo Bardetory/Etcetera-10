@@ -1218,6 +1218,7 @@ button.btn.pri,button.btn.primary,.dfbtn:not(.glbtn):not(.done),#ans .btn,#ans b
 #ans input,#ans .inp{background:rgba(2,5,10,.6)!important;border:1px solid #ffb347!important;border-radius:0!important;box-shadow:none!important;color:#dfe6ee!important;font-family:"IBM Plex Mono",monospace!important}
 #wiz :not(svg):not(svg *){clip-path:none!important;border-radius:0!important;box-shadow:none!important}
 #wiz .btn,#wiz button{text-shadow:none!important}
+body:has(#game.dfframe:not(.tvoff):not([hidden])) #nm{opacity:0!important;pointer-events:none!important}
 /* DEFI-OVL-END */
 /* DEFI-DA-END */
 
@@ -4239,12 +4240,10 @@ const TV = { day: null, img: null, tm: 0, draw() { // la planète, projetée en 
   close() { clearInterval(this.tm); const tv = $('#tv'); if (tv.classList.contains('on')) { tv.classList.remove('on'); tv.classList.add('off'); } Defi.bid = null; }
 };
 function cornersHTML() { const P = { tl: ['top:-3px;left:-3px', ''], tr: ['top:-3px;right:-3px', 'transform:scaleX(-1);'], bl: ['bottom:-3px;left:-3px', 'transform:scaleY(-1);'], br: ['bottom:-3px;right:-3px', 'transform:scale(-1,-1);'] }; return Object.values(P).map(([a, tr]) => '<svg class="cn" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="' + a + ';' + tr + '--len:90"><path d="M1 30V9H8V1H34" stroke="url(#am)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>').join(''); }
-function enterDefi(instant) {
-  const h = $('#home'); if (['expon', 'rkon', 'tvon'].some(c => h.classList.contains(c))) return;
-  const open = () => { h.classList.remove('nmon'); h.classList.add('tvon'); $('#nm').classList.remove('out'); Defi.openFrame(); }, W = () => innerWidth;
-  window.MOONHIDE = true; Hub.mf = 0; if (instant) h.classList.add('dfinst'); h.classList.add('dfgo');
-  if (instant) { h.classList.remove('nmon'); h.classList.add('tvon', 'dfgo'); Hub.start(); setTimeout(() => Defi.openFrame(), 500); return; }
-  $('#nm').classList.add('out'); setTimeout(open, 3900);
+function enterDefi() { // la télé s'ouvre directement sur le menu principal, la planète tourne derrière
+  const h = $('#home'); if (['expon', 'rkon', 'tvon'].some(c => h.classList.contains(c)) || window.DEFI_OVL) return;
+  if (!h.classList.contains('nmon')) setNM(true);
+  Defi.openFrame();
 }
 const goTab = t => { setNM(false); switchTab(t); };
 $('#nm-play').addEventListener('click', quickPlay);
@@ -4268,7 +4267,7 @@ const NEWS = { v: '2026-12-17a', date: '17 décembre 2026', t: 'Version 2', item
   ['Compte', ['Nouveau bouton dans ton compte pour revenir à l’ancienne version, et la rechanger à tout moment', 'Le bouton de changement de version est présent avec ou sans compte', 'Le compte a sa propre page, uniquement le compte (profil, mot de passe, classement, synchronisation)']],
   ['Statistiques', ['Nouvelle page dédiée à ta progression : niveau, série, objectif du jour, catégories, maîtrise par région, badges', 'Nouvelle direction artistique, dans l’esprit du classement', 'La planète tourne en fond derrière les pages ; un clic à côté ramène au menu (corrigé)']],
   ['Menu', ['Écran de chargement de la planète quand on clique sur Menu depuis l’écran de résultats (plus à la fin de la partie)']],
-  ['Défi du jour', ['Nouvelle animation d’entrée : la planète s’éloigne en rapetissant vers le fond de l’espace, plus lente, puis la télé s’allume']],
+  ['Défi du jour', ['Le défi du jour s’ouvre directement sur le menu principal : la télé s’allume et la planète continue de tourner derrière (plus d’animation de caméra)']],
   ['Design', ['Menu Jouer / Personnaliser, boutons, cartes de jeu, écran de fin et résultats : même direction artistique que le reste (traits fins métalliques, police mono, accents ambre)', 'La progression n’est plus dans le menu Jouer : elle a sa page Statistiques']],
  ] };
 /* Icônes dessinées pour le site : trait encre, une couleur propre à chacune. Les émojis du texte sont remplacés automatiquement. */
@@ -5029,7 +5028,7 @@ function endToggleCat(c, btn) {
   G.catLab[c] = labs;
 }
 $('#end-recap').addEventListener('click', () => show('result'));
-$('#end-rank').addEventListener('click', () => { Defi.playing = false; show('home'); enterDefi(true); });
+$('#end-rank').addEventListener('click', () => { Defi.playing = false; show('home'); enterDefi(); });
 function finishGame(reason) {
   if (G.ended) return; G.ended = true; if (G.st && G.st.defi) return Defi.end(reason);
   clearInterval(G.timer); G.timer = null; hideReveal(); hidePop();
@@ -5133,12 +5132,12 @@ const Defi = {
     g.classList.remove('dfplay', 'dfcd', 'dfdone', 'dfres', 'dfpre', 'tvoff', 'tvon'); g.classList.add('dfmode', 'dfframe', dn ? 'dfres' : 'dfpre'); void g.offsetWidth; g.classList.add('tvon');
     $('#df-ttl').textContent = k.c.t; $('#df-go').hidden = dn; $('#df-go').disabled = false; $('#df-go').textContent = 'Lancer';
     gmap.cancelTween(); gmap.cb.relayout = () => this.draw(); gmap.cb.moved = hidePop;
-    clearTimeout(this._hp); this._hp = setTimeout(() => { if (window.DEFI_OVL) Hub.paused = true; }, 1400);
+    Hub.paused = false;
     requestAnimationFrame(() => { gmap.setRegions(ALLR.slice()); if (dn) this.showRes(true); });
     this.flush();
   },
   hideFrame() { // la télé s'éteint
-    const g = $('#game'); if (!window.DEFI_OVL) return; clearInterval(G.timer); G.timer = null; G.ended = true; this.playing = false; g.classList.remove('tvon'); g.classList.add('tvoff'); $('#df-res').hidden = true;
+    const g = $('#game'); if (!window.DEFI_OVL) return; clearInterval(G.timer); G.timer = null; G.ended = true; this.playing = false; g.classList.remove('tvon'); g.classList.add('tvoff'); $('#df-res').hidden = true; Hub.paused = false;
     setTimeout(() => { screens.game.hidden = true; g.classList.remove('dfmode', 'dfframe', 'dfpre', 'dfcd', 'dfplay', 'dfdone', 'dfres', 'tvoff'); window.DEFI_ON = false; window.DEFI_OVL = false; window.DEFI_KEEP = false; gmap.defiPR = 0; try { gmap.clearAll(); } catch (e) { } }, 850);
   },
   showRes(first) { // une seule fenêtre : taux de réussite animé, puis le bouton vers le classement
@@ -5157,7 +5156,7 @@ const Defi = {
   end() { // fin de partie du défi : aucun XP, juste le résultat
     clearInterval(G.timer); G.timer = null; hideReveal(); hidePop(); setMsg(null);
     const el = (performance.now() - G.t0) / 1000, total = G.scope.length || 1; let pts = 0; for (const it of G.scope) { const d = G.done.get(it.id); if (d) pts += d.p; }
-    this.record(Math.round(pts / total * 10), el); this.playing = false; G.cur = null; $('#ans').hidden = true; $('#sugg').hidden = true;
+    Hub.paused = false; this.record(Math.round(pts / total * 10), el); this.playing = false; G.cur = null; $('#ans').hidden = true; $('#sugg').hidden = true;
     gmap.cb.relayout = () => this.draw(); try { gmap.gCat.innerHTML = ''; gmap.clearGroup(gmap.gCand); gmap.clearWrong(); gmap.clearFx(); } catch (e) { }
     this.showRes(); this.flush();
   },
@@ -5183,7 +5182,7 @@ const Defi = {
     let n = 3; const cd = $('#df-cd'); cd.textContent = n;
     const iv = setInterval(() => {
       n--; if (n > 0) { cd.textContent = n; if (n === 1) this.fit(true, 1000); return; } // dernière seconde : zoom fluide sur la région interrogée
-      clearInterval(iv); g.classList.remove('dfcd'); g.classList.add('dfplay'); gmap.clearAll();
+      clearInterval(iv); g.classList.remove('dfcd'); g.classList.add('dfplay'); gmap.clearAll(); Hub.paused = true; // la planète du menu se met en pause pendant la partie
       const d = Prof.load(); d.defi = d.defi || {}; d.defi[k.day] = [0, 0, 0, 1]; Prof.save(); this.playing = true; // départ : sans fin de partie, le défi compte pour 0
       startGame({ mode: 'defi', defi: true, dtitle: k.c.t, regions: [...new Set(k.items.flatMap(i => i.r))], cats: [...new Set(k.items.map(i => i.c))], spelling: 'soft', pmode: 'cc', cmode: 'tc', limit: 0, perso: false, size: k.items.length, src: 'smart', qcm: false, aid: false, survie: false, discover: false }, k.items);
     }, 1000);
@@ -5211,7 +5210,7 @@ const Defi = {
     } catch (er) { const r = $('#df-rows'); if (r) r.innerHTML = '<p class="small">' + esc(er.message) + '</p>'; }
   }
 };
-$('#df-go').addEventListener('click', () => Defi.start());$('#df-menu').addEventListener('click', () => leaveExplore());
+$('#df-go').addEventListener('click', () => Defi.start());$('#df-menu').addEventListener('click', () => Defi.hideFrame());
 $('#df-rst').addEventListener('click', () => { Defi.reset(); Defi.openFrame(); });
 addEventListener('resize', () => { if (window.DEFI_OVL) Defi.layout(); });
 
