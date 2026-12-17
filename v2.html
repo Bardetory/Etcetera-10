@@ -1190,6 +1190,34 @@ body:has(#game.dfframe:not([hidden])) #nm-back-w{display:none!important}
 #v2p .sheet{z-index:40}
 #nm{transition:opacity .35s}
 body:has(#v2p:not([hidden])) #nm{opacity:0!important;pointer-events:none!important}
+/* DA-V2 : jeu de variables minimaliste (hairlines métalliques, mono, ambre) appliqué à tout le site */
+:root{--font-display:"IBM Plex Mono",ui-monospace,monospace;--font-logo:"Barlow Condensed","IBM Plex Mono",sans-serif;
+  --accent:#ffb347;--accent-ink:#1a1206;--accent-soft:rgba(255,179,71,.12);--line:rgba(255,255,255,.12);--ink:#dfe6ee;--ink-2:#7f8a96;
+  --panel:rgba(2,5,10,.62);--panel-2:rgba(255,255,255,.05);--edge:rgba(141,152,165,.55);--edge-hi:#aeb8c3;--glass:rgba(2,5,10,.62);--cut:0px;
+  --ok:#ffb347;--steel1:#5b6570;--steel2:#2b343d;--steel3:#10161d}
+/* DA-V2 : composants hérités → hairlines, mono, ambre */
+.btn,.dfbtn,.glbtn,.dfbtn.done,.glbtn.lk{background:rgba(2,5,10,.55)!important;border:1px solid #8d98a5!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important;color:#dfe6ee!important;font:500 11px/1.2 "IBM Plex Mono",monospace!important;letter-spacing:.18em!important;text-transform:uppercase!important;text-shadow:none!important;transform:none!important}
+.btn::before,.btn::after,.dfbtn::before,.dfbtn::after,.glbtn::before,.glbtn::after{display:none!important}
+.btn:hover,.dfbtn:hover,.glbtn:hover{border-color:#ffb347!important;color:#ffb347!important}
+.btn.pri,.dfbtn:not(.done){border-color:#ffb347!important;color:#ffb347!important}
+.dfbtn.done{opacity:.7}
+.glbtn.lk{opacity:.5}
+.pill,#game .pill{background:rgba(2,5,10,.6)!important;border:1px solid #5b6570!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important;font-family:"IBM Plex Mono",monospace!important;color:#dfe6ee!important}
+#game .q,#game .qbox,#game .hud .q{background:rgba(2,5,10,.6)!important;border:1px solid #5b6570!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important}
+.pill small,.pill .sub{color:#ffb347!important;letter-spacing:.2em;text-transform:uppercase}
+#g-zoom button,.gl-zoom button{background:rgba(2,5,10,.6)!important;border:1px solid #5b6570!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important;color:#dfe6ee!important}
+#g-zoom button svg,#g-zoom button path{stroke:#ffb347}
+#result .card,#result .res .card{background:rgba(2,5,10,.62)!important;border:1px solid #5b6570!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important;color:#dfe6ee}
+#result .score{font-family:"Barlow Condensed",sans-serif!important;color:#ffb347!important;letter-spacing:.04em}
+#result .sub{font:500 11px "IBM Plex Mono",monospace!important;letter-spacing:.3em;text-transform:uppercase;color:#7f8a96!important}
+#endbar{background:rgba(2,5,10,.6)!important;border:1px solid #5b6570!important;border-radius:0!important;clip-path:none!important}
+#home:not(.nmon) details.prog,#home:not(.nmon) #progd{display:none!important}
+.wsteps button,.wstep,.stepchip{border-radius:0!important;clip-path:none!important}
+button.btn.pri,button.btn.primary,.dfbtn:not(.glbtn):not(.done),#ans .btn,#ans button{background:rgba(2,5,10,.55)!important;background-image:none!important;border:1px solid #ffb347!important;border-radius:0!important;box-shadow:none!important;color:#ffb347!important;text-shadow:none!important}
+.btn.pri:hover,#ans button:hover{background:rgba(255,179,71,.12)!important}
+#ans input,#ans .inp{background:rgba(2,5,10,.6)!important;border:1px solid #ffb347!important;border-radius:0!important;box-shadow:none!important;color:#dfe6ee!important;font-family:"IBM Plex Mono",monospace!important}
+#wiz :not(svg):not(svg *){clip-path:none!important;border-radius:0!important;box-shadow:none!important}
+#wiz .btn,#wiz button{text-shadow:none!important}
 /* DEFI-OVL-END */
 /* DEFI-DA-END */
 
@@ -4238,8 +4266,9 @@ setNM(true);
    ============================================================ */
 const NEWS = { v: '2026-12-17a', date: '17 décembre 2026', t: 'Version 2', items: [
   ['Compte', ['Nouveau bouton dans ton compte pour revenir à l’ancienne version, et la rechanger à tout moment', 'Le bouton de changement de version est présent avec ou sans compte', 'Le compte a sa propre page, uniquement le compte (profil, mot de passe, classement, synchronisation)']],
-  ['Statistiques', ['Nouvelle page dédiée à ta progression : niveau, série, objectif du jour, catégories, maîtrise par région, badges', 'Nouvelle direction artistique, dans l’esprit du classement', 'La planète tourne en fond derrière les pages ; un clic à côté ramène au menu']],
+  ['Statistiques', ['Nouvelle page dédiée à ta progression : niveau, série, objectif du jour, catégories, maîtrise par région, badges', 'Nouvelle direction artistique, dans l’esprit du classement', 'La planète tourne en fond derrière les pages ; un clic à côté ramène au menu (corrigé)']],
   ['Menu', ['Écran de chargement de la planète quand on revient d’une partie au menu']],
+  ['Design', ['Menu Jouer / Personnaliser, boutons, cartes de jeu, écran de fin et résultats : même direction artistique que le reste (traits fins métalliques, police mono, accents ambre)', 'La progression n’est plus dans le menu Jouer : elle a sa page Statistiques']],
  ] };
 /* Icônes dessinées pour le site : trait encre, une couleur propre à chacune. Les émojis du texte sont remplacés automatiquement. */
 /* ============================================================
@@ -4544,7 +4573,7 @@ const V2P = {
     if ($('#v2p')) return;
     document.body.insertAdjacentHTML('beforeend', '<div id="v2p" hidden><button class="v2-back" id="v2-back" type="button">‹ Menu</button><div class="v2-frame"><div class="v2-in"><div class="lb-h"><span id="v2-sub"></span><b id="v2-ttl"></b></div><div id="v2-body"></div></div>' + lbCorners() + '</div></div>');
     $('#v2-back').addEventListener('click', () => this.close());
-    $('#v2p').addEventListener('click', e => { if (!e.target.closest('.v2-frame,.v2-back,.sheet')) this.close(); });
+    if (!window.__v2out) { window.__v2out = 1; ['click', 'touchend'].forEach(ev => document.addEventListener(ev, e => { const v = $('#v2p'); if (!v || v.hidden || !V2P.kind) return; if (e.target.closest('.v2-frame,.v2-back,.sheet,#news,.newsov')) return; if (ev === 'touchend') e.preventDefault(); V2P.close(); }, true)); }
     addEventListener('keydown', e => { if (e.key === 'Escape' && this.kind && !$('#rk-sheet') && $('#news').hidden) this.close(); });
   },
   open(kind) {
